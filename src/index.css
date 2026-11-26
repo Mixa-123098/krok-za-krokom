@@ -2,25 +2,6 @@
 @import '@id-sk/react/style.css';
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
 
-@font-face {
-  font-family: 'Inter:Regular';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-}
-@font-face {
-  font-family: 'Inter:Semi Bold';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-}
-@font-face {
-  font-family: 'Inter:Bold';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
-  font-style: normal;
-  font-weight: 700;
-}
-
 :root {
   color: var(--text-primary);
   background: var(--surface-canvas);

@@ -1,0 +1,10 @@
+{
+  "description": "Guides foreign university students in Slovakia through residence document procedures with step-by-step instructions, document checklists, and AI chatbot support.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,13 @@
+.support-dialog { z-index: 2; position: absolute; }
+.support-form { display: flex; flex: 1; flex-direction: column; gap: var(--spacing-space-5); padding: var(--spacing-space-6); overflow: auto; }
+.support-form textarea { min-height: 220px; }
+.support-form > button { align-self: flex-end; }
+.success-state { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--spacing-space-4); padding: var(--spacing-space-6); }
+.success-state > button { position: absolute; right: var(--spacing-space-6); bottom: var(--spacing-space-6); }
+.success-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--border-success); border-radius: 50%; color: var(--text-success); font-size: var(--fontsize-24); }
+
+@media (max-width: 760px) {
+  .support-form { padding: var(--spacing-space-5); }
+  .support-dialog { inset: 0; }
+  .support-form textarea { min-height: 38vh; }
+}

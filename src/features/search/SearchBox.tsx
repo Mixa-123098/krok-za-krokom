@@ -1,5 +1,6 @@
 import { Button, Input, SearchIcon } from '@id-sk/react'
-import { FormEvent } from 'react'
+import type { FormEvent } from 'react'
+import './SearchBox.css'
 
 type SearchBoxProps = {
   value: string

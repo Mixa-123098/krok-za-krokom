@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@id-sk/react'
-import { ChatLauncher } from '../components/ChatLauncher'
-import { SearchBox } from '../components/SearchBox'
-import { searchResults, themes } from '../data/content'
+import { ChatLauncher } from '@/features/chat'
+import { SearchBox } from '@/features/search'
+import { ThemeTiles } from '@/features/themes'
+import { situations } from '@/data/situations'
+import './HomePage.css'
 
 export function HomePage() {
   const [query, setQuery] = useState('')
@@ -20,33 +22,19 @@ export function HomePage() {
           <SearchBox value={query} onChange={setQuery} onSubmit={search} large />
           {showSuggestions && (
             <div className="suggestion-list">
-              {searchResults.map((result) => (
+              {situations.map((situation) => (
                 <Button
-                  key={result.slug}
+                  key={situation.slug}
                   variant="tertiary"
                   onClick={() => navigate('/vysledky?q=Strata%20dokladu%20o%20pobyte')}
                 >
-                  {result.title}
+                  {situation.title}
                 </Button>
               ))}
             </div>
           )}
         </div>
-        {!showSuggestions && (
-          <nav className="theme-tiles" aria-label="Témy">
-            {themes.map((theme) => (
-              <Button
-                key={theme.slug}
-                variant="tertiary"
-                leftIcon={<span>{theme.icon}</span>}
-                rightIcon={<span className="mobile-chevron">›</span>}
-                onClick={() => navigate(`/tema/${theme.slug}`)}
-              >
-                {theme.name}
-              </Button>
-            ))}
-          </nav>
-        )}
+        {!showSuggestions && <ThemeTiles />}
       </section>
       <ChatLauncher />
     </main>

@@ -1,0 +1,12 @@
+.home-page { min-height: calc(100dvh - 88px); position: relative; display: flex; justify-content: center; padding: var(--spacing-space-12) var(--spacing-space-6); }
+.home-content { width: min(100%, 840px); margin-top: 8vh; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-space-5); }
+.home-content h1 { text-align: center; }
+.search-area { position: relative; width: min(100%, 720px); }
+.suggestion-list { position: absolute; z-index: 10; top: calc(100% + var(--spacing-space-2)); width: 100%; display: flex; flex-direction: column; align-items: stretch; padding: var(--spacing-space-2); border: 1px solid var(--border-default); border-radius: var(--corner-radius-rounding-m); background: var(--surface-default); box-shadow: var(--idsk-shadow-middle); }
+.suggestion-list button { justify-content: flex-start; min-height: 48px; }
+
+@media (max-width: 760px) {
+  .home-page { min-height: calc(100dvh - 72px); padding: var(--spacing-space-4); display: block; }
+  .home-content { margin-top: var(--spacing-space-4); align-items: stretch; gap: var(--spacing-space-5); }
+  .home-content h1 { text-align: left; font-size: var(--headline-m-font-size); }
+}

@@ -1,0 +1,4 @@
+.results-list { display: flex; flex-direction: column; margin-top: var(--spacing-space-5); }
+.result-row { width: 100%; min-height: 96px; justify-content: space-between; text-align: left; border-bottom: 1px solid var(--border-subtle); border-radius: 0; }
+.result-row > span:first-child { display: grid; gap: var(--spacing-space-1); }
+.result-row small { color: var(--text-secondary); font-size: var(--fontsize-14); }

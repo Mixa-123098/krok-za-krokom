@@ -1,0 +1,16 @@
+.chat-body { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: var(--spacing-space-5); padding: var(--spacing-space-6); }
+.chat-intro { margin-bottom: auto; }
+.suggestions { display: flex; flex-wrap: wrap; gap: var(--spacing-space-2); }
+.student-message { align-self: flex-end; padding: var(--spacing-space-2) var(--spacing-space-3); border: 1px solid var(--border-subtle); border-radius: var(--corner-radius-rounding-m); background: var(--surface-subtle); }
+.bot-message { display: grid; justify-items: start; gap: var(--spacing-space-4); }
+.bot-message img { width: min(100%, 343px); aspect-ratio: 343 / 218; object-fit: cover; border-radius: var(--corner-radius-rounding-m); }
+.button-row { display: flex; gap: var(--spacing-space-2); }
+.support-actions { display: grid; gap: var(--spacing-space-2); }
+.chat-input { display: flex; align-items: flex-end; gap: var(--spacing-space-2); padding: var(--spacing-space-6); }
+.chat-input > div { flex: 1; }
+.suggestion-card { border: 1px solid var(--border-info); border-radius: var(--corner-radius-rounding-m); background: var(--surface-info); padding: var(--spacing-space-5); display: grid; gap: var(--spacing-space-3); }
+
+@media (max-width: 760px) {
+  .chat-body { padding: var(--spacing-space-5); }
+  .chat-input { padding: var(--spacing-space-5); }
+}

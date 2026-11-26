@@ -1,0 +1,2 @@
+.preparing-page { width: min(100% - 32px, var(--content-width-maximum)); margin-inline: auto; }
+.preparing-page > section { min-height: 60vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--spacing-space-4); }

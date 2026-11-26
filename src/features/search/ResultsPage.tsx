@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button } from '@id-sk/react'
-import { ChatLauncher } from '../components/ChatLauncher'
-import { SearchBox } from '../components/SearchBox'
-import { searchResults } from '../data/content'
+import { ChatLauncher } from '@/features/chat'
+import { situations } from '@/data/situations'
+import { ResultList } from './ResultList'
+import { SearchBox } from './SearchBox'
+import './ResultsPage.css'
 
 export function ResultsPage() {
   const [params] = useSearchParams()
@@ -23,19 +24,11 @@ export function ResultsPage() {
           <ChatLauncher prompt="Skúste iné slová alebo sa opýtajte chatbota." />
         </section>
       ) : (
-        <section className="results-list" aria-label="Výsledky">
-          {searchResults.map((result) => (
-            <Button
-              key={result.slug}
-              variant="tertiary"
-              className="result-row"
-              onClick={() => navigate(result.ready ? '/situacia/strata-dokladu-o-pobyte' : `/pripravujeme/${result.slug}`)}
-            >
-              <span><strong>{result.title}</strong><small>{result.description}</small></span>
-              <span aria-hidden="true">›</span>
-            </Button>
-          ))}
-        </section>
+        <ResultList
+          items={situations}
+          label="Výsledky"
+          onSelect={(item) => navigate(item.ready ? '/situacia/strata-dokladu-o-pobyte' : `/pripravujeme/${item.slug}`)}
+        />
       )}
       {!nothingFound && <ChatLauncher prompt="Nenašli ste, čo hľadáte?" />}
     </main>

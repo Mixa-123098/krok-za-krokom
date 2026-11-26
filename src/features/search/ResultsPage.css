@@ -1,0 +1,8 @@
+.results-page { min-height: calc(100dvh - 88px); width: min(100% - 32px, 720px); margin-inline: auto; padding-top: var(--spacing-space-6); }
+.empty-state { min-height: 55vh; display: grid; place-content: center; justify-items: center; gap: var(--spacing-space-4); text-align: center; }
+.empty-state .chat-launcher { position: static; }
+
+@media (max-width: 760px) {
+  .results-page { padding-top: var(--spacing-space-4); }
+  .results-page > .chat-launcher { position: static; margin-top: var(--spacing-space-8); }
+}

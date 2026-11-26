@@ -1,6 +1,7 @@
 import { Breadcrumbs, Button, Checkbox } from '@id-sk/react'
 import { useEffect, useState } from 'react'
-import { requiredDocuments, situationSections } from '../data/content'
+import { requiredDocuments, situationSections } from '@/data/situationDetail'
+import './SituationPage.css'
 
 export function SituationPage() {
   const [active, setActive] = useState('lehota')

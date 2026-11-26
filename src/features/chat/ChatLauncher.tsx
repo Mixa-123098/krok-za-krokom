@@ -1,5 +1,6 @@
 import { Button } from '@id-sk/react'
-import { useChatbot } from './Chatbot'
+import { useChatbot } from './chatContext'
+import './ChatLauncher.css'
 
 export function ChatLauncher({ prompt = 'Neviete, ako sa to volá?' }: { prompt?: string }) {
   const { openChat } = useChatbot()

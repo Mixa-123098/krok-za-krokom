@@ -1,6 +1,7 @@
 import { Breadcrumbs, Button } from '@id-sk/react'
 import { useNavigate } from 'react-router-dom'
-import { ChatLauncher } from '../components/ChatLauncher'
+import { ChatLauncher } from '@/features/chat'
+import './PreparingPage.css'
 
 export function PreparingPage() {
   const navigate = useNavigate()

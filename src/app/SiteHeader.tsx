@@ -7,6 +7,7 @@ import {
 } from '@id-sk/react'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import './SiteHeader.css'
 
 const navigationItems = [
   { id: 'home', label: 'Úvod', href: '/' },

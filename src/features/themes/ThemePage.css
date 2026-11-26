@@ -1,0 +1,7 @@
+.theme-page { min-height: calc(100dvh - 88px); width: min(100% - 32px, 720px); margin-inline: auto; padding-top: var(--spacing-space-6); }
+.theme-page h1 { margin-bottom: var(--spacing-space-4); }
+
+@media (max-width: 760px) {
+  .theme-page { padding-top: var(--spacing-space-4); }
+  .theme-page > .chat-launcher { position: static; margin-top: var(--spacing-space-8); }
+}

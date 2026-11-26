@@ -1,11 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { SiteHeader } from './components/SiteHeader'
-import { ChatbotProvider } from './components/Chatbot'
-import { HomePage } from './pages/HomePage'
-import { ResultsPage } from './pages/ResultsPage'
-import { SituationPage } from './pages/SituationPage'
-import { PreparingPage } from './pages/PreparingPage'
-import { ThemePage } from './pages/ThemePage'
+import { ChatbotProvider } from '@/features/chat'
+import { HomePage } from '@/features/home'
+import { ResultsPage } from '@/features/search'
+import { PreparingPage, SituationPage } from '@/features/situation'
+import { ThemePage } from '@/features/themes'
+import { SiteHeader } from './SiteHeader'
 
 export default function App() {
   return (

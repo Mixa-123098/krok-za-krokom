@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@id-sk/react/style.css';
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  color: var(--text-primary);
+  background: var(--surface-canvas);
+  --idsk-font-sans: 'Source Sans 3', sans-serif;
+  font-family: var(--idsk-font-sans);
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body { min-width: 320px; min-height: 100dvh; }
+  h1, h2, h3 { color: var(--text-primary); line-height: 1.15; }
+  h1 { font-size: var(--headline-xl-font-size); font-weight: var(--headline-xl-font-weight); }
+  h2 { font-size: var(--headline-l-font-size); font-weight: var(--headline-l-font-weight); }
+  h3 { font-size: var(--headline-s-font-size); font-weight: var(--headline-s-font-weight); }
+  p { line-height: var(--text-base--line-height, 1.5); }
+  a { color: var(--text-link-default); }
+  :focus-visible { outline: var(--idsk-focus-ring-width) solid var(--idsk-focus-ring-color); outline-offset: var(--idsk-focus-ring-gap); }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.app-shell { min-height: 100dvh; background: var(--surface-canvas); }
+.eyebrow { color: var(--text-accent); font-weight: var(--font-weight-bold); }
+.text-link { font-weight: var(--font-weight-bold); text-decoration: underline; }

@@ -1,0 +1,21 @@
+.results-page {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-space-5);
+
+  &__count {
+    color: var(--text-secondary);
+  }
+
+  &__empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-space-3);
+    padding-block: var(--spacing-space-10);
+    text-align: center;
+  }
+
+  &__empty-icon {
+    color: var(--text-secondary);
+  }
+}

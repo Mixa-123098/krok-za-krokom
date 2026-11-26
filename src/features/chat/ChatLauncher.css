@@ -1,5 +1,0 @@
-.chat-launcher { position: fixed; z-index: 12; right: var(--spacing-space-8); bottom: var(--spacing-space-6); text-align: center; display: grid; gap: var(--spacing-space-2); }
-
-@media (max-width: 760px) {
-  .chat-launcher { left: var(--spacing-space-4); right: var(--spacing-space-4); bottom: var(--spacing-space-7); justify-items: center; }
-}

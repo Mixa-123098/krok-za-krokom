@@ -1,4 +1,0 @@
-.search-box { position: relative; width: min(100%, 720px); }
-.search-box > div { width: 100%; }
-.search-box input { min-height: 56px; padding-inline: var(--spacing-space-5) 64px; border: 2px solid var(--border-strong); border-radius: 999px; box-shadow: var(--idsk-shadow-middle); }
-.search-box > button { position: absolute; right: var(--spacing-space-2); top: 50%; transform: translateY(-50%); }

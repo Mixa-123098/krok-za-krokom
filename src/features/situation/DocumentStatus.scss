@@ -1,0 +1,34 @@
+.document-status-list {
+  display: grid;
+  gap: var(--spacing-space-2);
+  width: 100%;
+}
+
+.document-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-2);
+  width: 100%;
+  padding: var(--spacing-space-2) var(--spacing-space-3);
+  border-left: 4px solid;
+
+  svg {
+    flex: none;
+  }
+
+  &--ready {
+    border-color: var(--border-success);
+    background: var(--surface-success);
+    color: var(--text-success-strong);
+  }
+
+  &--missing {
+    border-color: var(--border-warning);
+    background: var(--surface-warning);
+    color: var(--text-warning-strong);
+  }
+
+  &--all {
+    font-weight: var(--fontweight-bold);
+  }
+}

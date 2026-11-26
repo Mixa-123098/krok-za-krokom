@@ -1,0 +1,32 @@
+.procedure-steps {
+  width: 100%;
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-space-3);
+    padding-block: var(--spacing-space-3);
+    border-bottom: 1px solid var(--border-divider);
+  }
+
+  &__number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface-accent);
+    color: var(--text-inverse);
+    font-weight: var(--fontweight-bold);
+  }
+
+  &__text {
+    display: grid;
+    gap: var(--spacing-space-1);
+  }
+
+  &__title {
+    font-weight: var(--fontweight-bold);
+  }
+}

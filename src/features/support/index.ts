@@ -1,1 +1,1 @@
-export { SupportDialog } from './SupportDialog'
+export { SupportForm } from './SupportForm'

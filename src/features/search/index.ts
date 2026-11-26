@@ -1,3 +1,4 @@
 export { ResultsPage } from './ResultsPage'
-export { SearchBox } from './SearchBox'
 export { ResultList } from './ResultList'
+export { SearchBox } from './SearchBox'
+export { searchSituations } from './searchSituations'

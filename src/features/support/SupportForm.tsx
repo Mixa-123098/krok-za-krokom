@@ -1,0 +1,67 @@
+import { Button, Input, Textarea } from '@id-sk/react'
+import { type FormEvent, useState } from 'react'
+import { ErrorSummary, type FieldError } from '@/shared/ui'
+import { SupportSuccess } from './SupportSuccess'
+import './SupportForm.scss'
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function validate(email: string, description: string): FieldError[] {
+  const errors: FieldError[] = []
+  if (!email.trim()) errors.push({ fieldId: 'podpora-email', message: 'Zadajte e-mail, aby sme vám mohli odpovedať.' })
+  else if (!emailPattern.test(email.trim()))
+    errors.push({ fieldId: 'podpora-email', message: 'Zadajte e-mail v správnom tvare, napríklad meno@gmail.com.' })
+  if (!description.trim()) errors.push({ fieldId: 'podpora-popis', message: 'Opíšte, čo sa stalo.' })
+  return errors
+}
+
+/** Formulár podpory: chyby pri poli aj v súhrne nad formulárom, po odoslaní potvrdenie. */
+export function SupportForm({ onClose }: { onClose: () => void }) {
+  const [email, setEmail] = useState('')
+  const [description, setDescription] = useState('')
+  const [errors, setErrors] = useState<FieldError[]>([])
+  const [attempts, setAttempts] = useState(0)
+  const [sent, setSent] = useState(false)
+
+  const errorFor = (fieldId: string) => errors.find((error) => error.fieldId === fieldId)?.message
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    const found = validate(email, description)
+    setErrors(found)
+    setAttempts((count) => count + 1)
+    if (!found.length) setSent(true)
+  }
+
+  if (sent) return <SupportSuccess onClose={onClose} />
+
+  return (
+    <form className="support-form" onSubmit={submit} noValidate>
+      <p>Napíšte nám, čo sa stalo. Odpovieme vám e-mailom.</p>
+      {errors.length > 0 && <ErrorSummary errors={errors} focusKey={attempts} />}
+      <Input
+        id="podpora-email"
+        type="email"
+        label="E-mail"
+        required
+        autoComplete="email"
+        placeholder="meno@gmail.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        variant={errorFor('podpora-email') ? 'error' : 'default'}
+        errorDescription={errorFor('podpora-email')}
+      />
+      <Textarea
+        id="podpora-popis"
+        label="Čo sa stalo"
+        required
+        maxLength={1000}
+        value={description}
+        onChange={(event) => setDescription(event.target.value)}
+        variant={errorFor('podpora-popis') ? 'error' : 'default'}
+        errorDescription={errorFor('podpora-popis')}
+      />
+      <Button type="submit" className="support-form__submit">Odoslať</Button>
+    </form>
+  )
+}

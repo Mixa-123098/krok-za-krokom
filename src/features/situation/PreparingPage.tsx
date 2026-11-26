@@ -1,18 +1,30 @@
-import { Breadcrumbs, Button } from '@id-sk/react'
-import { useNavigate } from 'react-router-dom'
+import { Breadcrumbs } from '@id-sk/react'
+import { useParams } from 'react-router-dom'
 import { ChatLauncher } from '@/features/chat'
-import './PreparingPage.css'
+import { situations } from '@/data/situations'
+import { themes } from '@/data/themes'
+import { Notice } from '@/shared/ui'
+import './PreparingPage.scss'
 
+/** Stránka pre situáciu, ktorej postup ešte nie je hotový. */
 export function PreparingPage() {
-  const navigate = useNavigate()
+  const { slug } = useParams()
+  const situation = situations.find((item) => item.slug === slug)
+  const theme = themes.find((item) => item.slug === situation?.themes[0]) ?? themes[0]
+  const title = situation?.title ?? 'Postup sa pripravuje'
+
   return (
-    <main className="preparing-page">
-      <Breadcrumbs items={[{ label: 'Úvod', href: '/' }, { label: 'Strata dokladov', href: '/tema/strata-dokladov' }, { label: 'Pripravujeme' }]} />
-      <section>
-        <h1>Tento postup ešte pripravujeme.</h1>
-        <p>Skúste sa vrátiť neskôr alebo sa opýtajte chatbota.</p>
-        <Button onClick={() => navigate(-1)}>Späť na výsledky</Button>
-      </section>
+    <main className="page preparing-page">
+      <Breadcrumbs
+        collapseMobile
+        items={[
+          { label: 'Úvod', href: '/' },
+          { label: theme.name, href: `/tema/${theme.slug}` },
+          { label: title },
+        ]}
+      />
+      <h1>{title}</h1>
+      <Notice>Tento postup ešte pripravujeme.</Notice>
       <ChatLauncher />
     </main>
   )

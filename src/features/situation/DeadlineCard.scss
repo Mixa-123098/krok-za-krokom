@@ -1,0 +1,40 @@
+.deadline-card {
+  overflow: hidden;
+  border: 2px solid;
+  border-radius: var(--corner-radius-rounding-s);
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-2);
+    padding: var(--spacing-space-1) var(--spacing-space-3);
+    font-size: var(--fontsize-16);
+    line-height: 24px;
+    font-weight: var(--fontweight-bold);
+  }
+
+  &__content {
+    display: grid;
+    gap: var(--spacing-space-1);
+    padding: var(--spacing-space-3);
+  }
+
+  &__title {
+    font-size: var(--headline-s-font-size);
+    line-height: 28px;
+    font-weight: var(--fontweight-bold);
+    letter-spacing: 0.15px;
+  }
+
+  @each $urgency, $status in (high: error, medium: warning, low: info) {
+    &--#{$urgency} {
+      border-color: var(--border-#{$status});
+      background: var(--surface-#{$status});
+
+      .deadline-card__label {
+        background: var(--surface-#{$status}-soft);
+        color: var(--text-#{$status}-strong);
+      }
+    }
+  }
+}

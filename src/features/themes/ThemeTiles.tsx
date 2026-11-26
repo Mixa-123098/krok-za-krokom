@@ -1,23 +1,28 @@
-import { Button } from '@id-sk/react'
-import { useNavigate } from 'react-router-dom'
+import { BookOpen, Calendar, FileText, Info } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { themes } from '@/data/themes'
-import './ThemeTiles.css'
+import './ThemeTiles.scss'
 
+const icons = { 'file-text': FileText, calendar: Calendar, info: Info, 'book-open': BookOpen }
+
+/** Dlaždice tém na úvodnej stránke; každá vedie na zoznam situácií v téme. */
 export function ThemeTiles() {
-  const navigate = useNavigate()
   return (
     <nav className="theme-tiles" aria-label="Témy">
-      {themes.map((theme) => (
-        <Button
-          key={theme.slug}
-          variant="tertiary"
-          leftIcon={<span>{theme.icon}</span>}
-          rightIcon={<span className="mobile-chevron">›</span>}
-          onClick={() => navigate(`/tema/${theme.slug}`)}
-        >
-          {theme.name}
-        </Button>
-      ))}
+      <ul>
+        {themes.map((theme) => {
+          const Icon = icons[theme.icon]
+          return (
+            <li key={theme.slug}>
+              <Link className="theme-tiles__tile" to={`/tema/${theme.slug}`}>
+                <Icon size={32} aria-hidden="true" />
+                <span className="theme-tiles__name">{theme.name}</span>
+                <span className="theme-tiles__description">{theme.description}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

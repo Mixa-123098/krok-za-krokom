@@ -1,0 +1,24 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.home-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-space-7);
+  padding-top: var(--spacing-space-12);
+
+  h1 {
+    font-size: var(--headline-xl-font-size);
+    line-height: var(--headline-xl-line-height);
+    text-align: center;
+  }
+
+  @include mobile {
+    justify-items: stretch;
+    gap: var(--spacing-space-5);
+    padding-top: var(--spacing-space-6);
+
+    h1 {
+      text-align: left;
+    }
+  }
+}

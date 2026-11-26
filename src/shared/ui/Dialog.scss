@@ -1,0 +1,53 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.dialog {
+  width: min(640px, calc(100% - 2 * var(--spacing-space-4)));
+  max-height: calc(100dvh - 2 * var(--spacing-space-7));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--corner-radius-rounding-m);
+  background: var(--surface-default);
+  box-shadow: var(--idsk-shadow-middle);
+  color: var(--text-primary);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: var(--surface-overlay);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-2);
+    padding: var(--spacing-space-3) var(--spacing-space-3) var(--spacing-space-3) var(--spacing-space-4);
+    border-bottom: 1px solid var(--border-divider);
+  }
+
+  &__title {
+    flex: 1;
+    font-size: var(--headline-s-font-size);
+    line-height: 28px;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: var(--spacing-space-4);
+  }
+
+  @include mobile {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+}

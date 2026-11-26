@@ -1,0 +1,27 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.chat-launcher {
+  position: fixed;
+  z-index: 12;
+  right: var(--spacing-space-10);
+  bottom: var(--spacing-space-7);
+  display: grid;
+  justify-items: end;
+  gap: var(--spacing-space-1);
+  font-size: var(--fontsize-16);
+  line-height: 24px;
+
+  p {
+    padding-inline: var(--spacing-space-1);
+    background: var(--surface-canvas);
+  }
+
+  @include mobile {
+    right: var(--spacing-space-4);
+    bottom: var(--spacing-space-4);
+
+    p {
+      display: none;
+    }
+  }
+}

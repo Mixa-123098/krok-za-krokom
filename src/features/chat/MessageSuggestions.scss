@@ -1,0 +1,22 @@
+.message-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-space-2);
+
+  button {
+    padding: var(--spacing-space-1) var(--spacing-space-3);
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    background: var(--surface-default);
+    font: inherit;
+    font-size: var(--fontsize-16);
+    line-height: 24px;
+    color: var(--text-link-default);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--surface-hover);
+      text-decoration: underline;
+    }
+  }
+}

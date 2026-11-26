@@ -1,32 +1,21 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { Breadcrumbs } from '@id-sk/react'
+import { useParams } from 'react-router-dom'
 import { ChatLauncher } from '@/features/chat'
 import { ResultList } from '@/features/search'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
-import './ThemePage.css'
+import './ThemePage.scss'
 
 export function ThemePage() {
-  const { theme } = useParams()
-  const navigate = useNavigate()
-  const current = themes.find((item) => item.slug === theme) || themes[0]
-  const results = theme === 'strata-dokladov'
-    ? situations
-    : theme === 'pobyt'
-      ? [
-          { title: 'Predĺženie pobytu', description: 'Čo urobiť pred skončením pobytu.', slug: 'predlzenie-pobytu' },
-          { title: 'Prerušenie štúdia', description: 'Ako prerušenie ovplyvní váš pobyt.', slug: 'prerusenie-studia' },
-          situations[3],
-        ]
-      : situations.slice(1, 3)
+  const { theme: slug } = useParams()
+  const theme = themes.find((item) => item.slug === slug) ?? themes[0]
+  const items = situations.filter((situation) => situation.themes.includes(theme.slug))
 
   return (
-    <main className="theme-page">
-      <h1>{current.name}</h1>
-      <ResultList
-        items={results}
-        label={`Situácie v téme ${current.name}`}
-        onSelect={(item) => navigate(`/pripravujeme/${item.slug}`)}
-      />
+    <main className="page theme-page">
+      <Breadcrumbs collapseMobile items={[{ label: 'Úvod', href: '/' }, { label: theme.name }]} />
+      <h1>{theme.name}</h1>
+      <ResultList items={items} label={`Situácie v téme ${theme.name}`} />
       <ChatLauncher />
     </main>
   )

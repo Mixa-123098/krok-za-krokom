@@ -1,0 +1,14 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.support-form {
+  display: grid;
+  gap: var(--spacing-space-3);
+
+  &__submit {
+    justify-self: start;
+
+    @include mobile {
+      justify-self: stretch;
+    }
+  }
+}

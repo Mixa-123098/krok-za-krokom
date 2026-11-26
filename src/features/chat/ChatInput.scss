@@ -1,0 +1,24 @@
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-2);
+
+  .idsk-input-container {
+    flex: 1;
+  }
+
+  .idsk-input-container,
+  .idsk-input__input-wrapper {
+    max-width: none;
+  }
+
+  input {
+    font-size: var(--fontsize-16);
+  }
+
+  button {
+    flex: none;
+    width: 48px;
+    height: 48px;
+  }
+}

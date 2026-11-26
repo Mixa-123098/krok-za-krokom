@@ -1,36 +1,39 @@
+import { Search } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ChatLauncher } from '@/features/chat'
-import { situations } from '@/data/situations'
+import { AskChatbotButton, ChatLauncher } from '@/features/chat'
 import { ResultList } from './ResultList'
 import { SearchBox } from './SearchBox'
-import './ResultsPage.css'
+import { resultCountText, searchSituations } from './searchSituations'
+import './ResultsPage.scss'
 
 export function ResultsPage() {
   const [params] = useSearchParams()
-  const [query, setQuery] = useState(params.get('q') || '')
+  const submitted = params.get('q') ?? ''
+  const [query, setQuery] = useState(submitted)
   const navigate = useNavigate()
-  const nothingFound = query.toLocaleLowerCase('sk').includes('stratená karta s fotkou')
+  const results = searchSituations(submitted)
 
   const search = () => navigate(`/vysledky?q=${encodeURIComponent(query.trim())}`)
 
   return (
-    <main className="results-page">
-      <h1 className="sr-only">Výsledky vyhľadávania</h1>
+    <main className="page results-page">
+      <h1>Výsledky vyhľadávania</h1>
       <SearchBox value={query} onChange={setQuery} onSubmit={search} />
-      {nothingFound ? (
-        <section className="empty-state">
-          <h2>Nič sme nenašli</h2>
-          <ChatLauncher prompt="Skúste iné slová alebo sa opýtajte chatbota." />
-        </section>
+      {results.length > 0 ? (
+        <>
+          <p className="results-page__count" role="status">{resultCountText(results.length)}</p>
+          <ResultList items={results} label="Výsledky vyhľadávania" />
+          <ChatLauncher prompt="Nenašli ste, čo hľadáte?" />
+        </>
       ) : (
-        <ResultList
-          items={situations}
-          label="Výsledky"
-          onSelect={(item) => navigate(item.ready ? '/situacia/strata-dokladu-o-pobyte' : `/pripravujeme/${item.slug}`)}
-        />
+        <section className="results-page__empty" aria-labelledby="nic-sme-nenasli">
+          <Search className="results-page__empty-icon" size={48} aria-hidden="true" />
+          <h2 id="nic-sme-nenasli">Nič sme nenašli</h2>
+          <p>Skúste iné slová alebo sa opýtajte chatbota.</p>
+          <AskChatbotButton />
+        </section>
       )}
-      {!nothingFound && <ChatLauncher prompt="Nenašli ste, čo hľadáte?" />}
     </main>
   )
 }

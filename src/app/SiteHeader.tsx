@@ -1,64 +1,67 @@
-import {
-  Button,
-  Header,
-  HeaderMainSection,
-  LanguagePicker,
-  WebsiteNavigation,
-} from '@id-sk/react'
+import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
+import { BookOpen, Moon } from 'lucide-react'
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import './SiteHeader.css'
+import { useLocation } from 'react-router-dom'
+import { situations } from '@/data/situations'
+import { themes } from '@/data/themes'
+import './SiteHeader.scss'
 
-const navigationItems = [
-  { id: 'home', label: 'Úvod', href: '/' },
-  { id: 'stay', label: 'Pobyt', href: '/tema/pobyt' },
-  { id: 'health', label: 'Zdravie', href: '/tema/zdravie' },
-  { id: 'study', label: 'Štúdium', href: '/tema/studium' },
-  { id: 'docs', label: 'Strata dokladov', href: '/tema/strata-dokladov' },
-]
-
-function LogoMark() {
-  return <span className="logo-mark" aria-hidden="true">▣</span>
+/** Téma, ku ktorej patrí aktuálna stránka (zvýrazní sa v hornom menu). */
+function currentTheme(pathname: string) {
+  const [, section, slug] = pathname.split('/')
+  if (section === 'tema') return slug
+  if (section === 'situacia' || section === 'pripravujeme') {
+    return situations.find((situation) => situation.slug === slug)?.themes[0]
+  }
+  return undefined
 }
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
-  const onHome = location.pathname === '/'
-  const items = navigationItems.map((item) => ({
-    ...item,
-    active: location.pathname === item.href,
-    onClick: (event: React.MouseEvent) => {
-      event.preventDefault()
-      navigate(item.href)
-      setOpen(false)
-    },
-  }))
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  const activeTheme = currentTheme(pathname)
+
+  const items = [
+    { id: 'uvod', label: 'Úvod', href: '/', active: onHome },
+    ...themes.map((theme) => ({
+      id: theme.slug,
+      label: theme.name,
+      href: `/tema/${theme.slug}`,
+      active: theme.slug === activeTheme,
+    })),
+  ]
 
   return (
-    <Header variant="transparent" hasNavigation={!onHome} className="site-header">
+    <Header hasNavigation={!onHome} className="site-header">
       <HeaderMainSection
-        logo={<LogoMark />}
+        logo={<BookOpen size={32} aria-hidden="true" />}
         logoHref="/"
         logoAriaLabel="Krok za krokom – prejsť na úvod"
         orgName="Krok za krokom"
+        orgSubtitle="Sprievodca pre zahraničných študentov"
         showSearch={false}
         showLogin={false}
-        menuLabel="Menu"
-        onMenuClick={() => setOpen((value) => !value)}
-        menuDrawerOpen={open}
-        menuDrawerId="mobile-navigation"
+        menuLabel={onHome ? undefined : 'Menu'}
+        onMenuClick={onHome ? undefined : () => setMenuOpen((open) => !open)}
+        menuDrawerOpen={menuOpen}
+        menuDrawerId="hlavne-menu"
         actions={
-          <div className="header-actions">
+          <div className="site-header__actions">
             <LanguagePicker languages={[{ value: 'sk', label: 'SK' }]} value="sk" />
-            <Button variant="tertiary" iconOnly aria-label="Zmeniť farebnú tému">◕</Button>
+            <Button variant="tertiary" iconOnly aria-label="Tmavý režim (v prototype nefunkčný)">
+              <Moon size={24} aria-hidden="true" />
+            </Button>
           </div>
         }
       />
       {!onHome && (
-        <div id="mobile-navigation" className={open ? 'navigation-wrap navigation-open' : 'navigation-wrap'}>
-          <WebsiteNavigation items={items} ariaLabel="Hlavná navigácia" />
+        <div
+          id="hlavne-menu"
+          className={menuOpen ? 'site-header__nav site-header__nav--open' : 'site-header__nav'}
+          onClick={() => setMenuOpen(false)}
+        >
+          <WebsiteNavigation items={items} ariaLabel="Témy" />
         </div>
       )}
     </Header>

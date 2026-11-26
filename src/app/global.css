@@ -1,6 +1,24 @@
 @import 'tailwindcss';
 @import '@id-sk/react/style.css';
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+
+/* Sémantické tokeny, ktoré balík ID-SK definuje len ako primitíva. */
+:root {
+  --border-divider: var(--neutral-300);
+  --surface-hover: var(--surface-info);
+  --surface-error-soft: var(--status-error-soft);
+  --surface-warning-soft: var(--status-warning-soft);
+  --surface-info-soft: var(--status-info-soft);
+  --text-error-strong: var(--status-error-strong);
+  --text-warning-strong: var(--status-warning-strong);
+  --text-info-strong: var(--status-info-strong);
+  --text-success-strong: var(--status-success-strong);
+  --page-padding-inline: var(--spacing-space-10);
+  --page-max-width: 1280px;
+  --body-font-size: var(--fontsize-19);
+  --body-line-height: 28px;
+  --body-small-font-size: var(--fontsize-16);
+  --body-small-line-height: 24px;
+}
 
 :root {
   color: var(--text-primary);
@@ -10,18 +28,35 @@
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+/* Nadpisy mimo @layer: reset v style.css z ID-SK je bez vrstvy a inak by ich prebil. */
+h1 { font-size: var(--headline-l-font-size); font-weight: var(--headline-l-font-weight); line-height: var(--headline-l-line-height); }
+h2 { font-size: var(--headline-m-font-size); font-weight: var(--headline-m-font-weight); line-height: var(--headline-m-line-height); letter-spacing: var(--headline-m-letter-spacing); }
+h3 { font-size: var(--headline-s-font-size); font-weight: var(--headline-s-font-weight); line-height: var(--headline-s-line-height); letter-spacing: var(--headline-s-letter-spacing); }
+h1, h2, h3 { color: var(--text-primary); }
+
 @layer base {
-  body { min-width: 320px; min-height: 100dvh; }
-  h1, h2, h3 { color: var(--text-primary); line-height: 1.15; }
-  h1 { font-size: var(--headline-xl-font-size); font-weight: var(--headline-xl-font-weight); }
-  h2 { font-size: var(--headline-l-font-size); font-weight: var(--headline-l-font-weight); }
-  h3 { font-size: var(--headline-s-font-size); font-weight: var(--headline-s-font-weight); }
-  p { line-height: var(--text-base--line-height, 1.5); }
+  body { min-width: 320px; min-height: 100dvh; font-size: var(--body-font-size); line-height: var(--body-line-height); letter-spacing: 0.5px; }
   a { color: var(--text-link-default); }
   :focus-visible { outline: var(--idsk-focus-ring-width) solid var(--idsk-focus-ring-color); outline-offset: var(--idsk-focus-ring-gap); }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.app-shell { min-height: 100dvh; background: var(--surface-canvas); }
-.eyebrow { color: var(--text-accent); font-weight: var(--font-weight-bold); }
-.text-link { font-weight: var(--font-weight-bold); text-decoration: underline; }
+.app-shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface-canvas); }
+.app-shell > main { flex: 1; }
+.page { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding: var(--spacing-space-7) var(--page-padding-inline); }
+.body-small { font-size: var(--body-small-font-size); line-height: var(--body-small-line-height); }
+
+@media (max-width: 760px) {
+  :root {
+    --page-padding-inline: var(--spacing-space-4);
+    --body-font-size: var(--fontsize-16);
+    --body-line-height: 24px;
+    --body-small-font-size: var(--fontsize-14);
+    --body-small-line-height: 20px;
+  }
+  .page { padding-block: var(--spacing-space-6); }
+}

@@ -1,2 +1,3 @@
 export { ChatbotProvider } from './Chatbot'
-export { ChatLauncher } from './ChatLauncher'
+export { AskChatbotButton, ChatLauncher } from './ChatLauncher'
+export { useChatbot } from './chatContext'

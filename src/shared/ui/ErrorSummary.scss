@@ -1,0 +1,23 @@
+.error-summary {
+  display: grid;
+  gap: var(--spacing-space-2);
+  padding: var(--spacing-space-4);
+  border: 4px solid var(--border-error);
+  background: var(--surface-default);
+
+  &__title {
+    font-size: var(--headline-s-font-size);
+    line-height: 28px;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--spacing-space-2);
+
+    a {
+      color: var(--text-error);
+      font-weight: var(--fontweight-bold);
+      text-decoration: underline;
+    }
+  }
+}

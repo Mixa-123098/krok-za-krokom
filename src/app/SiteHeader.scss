@@ -1,0 +1,33 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.site-header {
+  position: relative;
+  z-index: 20;
+
+  .idsk-header-main__logo-link {
+    color: var(--text-link-default);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-4);
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__nav {
+    padding-inline: var(--spacing-space-7);
+
+    @include mobile {
+      display: none;
+      padding: 0 var(--spacing-space-4) var(--spacing-space-4);
+
+      &--open {
+        display: block;
+      }
+    }
+  }
+}

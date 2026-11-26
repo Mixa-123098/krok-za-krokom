@@ -1,0 +1,53 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.theme-tiles {
+  width: 100%;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 264px));
+    justify-content: center;
+    gap: var(--spacing-space-4);
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-space-3);
+    }
+  }
+
+  &__tile {
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-space-2);
+    height: 100%;
+    padding: var(--spacing-space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--corner-radius-rounding-m);
+    background: var(--surface-default);
+    color: var(--text-link-default);
+    text-decoration: none;
+
+    &:hover {
+      padding: calc(var(--spacing-space-4) - 1px);
+      border: 2px solid var(--border-accent);
+      background: var(--surface-hover);
+
+      .theme-tiles__name {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__name {
+    font-size: var(--headline-s-font-size);
+    line-height: 28px;
+    font-weight: var(--fontweight-bold);
+    letter-spacing: 0.15px;
+  }
+
+  &__description {
+    font-size: var(--fontsize-16);
+    line-height: 24px;
+    color: var(--text-secondary);
+  }
+}

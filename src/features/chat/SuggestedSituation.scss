@@ -1,0 +1,22 @@
+.suggested-situation {
+  display: grid;
+  gap: var(--spacing-space-2);
+  max-width: 440px;
+  padding: var(--spacing-space-4);
+  border: 2px solid var(--border-info);
+  border-radius: var(--corner-radius-rounding-s);
+  background: var(--surface-info);
+
+  &__label {
+    font-size: var(--fontsize-16);
+    line-height: 24px;
+    font-weight: var(--fontweight-bold);
+    color: var(--text-info-strong);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-3);
+  }
+}

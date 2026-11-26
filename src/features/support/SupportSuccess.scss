@@ -1,0 +1,26 @@
+.support-success {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-space-3);
+  padding-block: var(--spacing-space-5);
+  text-align: center;
+
+  h3 {
+    font-size: var(--headline-m-font-size);
+    line-height: var(--headline-m-line-height);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--border-success);
+    color: var(--text-inverse);
+  }
+}

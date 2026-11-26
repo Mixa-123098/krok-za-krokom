@@ -1,0 +1,24 @@
+.chat-message {
+  display: flex;
+
+  &__bubble {
+    padding: var(--spacing-space-2) var(--spacing-space-3);
+    border-radius: var(--corner-radius-rounding-m);
+    font-size: var(--fontsize-16);
+    line-height: 24px;
+  }
+
+  &--user {
+    justify-content: flex-end;
+
+    .chat-message__bubble {
+      max-width: 85%;
+      background: var(--surface-info);
+    }
+  }
+
+  &--bot .chat-message__bubble {
+    flex: 1;
+    background: var(--surface-subtle);
+  }
+}

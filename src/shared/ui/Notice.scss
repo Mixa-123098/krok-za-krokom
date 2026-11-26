@@ -1,0 +1,14 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-3);
+  max-width: 720px;
+  padding: var(--spacing-space-4);
+  border-left: 4px solid var(--border-info);
+  background: var(--surface-info);
+  color: var(--text-info-strong);
+
+  &__icon {
+    flex: none;
+  }
+}

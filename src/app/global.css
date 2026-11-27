@@ -1,6 +1,3 @@
-@import 'tailwindcss';
-@import '@id-sk/react/style.css';
-
 /* Sémantické tokeny, ktoré balík ID-SK definuje len ako primitíva. */
 :root {
   --border-divider: var(--neutral-300);

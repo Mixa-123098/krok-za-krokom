@@ -25,3 +25,16 @@
     }
   }
 }
+
+// Miesto pre plávajúce tlačidlo, aby neprekrylo posledný riadok obsahu ani odkazy v pätičke.
+.app-shell:has(.chat-launcher) {
+  .site-footer {
+    padding-right: 300px;
+  }
+
+  @include mobile {
+    .page {
+      padding-bottom: 100px;
+    }
+  }
+}

@@ -30,7 +30,7 @@
     gap: var(--spacing-space-9);
   }
 
-  @include mobile {
+  @include tablet {
     &__columns {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
@@ -42,6 +42,7 @@
 
     &__sidebar {
       position: static;
+      max-width: 480px;
     }
   }
 }

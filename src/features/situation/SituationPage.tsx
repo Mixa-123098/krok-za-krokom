@@ -8,34 +8,20 @@ import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
 import { ProcedureSteps } from './ProcedureSteps'
 import { SectionMenu } from './SectionMenu'
+import { useActiveSection } from './useActiveSection'
 import './SituationPage.scss'
 
 const newWindow = <span className="sr-only"> (otvorí sa v novom okne)</span>
-
-/** Aktívna sekcia podľa toho, ktorá je práve v hornej časti okna. */
-function useActiveSection(initial: SectionId) {
-  const [active, setActive] = useState<SectionId>(initial)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length) setActive(visible[0].target.id as SectionId)
-      },
-      { rootMargin: '0px 0px -70% 0px' },
-    )
-    situationSections.forEach(({ id }) => {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  return [active, setActive] as const
-}
+const sectionIds = situationSections.map((section) => section.id)
 
 export function SituationPage() {
-  const [active, setActive] = useActiveSection('lehota')
+  const [active, setActive] = useActiveSection(sectionIds)
+
+  // Pri príchode s kotvou (napr. #doklady) sa posunie na danú sekciu.
+  useEffect(() => {
+    const id = window.location.hash.slice(1) as SectionId
+    if (sectionIds.includes(id)) document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  }, [])
   const [checked, setChecked] = useState(() => situation.documents.map(() => false))
   const [touched, setTouched] = useState(false)
 

@@ -26,7 +26,7 @@ export function Dialog({ title, open, onClose, children }: DialogProps) {
     <dialog ref={ref} className="dialog" aria-labelledby={titleId} onClose={onClose}>
       <header className="dialog__header">
         <h2 id={titleId} className="dialog__title">{title}</h2>
-        <Button variant="tertiary" iconOnly aria-label="Zavrieť" onClick={onClose}>
+        <Button variant="tertiary" iconOnly aria-label="Zavrieť okno" onClick={onClose}>
           <X size={24} aria-hidden="true" />
         </Button>
       </header>

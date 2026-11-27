@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ChatLauncher } from '@/features/chat'
 import { SearchBox, searchSituations } from '@/features/search'
 import { ThemeTiles } from '@/features/themes'
+import { Page } from '@/shared/ui'
 import './HomePage.scss'
 
 export function HomePage() {
@@ -13,7 +14,7 @@ export function HomePage() {
   const showResults = (text: string) => navigate(`/vysledky?q=${encodeURIComponent(text.trim())}`)
 
   return (
-    <main className="page home-page">
+    <Page title="Úvod" className="home-page">
       <h1>S čím potrebujete pomoc?</h1>
       <SearchBox
         value={query}
@@ -24,6 +25,6 @@ export function HomePage() {
       />
       <ThemeTiles />
       <ChatLauncher />
-    </main>
+    </Page>
   )
 }

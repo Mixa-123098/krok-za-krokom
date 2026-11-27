@@ -47,6 +47,9 @@ h1, h2, h3 { color: var(--text-primary); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .app-shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface-canvas); }
 .app-shell > main { flex: 1; }
+.app-shell > main:focus { outline: none; }
+.skip-link { position: absolute; z-index: 100; left: var(--spacing-space-4); top: var(--spacing-space-2); padding: var(--spacing-space-2) var(--spacing-space-3); background: var(--surface-default); color: var(--text-link-default); font-weight: var(--fontweight-bold); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 .page { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding: var(--spacing-space-7) var(--page-padding-inline); }
 .body-small { font-size: var(--body-small-font-size); line-height: var(--body-small-line-height); }
 

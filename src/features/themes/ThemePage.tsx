@@ -4,6 +4,7 @@ import { ChatLauncher } from '@/features/chat'
 import { ResultList } from '@/features/search'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
+import { Page } from '@/shared/ui'
 import './ThemePage.scss'
 
 export function ThemePage() {
@@ -12,11 +13,11 @@ export function ThemePage() {
   const items = situations.filter((situation) => situation.themes.includes(theme.slug))
 
   return (
-    <main className="page theme-page">
+    <Page title={theme.name} className="theme-page">
       <Breadcrumbs collapseMobile items={[{ label: 'Úvod', href: '/' }, { label: theme.name }]} />
       <h1>{theme.name}</h1>
       <ResultList items={items} label={`Situácie v téme ${theme.name}`} />
       <ChatLauncher />
-    </main>
+    </Page>
   )
 }

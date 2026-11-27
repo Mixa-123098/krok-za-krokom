@@ -2,6 +2,7 @@ import { Search } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AskChatbotButton, ChatLauncher } from '@/features/chat'
+import { Page } from '@/shared/ui'
 import { ResultList } from './ResultList'
 import { SearchBox } from './SearchBox'
 import { resultCountText, searchSituations } from './searchSituations'
@@ -17,7 +18,7 @@ export function ResultsPage() {
   const search = () => navigate(`/vysledky?q=${encodeURIComponent(query.trim())}`)
 
   return (
-    <main className="page results-page">
+    <Page title="Výsledky vyhľadávania" className="results-page">
       <h1>Výsledky vyhľadávania</h1>
       <SearchBox value={query} onChange={setQuery} onSubmit={search} />
       {results.length > 0 ? (
@@ -34,6 +35,6 @@ export function ResultsPage() {
           <AskChatbotButton />
         </section>
       )}
-    </main>
+    </Page>
   )
 }

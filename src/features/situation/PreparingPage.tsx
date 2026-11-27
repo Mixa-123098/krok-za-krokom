@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { ChatLauncher } from '@/features/chat'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
-import { Notice } from '@/shared/ui'
+import { Notice, Page } from '@/shared/ui'
 import './PreparingPage.scss'
 
 /** Stránka pre situáciu, ktorej postup ešte nie je hotový. */
@@ -14,7 +14,7 @@ export function PreparingPage() {
   const title = situation?.title ?? 'Postup sa pripravuje'
 
   return (
-    <main className="page preparing-page">
+    <Page title={title} className="preparing-page">
       <Breadcrumbs
         collapseMobile
         items={[
@@ -26,6 +26,6 @@ export function PreparingPage() {
       <h1>{title}</h1>
       <Notice>Tento postup ešte pripravujeme.</Notice>
       <ChatLauncher />
-    </main>
+    </Page>
   )
 }

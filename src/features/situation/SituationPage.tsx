@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { links } from '@/data/links'
 import { residencePermitLoss as situation, type SectionId, situationSections } from '@/data/situationDetail'
+import { Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
 import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
@@ -39,7 +40,7 @@ export function SituationPage() {
   }
 
   return (
-    <main className="page situation-page">
+    <Page title={situation.title} className="situation-page">
       <Breadcrumbs
         collapseMobile
         items={[
@@ -125,6 +126,6 @@ export function SituationPage() {
           </section>
         </div>
       </div>
-    </main>
+    </Page>
   )
 }

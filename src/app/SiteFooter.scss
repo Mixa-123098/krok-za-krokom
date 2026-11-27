@@ -38,7 +38,8 @@
     font-size: var(--fontsize-12);
     line-height: 16px;
     letter-spacing: 0.4px;
-    color: var(--text-secondary);
+    // #616161: sivá z ID-SK, ktorá má na sivom pozadí kontrast aspoň 4,5 : 1.
+    color: var(--neutral-700);
   }
 
   // Podľa návrhu len na desktope; na mobile je podpora dostupná cez chat.

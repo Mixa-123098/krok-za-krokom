@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect } from 'react'
+import { type MouseEvent, useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ChatbotProvider } from '@/features/chat'
 import { HomePage } from '@/features/home'
@@ -26,14 +26,22 @@ function useInternalLinks() {
 function AppLayout() {
   const { pathname } = useLocation()
   const handleLinks = useInternalLinks()
+  const firstRender = useRef(true)
 
+  // Po prechode na inú stránku: hore a fokus na obsah, aby čítačka obrazovky začala od neho.
   useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
     window.scrollTo(0, 0)
+    document.getElementById('obsah')?.focus({ preventScroll: true })
   }, [pathname])
 
   return (
     <ChatbotProvider>
       <div className="app-shell" onClick={handleLinks}>
+        <a className="skip-link" href="#obsah">Preskočiť na obsah</a>
         <SiteHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />

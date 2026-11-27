@@ -1,93 +1,104 @@
-# UX-Stranka
+# Krok za krokom
 
+Sprievodca pre zahraničných študentov, ktorí na Slovensku riešia úradné situácie okolo pobytu.
+Implementovaný prototyp (3. odovzdávka predmetu UX): React 19, Vite, dizajnový systém [ID-SK 3](https://idsk.gov.sk) (`@id-sk/react`).
 
+## Inštalácia a spustenie
 
-## Getting started
+Potrebné: [Node.js](https://nodejs.org) 22 alebo novší (obsahuje npm).
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.kpi.fei.tuke.sk/ms446sq/ux-stranka.git
-git branch -M main
-git push -uf origin main
+```bash
+npm install
+npm run dev
 ```
 
-## Integrate with your tools
+Prototyp sa otvorí na adrese http://localhost:5173.
 
-* [Set up project integrations](https://git.kpi.fei.tuke.sk/ms446sq/ux-stranka/-/settings/integrations)
+Ďalšie príkazy:
 
-## Collaborate with your team
+| Príkaz | Čo robí |
+| --- | --- |
+| `npm run build` | kontrola typov (TypeScript), kontrola závislostí modulov (ESLint) a zostavenie do priečinka `dist` |
+| `npm run preview` | spustí zostavenú verziu z `dist` |
+| `npm run lint` | len kontrola ESLint |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Prototyp pracuje so simulovanými lokálnymi dátami, server ani databázu nepotrebuje.
 
-## Test and Deploy
+### Štruktúra kódu
 
-Use the built-in continuous integration in GitLab.
+```
+src/
+  app/        vstupný bod, smerovanie, hlavička, pätička, globálne štýly
+  features/   funkcie aplikácie: home, search, themes, situation, chat, support
+              (každá má komponenty, vlastné SCSS a verejný index.ts)
+  shared/     spoločné komponenty, ktoré ID-SK nemá (Dialog, ErrorSummary, Notice, Page) a zlomy rozloženia
+  data/       simulované dáta: situácie, témy, obsah postupu, odkazy
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+Pravidlá závislostí kontroluje ESLint (`eslint.config.js`): `app` môže importovať všetko, ale `app` neimportuje nikto; funkcia importuje inú funkciu len cez jej `index.ts`; `shared` a `data` nezávisia od funkcií.
 
-***
+## Videoprezentácia
 
-# Editing this README
+<!-- TODO: doplniť odkaz na video (YouTube, Unlisted, najviac 3 minúty) -->
+**Odkaz:** _doplním_
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Video ukazuje hlavný scenár (strata dokladu o pobyte), neštandardný scenár (vyhľadávanie bez výsledku → chatbot → podpora) a responzivitu.
 
-## Suggestions for a good README
+## Scenáre v prototype
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Hlavný scenár:** Úvod → vyhľadanie „strata dokladu“ → návrh „Strata dokladu o pobyte“ → Výsledky → stránka situácie (lehota, postup, inštitúcia, potrebné doklady so zaškrtávaním, objednanie termínu).
 
-## Name
-Choose a self-explaining name for your project.
+**Neštandardný scenár:** vyhľadanie „stratená karta s fotkou“ → „Nič sme nenašli“ → chatbot ukáže fotku dokladu a spýta sa „Vyzerá váš stratený doklad takto?“ → Áno: navrhnutá situácia; dvakrát Nie: formulár podpory s kontrolou chýb a potvrdením odoslania.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Reflexia
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+<!-- KONCEPT: prepísať vlastnými slovami a overiť fakty -->
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**Najdôležitejšie zmeny oproti digitálnemu prototypu.**
+Namiesto vlastného vzhľadu prototyp dôsledne používa dizajnový systém ID-SK 3.
+Postup situácie je jedna dlhá stránka s pevným bočným menu, ktoré zvýrazňuje aktuálnu sekciu.
+Lehota má farbu podľa naliehavosti, stav dokladov hovorí „Treba doniesť“ namiesto „Ešte chýba“ a chatbot hneď ukazuje fotku dokladu.
+Pribudlo horné menu tém, omrvinky a logo vedúce na úvod.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+**Ktoré pôvodné rozhodnutie sa ukázalo ako nesprávne.**
+Rozdelenie postupu situácie na viac častí: v 1. testovaní účastníci strácali prehľad, kde sa nachádzajú, a nevedeli sa vrátiť.
+Preto je postup jedna stránka, kde je všetko pod sebou a bočné menu ukazuje, kde práve sú.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+**Ktorý problém zostal nevyriešený.**
+Chatbot je len simulácia: na každú správu odpovie tou istou otázkou o doklade o pobyte, takže skutočné porozumenie voľnému textu sa neoverilo.
+Prepínač jazyka nefunguje, hoci sprievodca je určený zahraničným študentom a je len v slovenčine.
+Úplný postup existuje len pre jednu situáciu, ostatné ukazujú „Tento postup ešte pripravujeme.“
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+**Čo by som testoval alebo zmenil v ďalšej iterácii.**
+Druhé testovanie so zahraničnými študentmi priamo na mobile: či nájdu adresu oddelenia a otváracie hodiny a či rozumejú zoznamu „Pripravené / Treba doniesť“.
+Overiť, či fotka dokladu v chate pomáha aj pri iných dokladoch (pas, karta poistenca).
+Pridať anglickú verziu a porovnať, či skracuje čas na nájdenie postupu.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Deklarácia použitia generatívnej AI
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- **Použitie AI:** Áno
+- **Nástroje:** Figma Make, Claude (claude.ai), Claude Code
+- **Účely:** Figma Make: vytvorenie východiskovej štruktúry React projektu, komponentov a ich variantov. Claude: návrhy textov rozhrania a promptu pre Figma Make. Claude Code: úpravy zdrojového kódu po exporte (upratanie, štruktúra podľa funkcií, komponenty podľa finálneho dizajnu, responzivita, prístupnosť, zmenšenie zostavy), automatická kontrola scenárov a prístupnosti, koncept tohto README.
+- **Kritické posúdenie:** Návrh AI rozdeliť kód do priečinkov `src/components` a `src/pages` som nepoužil, pretože zadanie vyžaduje len modulárnu štruktúru a kód rozdelený podľa funkcií (vyhľadávanie, situácia, chat, podpora) sa ľahšie udržiava. Export z Figma Make som neprevzal bez úprav: vyhľadávacie pole v tvare pilulky, názov chatbota „Pomocník Alex“ a vlastné štýly mimo ID-SK som nahradil podľa finálneho dizajnu, ktorý vychádza z 1. používateľského testovania.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Nepovinné podklady
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- FigJam (výskum, testovanie, rozhodnutia): https://www.figma.com/board/sk3Iz9FNhZ2IPclQK6Rg7S
+- Figma Design (komponenty ID-SK a finálny dizajn): https://www.figma.com/design/e4Oh68kBmy2NgC1CMEJEo1
 
-## License
-For open source projects, say how it is licensed.
+### Podrobný prehľad zmien
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| Problém alebo zistenie | Vykonaná zmena | Zdroj rozhodnutia | Stav overenia |
+| --- | --- | --- | --- |
+| Účastníci sa v postupe rozdelenom na časti strácali (#1, #6) | Postup je jedna dlhá stránka s pevným bočným menu, aktívna sekcia sa zvýrazňuje pri posúvaní | 1. používateľské testovanie | Implementované; s používateľmi neoverené |
+| Lehota mala rovnakú farbu bez ohľadu na naliehavosť (#6) | Karta lehoty: vysoká červená, stredná oranžová, nízka modrá | 1. používateľské testovanie | Implementované pre stratu dokladu (oranžová) |
+| Chatbot sa pýtal len textom, študent nevedel pomenovať doklad (#2) | Chatbot hneď ukáže fotku vzoru dokladu a spýta sa „Vyzerá váš stratený doklad takto?“ | 1. používateľské testovanie | Implementované; s používateľmi neoverené |
+| Chýbala orientácia na stránke (#3) | Logo vedie na úvod, horné menu tém, omrvinky | 1. používateľské testovanie | Implementované |
+| Formulácia „Ešte chýba“ bola nejasná (#4) | „Treba doniesť“, farba aj ikona | 1. používateľské testovanie | Implementované |
+| Nebolo jasné, kedy podpora odpovie (#7) | „Odpovieme vám e-mailom do 2 pracovných dní.“ | 1. používateľské testovanie | Implementované |
+| Export z Figma Make nepoužíval dizajnový systém dôsledne | Komponenty ID-SK, vlastné komponenty len tam, kde ich ID-SK nemá, na tokenoch ID-SK | Finálny dizajn vo Figma Design | Porovnané so snímkami návrhu (1280 a 393 px) |
+| Písmo Source Sans 3 sa v exporte nenačítalo | Písmo sa načítava v `index.html` | Implementácia | Overené v prehliadači |
+| Zostava mala 7 MB JS a 7 MB CSS (písma v base64 vložené dvakrát) | Plugin `idsk-slim` vo `vite.config.ts`, bez vlastného Tailwindu: 453 kB JS a 232 kB CSS | Implementácia | Overené zostavením |
+| Prístupnosť | Odkaz „Preskočiť na obsah“, fokus po zmene stránky, súhrn chýb s fokusom, kontrast poznámky v pätičke | Kontrola axe-core (WCAG 2.2 AA) a klávesnicou | Bez nálezov axe-core; oba scenáre prejdené len klávesnicou |

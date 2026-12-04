@@ -50,7 +50,16 @@ export function Hint({ text, side = 'bottom', children }: HintProps) {
   )
 }
 
-/** Spoločné nastavenie nápovied (oneskorenie); obaľuje celú aplikáciu. */
+/**
+ * Spoločné nastavenie nápovied; obaľuje celú aplikáciu.
+ * Myš: nápoveda sa ukáže až po 700 ms státia nad prvkom, aby pri prechádzaní myšou po stránke neblikala
+ * (dizajnové systémy uvádzajú 300–750 ms). Ani pri presune na susedný prvok sa neukáže hneď (skipDelayDuration 0).
+ * Klávesnica: pri fokuse sa ukáže hneď.
+ */
 export function HintProvider({ children }: { children: ReactElement }) {
-  return <Tooltip.Provider delayDuration={400}>{children}</Tooltip.Provider>
+  return (
+    <Tooltip.Provider delayDuration={700} skipDelayDuration={0}>
+      {children}
+    </Tooltip.Provider>
+  )
 }

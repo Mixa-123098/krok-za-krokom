@@ -1,16 +1,16 @@
 import { type ReactNode, useState } from 'react'
 import { SupportForm } from '@/features/support'
+import { useTexts } from '@/shared/i18n'
 import { Dialog } from '@/shared/ui'
 import { ChatContext, type ChatPlacement } from './chatContext'
 import { ChatConversation } from './ChatConversation'
+import { chatTexts } from './texts'
 
 type View = 'chat' | 'support'
 
-/** Meno chatbota podľa SDS prototypu. */
-export const chatbotName = 'Pomocník Alex'
-
 /** Poskytuje otvorenie chatu a formulára podpory všetkým stránkam a vykresľuje okno. */
 export function ChatbotProvider({ children }: { children: ReactNode }) {
+  const t = useTexts(chatTexts)
   const [view, setView] = useState<View | null>(null)
   const [placement, setPlacement] = useState<ChatPlacement>('modal')
   const close = () => setView(null)
@@ -29,7 +29,7 @@ export function ChatbotProvider({ children }: { children: ReactNode }) {
     <ChatContext.Provider value={{ openChat, openSupport }}>
       {children}
       <Dialog
-        title={view === 'support' ? 'Napíšte podpore' : chatbotName}
+        title={view === 'support' ? t.supportTitle : t.name}
         open={view !== null}
         onClose={close}
         placement={view === 'chat' ? placement : 'modal'}

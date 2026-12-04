@@ -1,9 +1,11 @@
 import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
 import { ArrowLeft, BookOpen } from 'lucide-react'
-import { Hint, ThemeToggle } from '@/shared/ui'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { getThemes } from '@/data/localized'
 import { situations } from '@/data/situations'
-import { themes } from '@/data/themes'
+import { languages, type Lang, setLang, useLang, useTexts } from '@/shared/i18n'
+import { Hint, ThemeToggle } from '@/shared/ui'
+import { appTexts } from './texts'
 import './SiteHeader.scss'
 
 /** Téma, ku ktorej patrí aktuálna stránka (zvýrazní sa v hornom menu). */
@@ -26,10 +28,12 @@ export function SiteHeader() {
   const navigate = useNavigate()
   const onHome = pathname === '/'
   const activeTheme = currentTheme(pathname)
+  const lang = useLang()
+  const t = useTexts(appTexts)
 
   const items = [
-    { id: 'uvod', label: 'Úvod', href: '/', active: onHome },
-    ...themes.map((theme) => ({
+    { id: 'uvod', label: t.home, href: '/', active: onHome },
+    ...getThemes(lang).map((theme) => ({
       id: theme.slug,
       label: theme.name,
       href: `/tema/${theme.slug}`,
@@ -50,13 +54,17 @@ export function SiteHeader() {
         className="site-header__main"
         logo={<BookOpen size={32} aria-hidden="true" />}
         logoHref="/"
-        logoAriaLabel="Krok za krokom – prejsť na úvod"
+        logoAriaLabel={t.logoLabel}
         orgName="Krok za krokom"
         showSearch={false}
         showLogin={false}
         actions={
           <div className="site-header__actions">
-            <LanguagePicker languages={[{ value: 'sk', label: 'SK' }]} value="sk" />
+            <LanguagePicker
+              languages={languages.map(({ value, label }) => ({ value, label }))}
+              value={lang}
+              onValueChange={(value) => setLang(value as Lang)}
+            />
             <ThemeToggle />
           </div>
         }
@@ -64,22 +72,22 @@ export function SiteHeader() {
       {!onHome && (
         <>
           <div className="site-header__nav">
-            <WebsiteNavigation items={items} ariaLabel="Témy" />
+            <WebsiteNavigation items={items} ariaLabel={t.themesNav} />
           </div>
           <div className="site-header__mobile-bar">
-            <Hint text="Späť na predchádzajúcu stránku">
-              <Button variant="tertiary" iconOnly aria-label="Späť" onClick={goBack}>
+            <Hint text={t.backHint}>
+              <Button variant="tertiary" iconOnly aria-label={t.back} onClick={goBack}>
                 <ArrowLeft size={24} aria-hidden="true" />
               </Button>
             </Hint>
-            <Hint text="Prejsť na úvodnú stránku">
-              <Link className="site-header__mobile-logo" to="/" aria-label="Krok za krokom – prejsť na úvod">
+            <Hint text={t.homeHint}>
+              <Link className="site-header__mobile-logo" to="/" aria-label={t.logoLabel}>
                 <BookOpen size={24} aria-hidden="true" />
                 <span>Krok za krokom</span>
               </Link>
             </Hint>
-            <Hint text="Prejsť na úvodnú stránku">
-              <Link className="site-header__mobile-home" to="/">Úvod</Link>
+            <Hint text={t.homeHint}>
+              <Link className="site-header__mobile-home" to="/">{t.home}</Link>
             </Hint>
           </div>
         </>

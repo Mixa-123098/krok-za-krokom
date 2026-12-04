@@ -3,7 +3,9 @@ import { Search, X } from 'lucide-react'
 import { Hint } from '@/shared/ui'
 import { type FocusEvent, type FormEvent, type KeyboardEvent, useId, useRef, useState } from 'react'
 import type { Situation } from '@/data/situations'
+import { useTexts } from '@/shared/i18n'
 import { matchParts } from './searchSituations'
+import { searchTexts } from './texts'
 import './SearchBox.scss'
 
 type SearchBoxProps = {
@@ -26,6 +28,7 @@ type SearchBoxProps = {
  */
 export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequent = [], onSuggestionSelect, onClear }: SearchBoxProps) {
   const [open, setOpen] = useState(false)
+  const t = useTexts(searchTexts)
   const inputRef = useRef<HTMLInputElement>(null)
   const listId = useId()
   const filled = value.trim().length > 0
@@ -81,13 +84,13 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
         <Input
           ref={inputRef}
           type="search"
-          aria-label="Vyhľadať životnú situáciu"
+          aria-label={t.fieldLabel}
           // Pole s návrhmi pod ním (vzor combobox): čítačka oznámi, či je zoznam návrhov otvorený.
           role="combobox"
           aria-autocomplete="list"
           aria-controls={showList ? listId : undefined}
           aria-expanded={showList}
-          placeholder="Napríklad: strata dokladu o pobyte"
+          placeholder={t.placeholder}
           autoComplete="off"
           value={value}
           onChange={(event) => {
@@ -97,14 +100,14 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
         />
         {filled &&
           (onClear ? (
-            <Hint text="Vymazať hľadaný text">
-              <Button type="button" variant="tertiary" iconOnly aria-label="Vymazať" className="search-box__action" onClick={clear}>
+            <Hint text={t.clearHint}>
+              <Button type="button" variant="tertiary" iconOnly aria-label={t.clear} className="search-box__action" onClick={clear}>
                 <X size={24} aria-hidden="true" />
               </Button>
             </Hint>
           ) : (
-            <Hint text="Hľadať">
-              <Button type="submit" variant="tertiary" iconOnly aria-label="Hľadať" className="search-box__action">
+            <Hint text={t.search}>
+              <Button type="submit" variant="tertiary" iconOnly aria-label={t.search} className="search-box__action">
                 <Search size={24} aria-hidden="true" />
               </Button>
             </Hint>
@@ -112,8 +115,8 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
       </div>
       {showList && (
         <div className="search-box__suggestions" id={listId}>
-          {!filled && <p className="search-box__suggestions-title">Časté situácie</p>}
-          <ul aria-label={filled ? 'Návrhy' : 'Časté situácie'}>
+          {!filled && <p className="search-box__suggestions-title">{t.frequent}</p>}
+          <ul aria-label={filled ? t.suggestions : t.frequent}>
             {items.map((situation) => (
               <li key={situation.slug}>
                 <button type="button" onClick={() => onSuggestionSelect?.(situation)}>

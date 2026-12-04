@@ -2,7 +2,9 @@ import { Input } from '@id-sk/react'
 import { Eye, EyeOff } from 'lucide-react'
 import { type ComponentProps, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useTexts } from '@/shared/i18n'
 import { Hint } from './Hint'
+import { uiTexts } from './texts'
 import './PasswordInput.scss'
 
 type PasswordInputProps = Omit<ComponentProps<typeof Input>, 'type'> & { id: string }
@@ -13,6 +15,7 @@ type PasswordInputProps = Omit<ComponentProps<typeof Input>, 'type'> & { id: str
  */
 export function PasswordInput(props: PasswordInputProps) {
   const [visible, setVisible] = useState(false)
+  const t = useTexts(uiTexts)
   const [wrapper, setWrapper] = useState<HTMLElement | null>(null)
 
   useLayoutEffect(() => {
@@ -26,12 +29,12 @@ export function PasswordInput(props: PasswordInputProps) {
       <Input {...props} type={visible ? 'text' : 'password'} />
       {wrapper &&
         createPortal(
-          <Hint text={visible ? 'Skryť heslo' : 'Zobraziť heslo'}>
+          <Hint text={visible ? t.hidePassword : t.showPassword}>
             <button
               type="button"
               className="password-input__toggle"
               aria-controls={props.id}
-              aria-label={visible ? 'Skryť heslo' : 'Zobraziť heslo'}
+              aria-label={visible ? t.hidePassword : t.showPassword}
               onClick={() => setVisible((current) => !current)}
             >
               <Icon size={24} aria-hidden="true" />

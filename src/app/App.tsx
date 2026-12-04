@@ -6,9 +6,11 @@ import { HomePage } from '@/features/home'
 import { ResultsPage } from '@/features/search'
 import { PreparingPage, SituationPage } from '@/features/situation'
 import { ThemePage } from '@/features/themes'
+import { useLang } from '@/shared/i18n'
 import { HintProvider } from '@/shared/ui'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
+import { appTexts } from './texts'
 
 /** Odkazy z komponentov ID-SK (logo, menu, omrvinky) sú obyčajné <a>; tu ich smerujeme cez router. */
 function useInternalLinks() {
@@ -31,6 +33,9 @@ function AppLayout() {
   // Správa obsahu má vlastnú hlavičku a nemá pätičku verejného webu.
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
   const lastPath = useRef(pathname)
+  const lang = useLang()
+  // Správa obsahu je vždy po slovensky.
+  const t = appTexts[isAdmin ? 'sk' : lang]
 
   // Po prechode na inú stránku: hore a fokus na obsah, aby čítačka obrazovky začala od neho.
   // Pri prvom načítaní fokus nepresúvame, aby prvý Tab viedol na „Preskočiť na obsah“.
@@ -45,7 +50,7 @@ function AppLayout() {
     <HintProvider>
     <ChatbotProvider>
       <div className="app-shell" onClick={handleLinks}>
-        <a className="skip-link" href="#obsah">Preskočiť na obsah</a>
+        <a className="skip-link" href="#obsah">{t.skipLink}</a>
         {isAdmin ? (
           <Routes>
             <Route path="/admin/*" element={<AdminApp />} />

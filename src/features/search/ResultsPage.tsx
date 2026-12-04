@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AskChatbotButton, ChatLauncher } from '@/features/chat'
+import { useLang, useTexts } from '@/shared/i18n'
 import { Page } from '@/shared/ui'
 import { ResultList } from './ResultList'
 import { SearchBox } from './SearchBox'
-import { resultCountText, searchSituations } from './searchSituations'
+import { searchSituations } from './searchSituations'
+import { searchTexts } from './texts'
 import './ResultsPage.scss'
 
 /**
@@ -16,24 +18,26 @@ export function ResultsPage() {
   const submitted = params.get('q') ?? ''
   const [query, setQuery] = useState(submitted)
   const navigate = useNavigate()
-  const results = searchSituations(submitted)
+  const lang = useLang()
+  const t = useTexts(searchTexts)
+  const results = searchSituations(submitted, { lang })
 
   const search = () => navigate(`/vysledky?q=${encodeURIComponent(query.trim())}`)
 
   return (
-    <Page title={submitted ? `Hľadanie: ${submitted}` : 'Hľadanie'} className="results-page">
-      <h1 className="sr-only">Hľadanie</h1>
+    <Page title={submitted ? `${t.pageTitle}: ${submitted}` : t.pageTitle} className="results-page">
+      <h1 className="sr-only">{t.pageTitle}</h1>
       <SearchBox value={query} onChange={setQuery} onSubmit={search} onClear={() => setQuery('')} />
       {results.length > 0 ? (
         <>
-          <p className="sr-only" role="status">{resultCountText(results.length)}</p>
-          <ResultList items={results} label="Nájdené situácie" />
-          <ChatLauncher prompt="Nenašli ste, čo hľadáte?" />
+          <p className="sr-only" role="status">{t.count(results.length)}</p>
+          <ResultList items={results} label={t.found} />
+          <ChatLauncher prompt={t.notFoundPrompt} />
         </>
       ) : (
         <section className="results-page__empty" aria-labelledby="nic-sme-nenasli">
-          <h2 id="nic-sme-nenasli">Nič sme nenašli</h2>
-          <p>Skúste iné slová alebo sa opýtajte chatbota.</p>
+          <h2 id="nic-sme-nenasli">{t.nothingFound}</h2>
+          <p>{t.tryOther}</p>
           <AskChatbotButton />
         </section>
       )}

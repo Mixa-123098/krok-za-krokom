@@ -1,26 +1,30 @@
 import { Button } from '@id-sk/react'
 import { MessageCircle } from 'lucide-react'
-import { type ChatPlacement, useChatbot } from './chatContext'
-import './ChatLauncher.scss'
+import { useTexts } from '@/shared/i18n'
 import { Hint } from '@/shared/ui'
+import { type ChatPlacement, useChatbot } from './chatContext'
+import { chatTexts } from './texts'
+import './ChatLauncher.scss'
 
 /** Tlačidlo, ktoré otvorí chat. */
 export function AskChatbotButton({ placement = 'modal' }: { placement?: ChatPlacement }) {
   const { openChat } = useChatbot()
+  const t = useTexts(chatTexts)
   return (
-    <Hint text="Pomôže vám nájsť postup, aj keď neviete, ako sa vaša situácia volá" side="top">
+    <Hint text={t.askHint} side="top">
       <Button onClick={() => openChat(placement)} rightIcon={<MessageCircle size={20} aria-hidden="true" />}>
-        Opýtajte sa chatbota
+        {t.ask}
       </Button>
     </Hint>
   )
 }
 
 /** Vstup do chatu v pravom dolnom rohu stránky. */
-export function ChatLauncher({ prompt = 'Neviete, ako sa to volá?' }: { prompt?: string }) {
+export function ChatLauncher({ prompt }: { prompt?: string }) {
+  const t = useTexts(chatTexts)
   return (
-    <aside className="chat-launcher" aria-label="Chatbot">
-      <p>{prompt}</p>
+    <aside className="chat-launcher" aria-label={t.launcherLabel}>
+      <p>{prompt ?? t.launcherPrompt}</p>
       <AskChatbotButton placement="corner" />
     </aside>
   )

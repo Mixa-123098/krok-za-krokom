@@ -1,7 +1,9 @@
 import { Button } from '@id-sk/react'
 import { X } from 'lucide-react'
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef } from 'react'
+import { useTexts } from '@/shared/i18n'
 import { Hint } from './Hint'
+import { uiTexts } from './texts'
 import './Dialog.scss'
 
 type DialogProps = {
@@ -19,6 +21,7 @@ type DialogProps = {
 export function Dialog({ title, open, onClose, placement = 'modal', contentKey, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const t = useTexts(uiTexts)
   // Zatvorenie z kódu (prepnutie režimu) nemá zavolať onClose; udalosť close príde až neskôr.
   const closingFromCode = useRef(false)
 
@@ -62,8 +65,8 @@ export function Dialog({ title, open, onClose, placement = 'modal', contentKey, 
     >
       <header className="dialog__header">
         <h2 id={titleId} className="dialog__title">{title}</h2>
-        <Hint text="Zavrieť okno (Esc)">
-          <Button variant="tertiary" iconOnly aria-label="Zavrieť okno" onClick={onClose}>
+        <Hint text={t.closeHint}>
+          <Button variant="tertiary" iconOnly aria-label={t.close} onClick={onClose}>
             <X size={24} aria-hidden="true" />
           </Button>
         </Hint>

@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { type Lang, useLang } from '@/shared/i18n'
+import { localizeDetail, localizeSituation } from './localized'
 import { findSituationDetail, type SituationDetail } from './situationDetail'
 import { type Situation, situations as baseSituations } from './situations'
 
@@ -90,20 +92,30 @@ export function useContent() {
 
 /* Čítanie */
 
-export function getSituations(state: Content = content): Situation[] {
+/** Situácie v danom jazyku; úpravy zo správy obsahu sú v slovenčine, preklady ich zatiaľ nepreberajú. */
+export function getSituations(state: Content = content, lang: Lang = 'sk'): Situation[] {
   return baseSituations.map((situation) => {
+    if (lang !== 'sk') return localizeSituation(situation, lang)
     const edit = state.edits[situation.slug]
     return edit ? { ...situation, title: edit.detail.title, description: edit.description } : situation
   })
 }
 
-export function getSituationDetail(slug: string | undefined, state: Content = content): SituationDetail | undefined {
-  if (!slug) return undefined
-  return state.edits[slug]?.detail ?? findSituationDetail(slug)
+/** Situácie v jazyku webu; komponent sa prekreslí pri zmene obsahu aj jazyka. */
+export function useSituations() {
+  return getSituations(useContent(), useLang())
 }
 
+export function getSituationDetail(slug: string | undefined, state: Content = content, lang: Lang = 'sk'): SituationDetail | undefined {
+  if (!slug) return undefined
+  const base = findSituationDetail(slug)
+  if (lang !== 'sk') return base && localizeDetail(base, lang)
+  return state.edits[slug]?.detail ?? base
+}
+
+/** Postup v jazyku webu; správa obsahu je vo vnútenej slovenčine, takže upravuje slovenský text. */
 export function useSituationDetail(slug: string | undefined) {
-  return getSituationDetail(slug, useContent())
+  return getSituationDetail(slug, useContent(), useLang())
 }
 
 /** Dátum poslednej úpravy v správe obsahu (ak bol postup upravený). */

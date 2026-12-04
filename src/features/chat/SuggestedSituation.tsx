@@ -1,6 +1,8 @@
 import { Button } from '@id-sk/react'
-import './SuggestedSituation.scss'
+import { useTexts } from '@/shared/i18n'
 import { Hint } from '@/shared/ui'
+import { chatTexts } from './texts'
+import './SuggestedSituation.scss'
 
 type SuggestedSituationProps = {
   title: string
@@ -11,17 +13,18 @@ type SuggestedSituationProps = {
 
 /** Výsledok chatu podľa SDS: „Vaša situácia je“, názov situácie, Otvoriť postup / Nie je to ono. */
 export function SuggestedSituation({ title, onOpen, onReject }: SuggestedSituationProps) {
+  const t = useTexts(chatTexts)
   return (
     <section className="suggested-situation" aria-labelledby="navrhnuta-situacia">
-      <p>Vaša situácia je</p>
+      <p>{t.yourSituation}</p>
       <h3 id="navrhnuta-situacia" className="suggested-situation__title">{title}</h3>
       <div className="suggested-situation__actions">
-        <Hint text="Zavrie chat a otvorí stránku s postupom" side="top">
-          <Button onClick={onOpen}>Otvoriť postup</Button>
+        <Hint text={t.openGuideHint} side="top">
+          <Button onClick={onOpen}>{t.openGuide}</Button>
         </Hint>
         {onReject && (
-          <Hint text="Skúsime nájsť inú situáciu" side="top">
-            <Button variant="secondary" onClick={onReject}>Nie je to ono</Button>
+          <Hint text={t.notItHint} side="top">
+            <Button variant="secondary" onClick={onReject}>{t.notIt}</Button>
           </Hint>
         )}
       </div>

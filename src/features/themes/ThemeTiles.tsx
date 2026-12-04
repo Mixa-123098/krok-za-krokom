@@ -1,6 +1,7 @@
 import { Book, ChevronRight, FileText, Heart, House } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { themes } from '@/data/themes'
+import { getThemes } from '@/data/localized'
+import { defineTexts, useLang, useTexts } from '@/shared/i18n'
 import './ThemeTiles.scss'
 import { Hint } from '@/shared/ui'
 
@@ -10,11 +11,15 @@ const icons = { house: House, heart: Heart, book: Book, 'file-text': FileText }
  * Témy na úvodnej stránke podľa SDS prototypu:
  * desktop – riadok odkazov s ikonou pod vyhľadávaním, mobil – zoznam riadkov so šípkou.
  */
+const texts = defineTexts({ sk: { label: 'Témy' }, en: { label: 'Topics' }, uk: { label: 'Теми' } })
+
 export function ThemeTiles() {
+  const lang = useLang()
+  const t = useTexts(texts)
   return (
-    <nav className="theme-tiles" aria-label="Témy">
+    <nav className="theme-tiles" aria-label={t.label}>
       <ul>
-        {themes.map((theme) => {
+        {getThemes(lang).map((theme) => {
           const Icon = icons[theme.icon]
           return (
             <li key={theme.slug}>

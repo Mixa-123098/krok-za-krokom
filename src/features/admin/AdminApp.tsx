@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { canAccess, useCurrentAccount } from '@/data/accountStore'
+import { ForcedLang } from '@/shared/i18n'
 import { AdminHeader } from './AdminHeader'
 import { AdminOverview } from './AdminOverview'
 import { MessagesPage } from './MessagesPage'
@@ -13,6 +14,7 @@ import { SituationList } from './SituationList'
  * Správa obsahu: prehľad, úprava postupov, kontrola správnosti a správy z podpory.
  * Bez prihlásenia sú dostupné len Prihlásenie a Registrácia; po prihlásení sa otvorí stránka, ktorú chcel používateľ vidieť.
  * Každá úloha má prístup len k svojej časti; inú adresu presmeruje na prehľad.
+ * Správa obsahu je vždy po slovensky (obsah sa upravuje v slovenčine).
  */
 export function AdminApp() {
   const account = useCurrentAccount()
@@ -20,7 +22,7 @@ export function AdminApp() {
   const from = (location.state as { from?: string } | null)?.from ?? '/admin'
 
   return (
-    <>
+    <ForcedLang.Provider value="sk">
       <AdminHeader />
       {account ? (
         <Routes>
@@ -40,6 +42,6 @@ export function AdminApp() {
           <Route path="*" element={<Navigate to="/admin/prihlasenie" replace state={{ from: location.pathname }} />} />
         </Routes>
       )}
-    </>
+    </ForcedLang.Provider>
   )
 }

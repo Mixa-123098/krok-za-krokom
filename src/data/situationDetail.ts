@@ -14,7 +14,7 @@ export const sectionLabels: Record<SectionId, string> = {
 
 export type Urgency = 'high' | 'medium' | 'low'
 
-type Institution = {
+export type Institution = {
   name: string
   details: { label: string; value: string[] }[]
   note: string
@@ -236,11 +236,4 @@ export const situationDetails: SituationDetail[] = [
 
 export function findSituationDetail(slug: string | undefined) {
   return situationDetails.find((detail) => detail.slug === slug)
-}
-
-/** Sekcie stránky situácie v poradí; bez cudzineckej polície chýba objednanie a kontrola termínu. */
-export function sectionsOf(detail: SituationDetail) {
-  const ids: SectionId[] = ['lehota', 'postup', 'institucia', 'doklady']
-  if (detail.appointment) ids.push('objednanie', 'kontrola')
-  return ids.map((id) => ({ id, label: sectionLabels[id] }))
 }

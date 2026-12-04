@@ -56,6 +56,18 @@ const foreignPoliceBratislava: Institution = {
   mapUrl: links.officeMap,
 }
 
+/** Zdravotná poisťovňa – kontakty sú na karte poistenca alebo v zmluve. */
+const healthInsurer: Institution = {
+  name: 'Zdravotná poisťovňa',
+  details: [
+    { label: 'Adresa', value: ['Adresu nájdete na karte poistenca alebo v zmluve.'] },
+    { label: 'Úradné hodiny', value: ['Podľa vašej poisťovne'] },
+    { label: 'Telefón', value: ['Číslo nájdete na karte poistenca alebo v zmluve.'] },
+    { label: 'Jazyk', value: ['Podľa vašej poisťovne'] },
+  ],
+  note: 'Ak nehovoríte po slovensky, vezmite si so sebou niekoho, kto vám pomôže.',
+}
+
 const bookAppointment = {
   title: 'Objednajte si termín',
   text: 'Na oddelení cudzineckej polície si objednajte termín cez objednávací systém.',
@@ -66,7 +78,10 @@ const waitForDecision = { title: 'Počkajte na rozhodnutie', text: 'Polícia roz
 /** Kroky objednania termínu (rovnaké pre všetky situácie na cudzineckej polícii). */
 export const bookingSteps = ['Otvorte objednávací systém', 'Vyberte oddelenie', 'Vyberte dátum a čas', 'Stlačte tlačidlo Objednať termín']
 
-/** Obsah postupov podľa SDS prototypu. */
+/**
+ * Obsah postupov: prvé štyri podľa SDS prototypu, ostatné z výskumu v 3. odovzdávke
+ * (zákon č. 404/2011 Z. z. § 73 a § 111, zákon č. 580/2004 Z. z. § 22, FAQ cudzineckej polície, poisťovne).
+ */
 export const situationDetails: SituationDetail[] = [
   {
     slug: 'strata-dokladu-o-pobyte',
@@ -122,16 +137,7 @@ export const situationDetails: SituationDetail[] = [
       { title: 'Zaplaťte len doplatky', text: 'Ošetrenie hradí poisťovňa, vy platíte len doplatky, napríklad za lieky.' },
       { title: 'Uschovajte si doklady', text: 'Doklady o doplatkoch si ponechajte.' },
     ],
-    institution: {
-      name: 'Zdravotná poisťovňa',
-      details: [
-        { label: 'Adresa', value: ['Adresu nájdete na karte poistenca alebo v zmluve.'] },
-        { label: 'Úradné hodiny', value: ['Podľa vašej poisťovne'] },
-        { label: 'Telefón', value: ['Číslo nájdete na karte poistenca alebo v zmluve.'] },
-        { label: 'Jazyk', value: ['Podľa vašej poisťovne'] },
-      ],
-      note: 'Ak nehovoríte po slovensky, vezmite si so sebou niekoho, kto vám pomôže.',
-    },
+    institution: healthInsurer,
     documents: ['Platný cestovný pas', 'Zmluva o poistení', 'Doklad o zaplatení poistného'],
     appointment: false,
   },
@@ -152,6 +158,78 @@ export const situationDetails: SituationDetail[] = [
     ],
     institution: foreignPoliceBratislava,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o prerušení štúdia', 'Doklad o zaplatení správneho poplatku'],
+    appointment: true,
+  },
+  {
+    slug: 'strata-cestovneho-pasu',
+    title: 'Strata cestovného pasu',
+    theme: { name: 'Strata dokladov', slug: 'strata-dokladov' },
+    deadline: {
+      urgency: 'medium',
+      title: 'Máte 5 pracovných dní',
+      text: 'na ohlásenie straty pasu na cudzineckej polícii',
+    },
+    steps: [
+      bookAppointment,
+      { title: 'Ohláste stratu pasu', text: 'Na oddelení cudzineckej polície ohláste stratu alebo krádež pasu.' },
+      { title: 'Požiadajte o nový pas', text: 'Nový pas vydáva veľvyslanectvo alebo konzulát vašej krajiny.' },
+      { title: 'Nahláste nový pas', text: 'Do 5 pracovných dní od vydania nového pasu to nahláste na oddelení cudzineckej polície.' },
+    ],
+    institution: foreignPoliceBratislava,
+    documents: ['Doklad o pobyte', 'Nový cestovný pas, keď ho budete nahlasovať'],
+    appointment: true,
+  },
+  {
+    slug: 'strata-karty-poistenca',
+    title: 'Strata karty poistenca',
+    theme: { name: 'Strata dokladov', slug: 'strata-dokladov' },
+    deadline: {
+      urgency: 'low',
+      title: 'Nahláste to čo najskôr',
+      text: 'poisťovni, ktorá vám kartu vydala',
+    },
+    steps: [
+      {
+        title: 'Nahláste stratu poisťovni',
+        text: 'Pri verejnom poistení cez elektronickú pobočku, aplikáciu alebo na pobočke. Pri komerčnom poistení tomu, kto vám poistenie predal.',
+      },
+      { title: 'Požiadajte o novú kartu', text: 'Pri verejnom poistení je nová karta zadarmo a príde poštou do 12 až 30 dní.' },
+      {
+        title: 'Kým karta nepríde, ukážte doklad o pobyte',
+        text: 'Pri verejnom poistení sa u lekára preukážete dokladom o pobyte s čipom alebo kartou v aplikácii poisťovne.',
+      },
+    ],
+    institution: healthInsurer,
+    documents: ['Doklad o pobyte alebo cestovný pas', 'Číslo poistnej zmluvy, ak máte komerčné poistenie'],
+    appointment: false,
+  },
+  {
+    slug: 'poskodenie-dokladu-o-pobyte',
+    title: 'Poškodenie dokladu o pobyte',
+    theme: { name: 'Strata dokladov', slug: 'strata-dokladov' },
+    deadline: {
+      urgency: 'medium',
+      title: 'Máte 5 pracovných dní',
+      text: 'na ohlásenie poškodenia a žiadosť o nový doklad o pobyte',
+    },
+    steps: [
+      bookAppointment,
+      prepareDocuments,
+      {
+        title: 'Ohláste poškodenie a podajte žiadosť',
+        text: 'Na oddelení ohláste poškodenie, odovzdajte poškodený doklad a podajte žiadosť o nový doklad o pobyte.',
+      },
+      { title: 'Vyzdvihnite si nový doklad', text: 'Polícia vydá nový doklad do 30 dní od podania žiadosti.' },
+    ],
+    institution: foreignPoliceBratislava,
+    documents: [
+      'Platný cestovný pas',
+      'Poškodený doklad o pobyte',
+      'Vyplnená žiadosť o vydanie dokladu o pobyte',
+      'Jedna farebná fotografia 3 × 3,5 cm',
+      'Doklad o zaplatení správneho poplatku',
+    ],
+    applicationForm: links.applicationForm,
     appointment: true,
   },
 ]

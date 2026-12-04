@@ -22,6 +22,7 @@ export const situations: Situation[] = [
     description: 'Stratili ste pas alebo vám ho ukradli.',
     slug: 'strata-cestovneho-pasu',
     themes: ['strata-dokladov'],
+    ready: true,
   },
   {
     title: 'Lekár bez poistenia',
@@ -35,6 +36,7 @@ export const situations: Situation[] = [
     description: 'Stratili ste kartu zdravotného poistenia.',
     slug: 'strata-karty-poistenca',
     themes: ['strata-dokladov', 'zdravie'],
+    ready: true,
   },
   {
     title: 'Predĺženie pobytu',
@@ -55,6 +57,7 @@ export const situations: Situation[] = [
     description: 'Doklad je zničený alebo nečitateľný.',
     slug: 'poskodenie-dokladu-o-pobyte',
     themes: ['strata-dokladov', 'pobyt'],
+    ready: true,
   },
 ]
 

@@ -2,7 +2,7 @@ import { Button, Input } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { demoAccounts, demoPassword, type Role, signIn } from '@/data/accountStore'
-import { ErrorSummary, type FieldError, Notice, Page, PasswordInput } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Hint, Notice, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
 const demoLabels: Record<Role, string> = { author: 'Autor', reviewer: 'Kontrolór', support: 'Podpora' }
@@ -74,7 +74,9 @@ export function SignInPage() {
       </form>
 
       <p>
-        Nemáte účet? <Link to="/admin/registracia" className="auth-page__link">Zaregistrujte sa</Link>
+        Nemáte účet? <Hint text="Účet sa uloží len v tomto prehliadači">
+          <Link to="/admin/registracia" className="auth-page__link">Zaregistrujte sa</Link>
+        </Hint>
       </p>
     </Page>
   )

@@ -13,6 +13,11 @@
     font-weight: var(--fontweight-bold);
   }
 
+  // Ikona „i“ s vysvetlením farby vpravo v pruhu.
+  &__info {
+    margin-left: auto;
+  }
+
   &__content {
     display: grid;
     gap: var(--spacing-space-1);

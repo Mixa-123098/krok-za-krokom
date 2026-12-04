@@ -1,7 +1,7 @@
 import { Button } from '@id-sk/react'
 import { useState } from 'react'
 import { type MessageStatus, setMessageStatus, useContent } from '@/data/contentStore'
-import { Page, Tag } from '@/shared/ui'
+import { Hint, Page, Tag } from '@/shared/ui'
 import { formatDate, messageLabels } from './labels'
 import './AdminTable.scss'
 import './MessagesPage.scss'
@@ -14,6 +14,12 @@ const filters: { id: Filter; label: string }[] = [
 ]
 
 /** Správy z formulára „Napíšte podpore“: najprv nové, odpoveď e-mailom, potom označiť ako vybavené. */
+const filterHints: Record<string, string> = {
+  new: 'Správy, na ktoré ešte nikto neodpovedal',
+  done: 'Správy, na ktoré ste už odpovedali',
+  all: 'Všetky správy',
+}
+
 export function MessagesPage() {
   const { messages } = useContent()
   const [filter, setFilter] = useState<Filter>('new')
@@ -36,14 +42,15 @@ export function MessagesPage() {
 
       <div className="messages-page__filters" role="group" aria-label="Zobraziť správy">
         {filters.map(({ id, label }) => (
-          <Button
-            key={id}
-            variant={filter === id ? 'primary' : 'secondary'}
-            aria-pressed={filter === id}
-            onClick={() => setFilter(id)}
-          >
-            {label} ({count(id)})
-          </Button>
+          <Hint key={id} text={filterHints[id]}>
+            <Button
+              variant={filter === id ? 'primary' : 'secondary'}
+              aria-pressed={filter === id}
+              onClick={() => setFilter(id)}
+            >
+              {label} ({count(id)})
+            </Button>
+          </Hint>
         ))}
       </div>
 
@@ -60,15 +67,21 @@ export function MessagesPage() {
               <p>{message.text}</p>
               <p>
                 Odpovedať:{' '}
-                <a className="messages-page__mail" href={`mailto:${message.email}?subject=${encodeURIComponent('Krok za krokom – odpoveď podpory')}`}>
-                  {message.email}
-                </a>
+                <Hint text="Otvorí váš e-mailový program s pripravenou odpoveďou">
+                  <a className="messages-page__mail" href={`mailto:${message.email}?subject=${encodeURIComponent('Krok za krokom – odpoveď podpory')}`}>
+                    {message.email}
+                  </a>
+                </Hint>
               </p>
               <div>
                 {message.status === 'new' ? (
-                  <Button variant="secondary" onClick={() => changeStatus(message.id, 'done')}>Označiť ako vybavené</Button>
+                  <Hint text="Na správu ste už odpovedali">
+                    <Button variant="secondary" onClick={() => changeStatus(message.id, 'done')}>Označiť ako vybavené</Button>
+                  </Hint>
                 ) : (
-                  <Button variant="tertiary" onClick={() => changeStatus(message.id, 'new')}>Vrátiť medzi nové</Button>
+                  <Hint text="Správa sa znova zobrazí medzi novými">
+                    <Button variant="tertiary" onClick={() => changeStatus(message.id, 'new')}>Vrátiť medzi nové</Button>
+                  </Hint>
                 )}
               </div>
             </li>

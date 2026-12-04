@@ -26,13 +26,17 @@ export function SiteFooter() {
           </Hint>
         </li>
         <li>
-          <button type="button" className="site-footer__link-button" onClick={openSupport}>
-            Kontaktujte podporu
-          </button>
+          <Hint text="Napíšte nám, odpovieme e-mailom do 2 pracovných dní" side="top">
+            <button type="button" className="site-footer__link-button" onClick={openSupport}>
+              Kontaktujte podporu
+            </button>
+          </Hint>
         </li>
         <li>
           {/* Pre autorov, kontrolórov a podporu; študenti ju nepotrebujú, preto je len v pätičke. */}
-          <a href="/admin">Správa obsahu</a>
+          <Hint text="Pre autorov, kontrolórov a podporu; treba sa prihlásiť" side="top">
+            <a href="/admin">Správa obsahu</a>
+          </Hint>
         </li>
       </ul>
       <p className="site-footer__note">

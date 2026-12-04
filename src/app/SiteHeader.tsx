@@ -76,11 +76,15 @@ export function SiteHeader() {
                 <ArrowLeft size={24} aria-hidden="true" />
               </Button>
             </Hint>
-            <Link className="site-header__mobile-logo" to="/" aria-label="Krok za krokom – prejsť na úvod">
-              <BookOpen size={24} aria-hidden="true" />
-              <span>Krok za krokom</span>
-            </Link>
-            <Link className="site-header__mobile-home" to="/">Úvod</Link>
+            <Hint text="Prejsť na úvodnú stránku">
+              <Link className="site-header__mobile-logo" to="/" aria-label="Krok za krokom – prejsť na úvod">
+                <BookOpen size={24} aria-hidden="true" />
+                <span>Krok za krokom</span>
+              </Link>
+            </Hint>
+            <Hint text="Prejsť na úvodnú stránku">
+              <Link className="site-header__mobile-home" to="/">Úvod</Link>
+            </Hint>
           </div>
         </>
       )}

@@ -5,7 +5,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { editDate, getSituationDetail, getSituations, resetSituation, saveSituation, useContent, useSituationDetail } from '@/data/contentStore'
 import { links } from '@/data/links'
 import type { SituationDetail, Urgency } from '@/data/situationDetail'
-import { ErrorSummary, type FieldError, Notice, Tag } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Hint, Notice, Tag } from '@/shared/ui'
 import { reviewLabels } from './labels'
 import './SituationEditor.scss'
 
@@ -123,11 +123,13 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
         <div className="situation-editor__summary">
           <span className="situation-editor__name">{detail.title}</span>
           {review && <Tag tone={reviewLabels[review.status].tone}>{reviewLabels[review.status].label}</Tag>}
-          <a href={`/situacia/${detail.slug}`} target="_blank" rel="noreferrer" className="situation-editor__web">
-            Zobraziť na webe
-            <ExternalLink size={18} aria-hidden="true" />
-            <span className="sr-only"> (otvorí sa v novom okne)</span>
-          </a>
+          <Hint text="Ako postup vidia študenti; otvorí sa v novom okne">
+            <a href={`/situacia/${detail.slug}`} target="_blank" rel="noreferrer" className="situation-editor__web">
+              Zobraziť na webe
+              <ExternalLink size={18} aria-hidden="true" />
+              <span className="sr-only"> (otvorí sa v novom okne)</span>
+            </a>
+          </Hint>
         </div>
       </header>
 
@@ -136,15 +138,17 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
           <ul>
             {parts.map((part) => (
               <li key={part.id}>
-                <a
-                  href={`#${part.id}`}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    goTo(part.id)
-                  }}
-                >
-                  {part.label}
-                </a>
+                <Hint text="Prejsť na túto časť formulára" side="right">
+                  <a
+                    href={`#${part.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      goTo(part.id)
+                    }}
+                  >
+                    {part.label}
+                  </a>
+                </Hint>
               </li>
             ))}
           </ul>
@@ -254,15 +258,17 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
                 </li>
               ))}
             </ol>
-            <Button
-              id="ed-pridat-krok"
-              type="button"
-              variant="secondary"
-              onClick={() => change({ steps: [...draft.steps, { title: '', text: '' }] })}
-            >
-              <Plus size={20} aria-hidden="true" />
-              Pridať krok
-            </Button>
+            <Hint text="Pridá prázdny krok na koniec zoznamu">
+              <Button
+                id="ed-pridat-krok"
+                type="button"
+                variant="secondary"
+                onClick={() => change({ steps: [...draft.steps, { title: '', text: '' }] })}
+              >
+                <Plus size={20} aria-hidden="true" />
+                Pridať krok
+              </Button>
+            </Hint>
           </fieldset>
 
           <fieldset id="institucia" className="situation-editor__part">
@@ -320,16 +326,18 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
                 )
               })}
             </ul>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() =>
-                change({ institution: { ...draft.institution, details: [...draft.institution.details, { label: '', value: [''] }] } })
-              }
-            >
-              <Plus size={20} aria-hidden="true" />
-              Pridať údaj
-            </Button>
+            <Hint text="Pridá riadok, napríklad telefón alebo e-mail">
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() =>
+                  change({ institution: { ...draft.institution, details: [...draft.institution.details, { label: '', value: [''] }] } })
+                }
+              >
+                <Plus size={20} aria-hidden="true" />
+                Pridať údaj
+              </Button>
+            </Hint>
             <Input
               id="ed-poznamka"
               label="Poznámka pod údajmi"
@@ -373,15 +381,17 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
                 </li>
               ))}
             </ol>
-            <Button
-              id="ed-pridat-doklad"
-              type="button"
-              variant="secondary"
-              onClick={() => change({ documents: [...draft.documents, ''] })}
-            >
-              <Plus size={20} aria-hidden="true" />
-              Pridať doklad
-            </Button>
+            <Hint text="Pridá doklad na koniec zoznamu">
+              <Button
+                id="ed-pridat-doklad"
+                type="button"
+                variant="secondary"
+                onClick={() => change({ documents: [...draft.documents, ''] })}
+              >
+                <Plus size={20} aria-hidden="true" />
+                Pridať doklad
+              </Button>
+            </Hint>
             <Checkbox
               id="ed-ziadost"
               label="Zobraziť tlačidlo Stiahnuť žiadosť"
@@ -403,14 +413,20 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
           </fieldset>
 
           <div className="situation-editor__bar">
-            <Button type="submit">Uložiť zmeny</Button>
-            <Button asChild variant="tertiary">
-              <Link to="/admin/postupy">Späť na postupy</Link>
-            </Button>
-            {edited && (
-              <Button type="button" variant="secondary" className="situation-editor__restore" onClick={restore}>
-                Vrátiť pôvodné znenie
+            <Hint text="Zmeny sa hneď zobrazia na webe a postup bude čakať na kontrolu" side="top">
+              <Button type="submit">Uložiť zmeny</Button>
+            </Hint>
+            <Hint text="Neuložené zmeny sa stratia" side="top">
+              <Button asChild variant="tertiary">
+                <Link to="/admin/postupy">Späť na postupy</Link>
               </Button>
+            </Hint>
+            {edited && (
+              <Hint text="Zahodí všetky úpravy a vráti text z prototypu" side="top">
+                <Button type="button" variant="secondary" className="situation-editor__restore" onClick={restore}>
+                  Vrátiť pôvodné znenie
+                </Button>
+              </Hint>
             )}
           </div>
         </form>
@@ -431,18 +447,24 @@ type ItemActionsProps = {
 function ItemActions({ name, index, count, onMove, onRemove }: ItemActionsProps) {
   return (
     <div className="situation-editor__item-actions">
-      <Button type="button" variant="tertiary" size="sm" disabled={index === 0} onClick={() => onMove(-1)}>
-        <ArrowUp size={18} aria-hidden="true" />
-        Vyššie<span className="sr-only">: {name}</span>
-      </Button>
-      <Button type="button" variant="tertiary" size="sm" disabled={index === count - 1} onClick={() => onMove(1)}>
-        <ArrowDown size={18} aria-hidden="true" />
-        Nižšie<span className="sr-only">: {name}</span>
-      </Button>
-      <Button type="button" variant="tertiary" size="sm" onClick={onRemove}>
-        <Trash2 size={18} aria-hidden="true" />
-        Odstrániť<span className="sr-only">: {name}</span>
-      </Button>
+      <Hint text="Posunúť o jedno miesto vyššie">
+        <Button type="button" variant="tertiary" size="sm" disabled={index === 0} onClick={() => onMove(-1)}>
+          <ArrowUp size={18} aria-hidden="true" />
+          Vyššie<span className="sr-only">: {name}</span>
+        </Button>
+      </Hint>
+      <Hint text="Posunúť o jedno miesto nižšie">
+        <Button type="button" variant="tertiary" size="sm" disabled={index === count - 1} onClick={() => onMove(1)}>
+          <ArrowDown size={18} aria-hidden="true" />
+          Nižšie<span className="sr-only">: {name}</span>
+        </Button>
+      </Hint>
+      <Hint text="Odstrániť; zmena platí až po uložení">
+        <Button type="button" variant="tertiary" size="sm" onClick={onRemove}>
+          <Trash2 size={18} aria-hidden="true" />
+          Odstrániť<span className="sr-only">: {name}</span>
+        </Button>
+      </Hint>
     </div>
   )
 }

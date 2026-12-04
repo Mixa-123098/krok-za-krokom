@@ -57,7 +57,9 @@ export function AdminHeader() {
                     <span className="admin-header__role">{roleLabels[account.role]}</span>
                   </span>
                 </span>
-                <Button variant="tertiary" size="sm" onClick={signOut}>Odhlásiť sa</Button>
+                <Hint text="Odhlásiť sa z tohto prehliadača">
+                  <Button variant="tertiary" size="sm" onClick={signOut}>Odhlásiť sa</Button>
+                </Hint>
               </>
             )}
           </div>

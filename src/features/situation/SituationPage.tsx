@@ -93,9 +93,11 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
             {situation.deadline.title}
           </p>
           <p className="situation-page__deadline-text">{situation.deadline.text}</p>
-          <Button variant="tertiary" size="sm" className="situation-page__next" onClick={() => goToSection(nextSection.id)}>
-            Ďalej: {nextSection.label}
-          </Button>
+          <Hint text="Prejsť na ďalšiu časť stránky">
+            <Button variant="tertiary" size="sm" className="situation-page__next" onClick={() => goToSection(nextSection.id)}>
+              Ďalej: {nextSection.label}
+            </Button>
+          </Hint>
         </section>
 
         <div className="situation-page__content">

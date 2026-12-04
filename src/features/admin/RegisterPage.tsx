@@ -2,7 +2,7 @@ import { Button, Input, Radio, RadioGroup } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { accountExists, register, type Role, roleLabels } from '@/data/accountStore'
-import { ErrorSummary, type FieldError, Page, PasswordInput } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Hint, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -115,7 +115,9 @@ export function RegisterPage() {
           variant={errorFor('reg-heslo-znova') ? 'error' : 'default'}
           errorDescription={errorFor('reg-heslo-znova')}
         />
-        <Button type="submit" disabled={busy}>Vytvoriť účet</Button>
+        <Hint text="Po vytvorení účtu vás rovno prihlásime">
+          <Button type="submit" disabled={busy}>Vytvoriť účet</Button>
+        </Hint>
       </form>
 
       <p>

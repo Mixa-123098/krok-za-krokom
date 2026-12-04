@@ -1,4 +1,5 @@
 import { type MouseEvent, useEffect, useId, useRef } from 'react'
+import { Hint } from './Hint'
 import './ErrorSummary.scss'
 
 export type FieldError = { fieldId: string; message: string }
@@ -30,7 +31,9 @@ export function ErrorSummary({ errors, focusKey, title = 'Formulár obsahuje chy
       <ul className="error-summary__list">
         {errors.map((error) => (
           <li key={error.fieldId}>
-            <a href={`#${error.fieldId}`} onClick={(event) => focusField(event, error.fieldId)}>{error.message}</a>
+            <Hint text="Prejsť na pole s chybou" side="right">
+              <a href={`#${error.fieldId}`} onClick={(event) => focusField(event, error.fieldId)}>{error.message}</a>
+            </Hint>
           </li>
         ))}
       </ul>

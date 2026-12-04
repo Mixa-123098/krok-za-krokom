@@ -1,7 +1,7 @@
 import { Button, Input, Textarea } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { addSupportMessage } from '@/data/contentStore'
-import { ErrorSummary, type FieldError } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Hint } from '@/shared/ui'
 import { SupportSuccess } from './SupportSuccess'
 import './SupportForm.scss'
 
@@ -44,6 +44,7 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
       {errors.length > 0 && <ErrorSummary errors={errors} focusKey={attempts} />}
       <Input
         id="podpora-email"
+        tooltip={{ content: 'Na tento e-mail vám pošleme odpoveď.', ariaLabel: 'Načo je e-mail' }}
         data-autofocus
         type="email"
         label="E-mail"
@@ -57,6 +58,7 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
       />
       <Textarea
         id="podpora-popis"
+        tooltip={{ content: 'Napíšte, čo sa stalo alebo čo potrebujete vybaviť. Ak ste niečo stratili, napíšte čo, kedy a kde.', ariaLabel: 'Čo napísať' }}
         label="Čo sa stalo?"
         placeholder="Opíšte svoju situáciu vlastnými slovami."
         required
@@ -66,7 +68,9 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
         variant={errorFor('podpora-popis') ? 'error' : 'default'}
         errorDescription={errorFor('podpora-popis')}
       />
-      <Button type="submit" className="support-form__submit">Odoslať</Button>
+      <Hint text="Odpovieme vám e-mailom do 2 pracovných dní" side="top">
+        <Button type="submit" className="support-form__submit">Odoslať</Button>
+      </Hint>
     </form>
   )
 }

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { canAccess, useCurrentAccount } from '@/data/accountStore'
 import { getSituations, type ReviewStatus, setReview, useContent } from '@/data/contentStore'
-import { Page, Tag } from '@/shared/ui'
+import { Hint, Page, Tag } from '@/shared/ui'
 import { formatDate, reviewLabels } from './labels'
 import './AdminTable.scss'
 import './ReviewPage.scss'
@@ -83,12 +83,18 @@ export function ReviewPage() {
                     </p>
                     {review.note && <p className="review-page__note">{review.note}</p>}
                     <p className="review-page__links">
-                      <a href={`/situacia/${situation.slug}`} target="_blank" rel="noreferrer" className="review-page__link">
-                        Zobraziť na webe
-                        <ExternalLink size={18} aria-hidden="true" />
-                        <span className="sr-only"> (otvorí sa v novom okne)</span>
-                      </a>
-                      {canEdit && <Link to={`/admin/postupy/${situation.slug}`} className="review-page__link">Upraviť postup</Link>}
+                      <Hint text="Ako postup vidia študenti; otvorí sa v novom okne">
+                        <a href={`/situacia/${situation.slug}`} target="_blank" rel="noreferrer" className="review-page__link">
+                          Zobraziť na webe
+                          <ExternalLink size={18} aria-hidden="true" />
+                          <span className="sr-only"> (otvorí sa v novom okne)</span>
+                        </a>
+                      </Hint>
+                      {canEdit && (
+                        <Hint text="Otvoriť postup v editore">
+                          <Link to={`/admin/postupy/${situation.slug}`} className="review-page__link">Upraviť postup</Link>
+                        </Hint>
+                      )}
                     </p>
 
                     {reporting === situation.slug ? (
@@ -104,18 +110,26 @@ export function ReviewPage() {
                           errorDescription={noteError || undefined}
                         />
                         <div className="review-page__actions">
-                          <Button onClick={() => saveReport(situation.slug, situation.title)}>Uložiť poznámku</Button>
-                          <Button variant="tertiary" onClick={() => setReporting(null)}>Zrušiť</Button>
+                          <Hint text="Postup sa označí na aktualizáciu a autor uvidí vašu poznámku">
+                            <Button onClick={() => saveReport(situation.slug, situation.title)}>Uložiť poznámku</Button>
+                          </Hint>
+                          <Hint text="Zavrieť bez uloženia">
+                            <Button variant="tertiary" onClick={() => setReporting(null)}>Zrušiť</Button>
+                          </Hint>
                         </div>
                       </div>
                     ) : (
                       <div className="review-page__actions">
                         {status !== 'approved' && (
-                          <Button variant="secondary" onClick={() => approve(situation.slug, situation.title)}>
-                            Označiť ako overené
-                          </Button>
+                          <Hint text="Postup je správny a aktuálny">
+                            <Button variant="secondary" onClick={() => approve(situation.slug, situation.title)}>
+                              Označiť ako overené
+                            </Button>
+                          </Hint>
                         )}
-                        <Button variant="secondary" onClick={() => startReport(situation.slug)}>Treba aktualizovať</Button>
+                        <Hint text="Napíšete autorovi, čo treba opraviť">
+                          <Button variant="secondary" onClick={() => startReport(situation.slug)}>Treba aktualizovať</Button>
+                        </Hint>
                       </div>
                     )}
                   </li>

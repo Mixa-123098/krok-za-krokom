@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { editDate, getSituations, useContent } from '@/data/contentStore'
 import { themes } from '@/data/themes'
-import { Page, Tag } from '@/shared/ui'
+import { Hint, Page, Tag } from '@/shared/ui'
 import { formatDate, reviewLabels } from './labels'
 import './AdminTable.scss'
 
@@ -30,7 +30,9 @@ export function SituationList() {
             return (
               <tr key={situation.slug}>
                 <td data-label="Postup">
-                  <Link to={`/admin/postupy/${situation.slug}`} className="admin-table__title">{situation.title}</Link>
+                  <Hint text="Upraviť tento postup">
+                    <Link to={`/admin/postupy/${situation.slug}`} className="admin-table__title">{situation.title}</Link>
+                  </Hint>
                   <span className="admin-table__secondary">{situation.description}</span>
                 </td>
                 <td data-label="Téma">{theme?.name}</td>

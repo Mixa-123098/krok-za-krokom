@@ -1,7 +1,7 @@
 import { Button } from '@id-sk/react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Notice } from '@/shared/ui'
+import { Hint, Notice } from '@/shared/ui'
 import { ChatInput } from './ChatInput'
 import { ChatMessage } from './ChatMessage'
 import { DocumentPhoto } from './DocumentPhoto'
@@ -120,8 +120,12 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
   const isLast = (message: Message) => message.id === messages.length - 1
   const yesNo = (
     <div className="chat-conversation__actions">
-      <Button variant="secondary" onClick={answerYes}>Áno</Button>
-      <Button variant="secondary" onClick={() => answerNo()}>Nie</Button>
+      <Hint text="Ukážem vám postup pre túto situáciu" side="top">
+        <Button variant="secondary" onClick={answerYes}>Áno</Button>
+      </Hint>
+      <Hint text={noCount === 0 ? 'Skúsime to inými slovami' : 'Ponúknem vám kontakt na podporu'} side="top">
+        <Button variant="secondary" onClick={() => answerNo()}>Nie</Button>
+      </Hint>
     </div>
   )
 
@@ -148,8 +152,12 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
             )}
             {message.attachment === 'support-choice' && isLast(message) && (
               <div className="chat-conversation__actions">
-                <Button onClick={onOpenSupport}>Kontaktovať podporu</Button>
-                <Button variant="secondary" onClick={restart}>Skúsiť znova</Button>
+                <Hint text="Otvorí formulár; odpovieme e-mailom do 2 pracovných dní" side="top">
+                  <Button onClick={onOpenSupport}>Kontaktovať podporu</Button>
+                </Hint>
+                <Hint text="Začať rozhovor odznova" side="top">
+                  <Button variant="secondary" onClick={restart}>Skúsiť znova</Button>
+                </Hint>
               </div>
             )}
           </div>

@@ -1,5 +1,6 @@
 import { Button } from '@id-sk/react'
 import './SuggestedSituation.scss'
+import { Hint } from '@/shared/ui'
 
 type SuggestedSituationProps = {
   title: string
@@ -15,8 +16,14 @@ export function SuggestedSituation({ title, onOpen, onReject }: SuggestedSituati
       <p>Vaša situácia je</p>
       <h3 id="navrhnuta-situacia" className="suggested-situation__title">{title}</h3>
       <div className="suggested-situation__actions">
-        <Button onClick={onOpen}>Otvoriť postup</Button>
-        {onReject && <Button variant="secondary" onClick={onReject}>Nie je to ono</Button>}
+        <Hint text="Zavrie chat a otvorí stránku s postupom" side="top">
+          <Button onClick={onOpen}>Otvoriť postup</Button>
+        </Hint>
+        {onReject && (
+          <Hint text="Skúsime nájsť inú situáciu" side="top">
+            <Button variant="secondary" onClick={onReject}>Nie je to ono</Button>
+          </Hint>
+        )}
       </div>
     </section>
   )

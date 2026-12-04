@@ -1,4 +1,5 @@
 import './MessageSuggestions.scss'
+import { Hint } from '@/shared/ui'
 
 type MessageSuggestionsProps = { items: string[]; onSelect: (text: string) => void }
 
@@ -8,7 +9,9 @@ export function MessageSuggestions({ items, onSelect }: MessageSuggestionsProps)
     <ul className="message-suggestions" aria-label="Navrhnuté správy">
       {items.map((text) => (
         <li key={text}>
-          <button type="button" onClick={() => onSelect(text)}>{text}</button>
+          <Hint text="Odoslať túto správu chatbotovi" side="top">
+            <button type="button" onClick={() => onSelect(text)}>{text}</button>
+          </Hint>
         </li>
       ))}
     </ul>

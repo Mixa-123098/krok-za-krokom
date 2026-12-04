@@ -2,6 +2,17 @@ import { Calendar, ChevronRight, CircleCheck, Clock, FileText, List, MapPin } fr
 import type { MouseEvent } from 'react'
 import type { SectionId } from '@/data/situationDetail'
 import './SectionMenu.scss'
+import { Hint } from '@/shared/ui'
+
+/** Čo nájdete v časti stránky (nápoveda pri položke menu). */
+const hints: Record<SectionId, string> = {
+  lehota: 'Dokedy to musíte vybaviť',
+  postup: 'Čo máte urobiť, krok za krokom',
+  institucia: 'Kam ísť: adresa, úradné hodiny a kontakt',
+  doklady: 'Čo si máte priniesť so sebou',
+  objednanie: 'Ako si objednať termín na oddelení',
+  kontrola: 'Ako overiť, že máte termín objednaný',
+}
 
 const icons = { lehota: Clock, postup: List, institucia: MapPin, doklady: FileText, objednanie: Calendar, kontrola: CircleCheck }
 
@@ -26,16 +37,18 @@ export function SectionMenu({ sections, active, onSelect }: SectionMenuProps) {
           const isActive = id === active
           return (
             <li key={id}>
-              <a
-                href={`#${id}`}
-                className={isActive ? 'section-menu__item section-menu__item--active' : 'section-menu__item'}
-                aria-current={isActive ? 'location' : undefined}
-                onClick={(event) => select(event, id)}
-              >
-                <Icon size={20} aria-hidden="true" />
-                <span>{label}</span>
-                <ChevronRight className="section-menu__arrow" size={20} aria-hidden="true" />
-              </a>
+              <Hint text={hints[id]} side="right">
+                <a
+                  href={`#${id}`}
+                  className={isActive ? 'section-menu__item section-menu__item--active' : 'section-menu__item'}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(event) => select(event, id)}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                  <span>{label}</span>
+                  <ChevronRight className="section-menu__arrow" size={20} aria-hidden="true" />
+                </a>
+              </Hint>
             </li>
           )
         })}

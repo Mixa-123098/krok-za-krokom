@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { canAccess, roleLabels, type Section, useCurrentAccount } from '@/data/accountStore'
 import { getSituations, useContent } from '@/data/contentStore'
-import { Page, Tag } from '@/shared/ui'
+import { Hint, Page, Tag } from '@/shared/ui'
 import { plural } from './labels'
 import './AdminOverview.scss'
 
@@ -21,13 +21,14 @@ export function AdminOverview() {
   const outdated = reviews.filter((review) => review.status === 'outdated').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
 
-  const cards: { section: Section; icon: typeof FileText; title: string; href: string; status: ReactNode; text: string }[] = [
+  const cards: { section: Section; icon: typeof FileText; title: string; href: string; status: ReactNode; hint: string; text: string }[] = [
     {
       section: 'postupy',
       icon: FileText,
       title: 'Postupy',
       href: '/admin/postupy',
       status: <Tag tone="neutral">{plural(situations.length, 'postup', 'postupy', 'postupov')}</Tag>,
+      hint: 'Zoznam postupov a ich úprava',
       text: 'Upravte lehotu, kroky, inštitúciu a doklady. Zmeny sa hneď prejavia na webe.',
     },
     {
@@ -42,6 +43,7 @@ export function AdminOverview() {
           {pending + outdated === 0 && <Tag tone="success">Všetko je overené</Tag>}
         </>
       ),
+      hint: 'Postupy, ktoré treba overiť alebo aktualizovať',
       text: 'Overte, či sú postupy správne a aktuálne. Po každej úprave postup čaká na kontrolu.',
     },
     {
@@ -54,6 +56,7 @@ export function AdminOverview() {
       ) : (
         <Tag tone="neutral">Žiadne nové správy</Tag>
       ),
+      hint: 'Správy od študentov z formulára podpory',
       text: 'Správy, ktoré študenti poslali cez formulár podpory. Odpovedzte e-mailom do 2 pracovných dní.',
     },
   ]
@@ -63,11 +66,13 @@ export function AdminOverview() {
       <h1>Správa obsahu</h1>
       {account && <p className="admin-overview__lead">Vaša úloha: {roleLabels[account.role]}.</p>}
       <ul className="admin-overview__cards">
-        {cards.filter(({ section }) => canAccess(account, section)).map(({ icon: Icon, title, href, status, text }) => (
+        {cards.filter(({ section }) => canAccess(account, section)).map(({ icon: Icon, title, href, status, hint, text }) => (
           <li key={href} className="admin-overview__card">
             <Icon className="admin-overview__icon" size={32} aria-hidden="true" />
             <h2>
-              <Link to={href} className="admin-overview__link">{title}</Link>
+              <Hint text={hint}>
+                <Link to={href} className="admin-overview__link">{title}</Link>
+              </Hint>
             </h2>
             <div className="admin-overview__status">{status}</div>
             <p>{text}</p>

@@ -12,6 +12,7 @@
   "dependencies": {
     "@id-sk/react": "^3.2.0",
     "lucide-react": "^1.81.0",
+    "radix-ui": "^1.8.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.18.7"

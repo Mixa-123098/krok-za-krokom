@@ -33,6 +33,7 @@ export function ChatbotProvider({ children }: { children: ReactNode }) {
         open={view !== null}
         onClose={close}
         placement={view === 'chat' ? placement : 'modal'}
+        contentKey={view ?? undefined}
       >
         {view === 'support' ? (
           <SupportForm onClose={close} />

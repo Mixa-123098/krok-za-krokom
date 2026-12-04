@@ -6,6 +6,7 @@ import { HomePage } from '@/features/home'
 import { ResultsPage } from '@/features/search'
 import { PreparingPage, SituationPage } from '@/features/situation'
 import { ThemePage } from '@/features/themes'
+import { HintProvider } from '@/shared/ui'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 
@@ -29,19 +30,19 @@ function AppLayout() {
   const handleLinks = useInternalLinks()
   // Správa obsahu má vlastnú hlavičku a nemá pätičku verejného webu.
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
-  const firstRender = useRef(true)
+  const lastPath = useRef(pathname)
 
   // Po prechode na inú stránku: hore a fokus na obsah, aby čítačka obrazovky začala od neho.
+  // Pri prvom načítaní fokus nepresúvame, aby prvý Tab viedol na „Preskočiť na obsah“.
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false
-      return
-    }
+    if (lastPath.current === pathname) return
+    lastPath.current = pathname
     window.scrollTo(0, 0)
     document.getElementById('obsah')?.focus({ preventScroll: true })
   }, [pathname])
 
   return (
+    <HintProvider>
     <ChatbotProvider>
       <div className="app-shell" onClick={handleLinks}>
         <a className="skip-link" href="#obsah">Preskočiť na obsah</a>
@@ -64,6 +65,7 @@ function AppLayout() {
         )}
       </div>
     </ChatbotProvider>
+    </HintProvider>
   )
 }
 

@@ -1,5 +1,6 @@
 import { Button, Input } from '@id-sk/react'
 import { Search, X } from 'lucide-react'
+import { Hint } from '@/shared/ui'
 import { type FocusEvent, type FormEvent, type KeyboardEvent, useId, useRef, useState } from 'react'
 import type { Situation } from '@/data/situations'
 import { matchParts } from './searchSituations'
@@ -41,11 +42,24 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
   }
 
-  const closeOnEscape = (event: KeyboardEvent) => {
+  // Klávesnica: šípky prechádzajú medzi poľom a návrhmi, Esc zoznam zavrie a vráti fokus do poľa.
+  const handleKeys = (event: KeyboardEvent<HTMLFormElement>) => {
     if (event.key === 'Escape' && showList) {
       setOpen(false)
       inputRef.current?.focus()
+      return
     }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+    if (!showList) {
+      if (event.key === 'ArrowDown' && items.length) setOpen(true)
+      return
+    }
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('.search-box__suggestions button'))
+    const current = options.indexOf(document.activeElement as HTMLButtonElement)
+    const next = event.key === 'ArrowDown' ? Math.min(current + 1, options.length - 1) : current - 1
+    event.preventDefault()
+    if (next < 0) inputRef.current?.focus()
+    else options[next]?.focus()
   }
 
   const clear = () => {
@@ -60,7 +74,7 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
       onSubmit={submit}
       onFocus={() => setOpen(true)}
       onBlur={closeIfOutside}
-      onKeyDown={closeOnEscape}
+      onKeyDown={handleKeys}
     >
       <div className={filled ? 'search-box__field search-box__field--filled' : 'search-box__field'}>
         {!filled && <Search className="search-box__icon" size={24} aria-hidden="true" />}
@@ -73,17 +87,24 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
           placeholder="Napríklad: strata dokladu o pobyte"
           autoComplete="off"
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value)
+            setOpen(true)
+          }}
         />
         {filled &&
           (onClear ? (
-            <Button type="button" variant="tertiary" iconOnly aria-label="Vymazať" className="search-box__action" onClick={clear}>
-              <X size={24} aria-hidden="true" />
-            </Button>
+            <Hint text="Vymazať hľadaný text">
+              <Button type="button" variant="tertiary" iconOnly aria-label="Vymazať" className="search-box__action" onClick={clear}>
+                <X size={24} aria-hidden="true" />
+              </Button>
+            </Hint>
           ) : (
-            <Button type="submit" variant="tertiary" iconOnly aria-label="Hľadať" className="search-box__action">
-              <Search size={24} aria-hidden="true" />
-            </Button>
+            <Hint text="Hľadať">
+              <Button type="submit" variant="tertiary" iconOnly aria-label="Hľadať" className="search-box__action">
+                <Search size={24} aria-hidden="true" />
+              </Button>
+            </Hint>
           ))}
       </div>
       {showList && (

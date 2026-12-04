@@ -1,6 +1,7 @@
 import { Button } from '@id-sk/react'
 import { X } from 'lucide-react'
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef } from 'react'
+import { Hint } from './Hint'
 import './Dialog.scss'
 
 type DialogProps = {
@@ -9,11 +10,13 @@ type DialogProps = {
   onClose: () => void
   /** modal: v strede so stmavením, fokus zostáva v okne; corner: malé okno v pravom dolnom rohu, stránka zostáva dostupná. */
   placement?: 'modal' | 'corner'
+  /** Pri zmene obsahu okna (napr. chat → podpora) sa fokus nastaví nanovo. */
+  contentKey?: string
   children: ReactNode
 }
 
 /** Okno na natívnom <dialog>; Esc ho zatvorí v oboch režimoch. */
-export function Dialog({ title, open, onClose, placement = 'modal', children }: DialogProps) {
+export function Dialog({ title, open, onClose, placement = 'modal', contentKey, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   // Zatvorenie z kódu (prepnutie režimu) nemá zavolať onClose; udalosť close príde až neskôr.
@@ -32,6 +35,11 @@ export function Dialog({ title, open, onClose, placement = 'modal', children }: 
       else dialog.show()
     }
   }, [open, placement])
+
+  // Fokus na prvok, ktorým sa v okne začína (pole správy, e-mail); inak ostane na prvom tlačidle.
+  useEffect(() => {
+    if (open) ref.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+  }, [open, placement, contentKey])
 
   // Nemodálne okno nezatvára Esc samo od seba.
   const closeOnEscape = (event: KeyboardEvent) => {
@@ -54,9 +62,11 @@ export function Dialog({ title, open, onClose, placement = 'modal', children }: 
     >
       <header className="dialog__header">
         <h2 id={titleId} className="dialog__title">{title}</h2>
-        <Button variant="tertiary" iconOnly aria-label="Zavrieť okno" onClick={onClose}>
-          <X size={24} aria-hidden="true" />
-        </Button>
+        <Hint text="Zavrieť okno (Esc)">
+          <Button variant="tertiary" iconOnly aria-label="Zavrieť okno" onClick={onClose}>
+            <X size={24} aria-hidden="true" />
+          </Button>
+        </Hint>
       </header>
       <div className="dialog__body">{open && children}</div>
     </dialog>

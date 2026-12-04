@@ -1,5 +1,6 @@
 import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
 import { ArrowLeft, BookOpen, Moon } from 'lucide-react'
+import { Hint } from '@/shared/ui'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
@@ -56,9 +57,11 @@ export function SiteHeader() {
         actions={
           <div className="site-header__actions">
             <LanguagePicker languages={[{ value: 'sk', label: 'SK' }]} value="sk" />
-            <Button variant="tertiary" iconOnly aria-label="Tmavý režim (v prototype nefunkčný)">
-              <Moon size={24} aria-hidden="true" />
-            </Button>
+            <Hint text="Tmavý režim (v prototype zatiaľ nefunguje)">
+              <Button variant="tertiary" iconOnly aria-label="Tmavý režim (v prototype nefunkčný)">
+                <Moon size={24} aria-hidden="true" />
+              </Button>
+            </Hint>
           </div>
         }
       />
@@ -68,9 +71,11 @@ export function SiteHeader() {
             <WebsiteNavigation items={items} ariaLabel="Témy" />
           </div>
           <div className="site-header__mobile-bar">
-            <Button variant="tertiary" iconOnly aria-label="Späť" onClick={goBack}>
-              <ArrowLeft size={24} aria-hidden="true" />
-            </Button>
+            <Hint text="Späť na predchádzajúcu stránku">
+              <Button variant="tertiary" iconOnly aria-label="Späť" onClick={goBack}>
+                <ArrowLeft size={24} aria-hidden="true" />
+              </Button>
+            </Hint>
             <Link className="site-header__mobile-logo" to="/" aria-label="Krok za krokom – prejsť na úvod">
               <BookOpen size={24} aria-hidden="true" />
               <span>Krok za krokom</span>

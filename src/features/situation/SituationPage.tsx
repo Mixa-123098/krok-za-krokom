@@ -5,7 +5,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
 import { useSituationDetail } from '@/data/contentStore'
 import { bookingSteps, type SectionId, sectionsOf, type SituationDetail } from '@/data/situationDetail'
-import { Notice, Page } from '@/shared/ui'
+import { Hint, Notice, Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
 import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
@@ -18,11 +18,13 @@ const newWindow = <span className="sr-only"> (otvorí sa v novom okne)</span>
 
 function ExternalLinkText({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="situation-section__external">
-      {children}
-      <ExternalLink size={18} aria-hidden="true" />
-      {newWindow}
-    </a>
+    <Hint text="Otvorí sa v novom okne">
+      <a href={href} target="_blank" rel="noreferrer" className="situation-section__external">
+        {children}
+        <ExternalLink size={18} aria-hidden="true" />
+        {newWindow}
+      </a>
+    </Hint>
   )
 }
 
@@ -126,12 +128,14 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
               ))}
             </CheckboxGroup>
             {situation.applicationForm && (
-              <Button asChild variant="secondary">
-                <a href={situation.applicationForm} target="_blank" rel="noreferrer">
-                  Stiahnuť žiadosť
-                  {newWindow}
-                </a>
-              </Button>
+              <Hint text="Otvorí sa v novom okne">
+                <Button asChild variant="secondary">
+                  <a href={situation.applicationForm} target="_blank" rel="noreferrer">
+                    Stiahnuť žiadosť
+                    {newWindow}
+                  </a>
+                </Button>
+              </Hint>
             )}
             <div className="situation-section__status" aria-live="polite">
               {touched && <DocumentStatus documents={situation.documents} checked={checked} />}

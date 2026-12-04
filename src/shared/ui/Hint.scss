@@ -1,0 +1,11 @@
+// Kratší text ako pri tooltipe ID-SK s ikonou, preto menší vnútorný okraj.
+.hint {
+  z-index: 200;
+  width: max-content;
+  max-width: 290px;
+  padding: var(--spacing-space-2) var(--spacing-space-3);
+
+  &__arrow {
+    fill: var(--neutral-900);
+  }
+}

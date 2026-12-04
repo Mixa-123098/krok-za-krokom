@@ -1,5 +1,6 @@
 import { Button, Input } from '@id-sk/react'
 import { SendHorizontal } from 'lucide-react'
+import { Hint } from '@/shared/ui'
 import type { FormEvent } from 'react'
 import './ChatInput.scss'
 
@@ -18,14 +19,17 @@ export function ChatInput({ value, onChange, onSend }: ChatInputProps) {
     <form className="chat-input" onSubmit={submit}>
       <Input
         aria-label="Správa pre chatbota"
+        data-autofocus
         placeholder="Napíšte správu"
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
-      <Button type="submit" iconOnly aria-label="Odoslať správu" disabled={empty}>
-        <SendHorizontal size={24} aria-hidden="true" />
-      </Button>
+      <Hint text="Odoslať správu (Enter)" side="top">
+        <Button type="submit" iconOnly aria-label="Odoslať správu" disabled={empty}>
+          <SendHorizontal size={24} aria-hidden="true" />
+        </Button>
+      </Hint>
     </form>
   )
 }

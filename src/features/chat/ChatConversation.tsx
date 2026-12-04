@@ -54,11 +54,30 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
   const [noCount, setNoCount] = useState(0)
   const [draft, setDraft] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const started = useRef(false)
   const navigate = useNavigate()
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: 'end' })
   }, [messages])
+
+  // Klávesnica: po odpovedi chatbota fokus na prvú možnosť odpovede (Áno, Otvoriť postup, Kontaktovať podporu),
+  // pri „Skúsme to inak“ späť do poľa správy.
+  useEffect(() => {
+    const root = rootRef.current
+    // Pri otvorení okna fokus nastaví Dialog (data-autofocus); tu len pri zmene rozhovoru.
+    if (!started.current) {
+      started.current = true
+      return
+    }
+    if (!root) return
+    const target =
+      stage === 'retry' || stage === 'intro'
+        ? root.querySelector<HTMLElement>('[data-autofocus]')
+        : Array.from(root.querySelectorAll('.chat-conversation__entry')).at(-1)?.querySelector<HTMLElement>('button')
+    target?.focus({ preventScroll: true })
+  }, [messages, stage])
 
   const add = (...items: Omit<Message, 'id'>[]) =>
     setMessages((current) => [...current, ...items.map((item, index) => ({ ...item, id: current.length + index }))])
@@ -107,7 +126,7 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
   )
 
   return (
-    <div className="chat-conversation">
+    <div className="chat-conversation" ref={rootRef}>
       <div className="chat-conversation__log" aria-live="polite">
         {stage === 'intro' && (
           <>

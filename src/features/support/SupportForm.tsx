@@ -44,6 +44,7 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
       {errors.length > 0 && <ErrorSummary errors={errors} focusKey={attempts} />}
       <Input
         id="podpora-email"
+        data-autofocus
         type="email"
         label="E-mail"
         required

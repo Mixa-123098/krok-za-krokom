@@ -1,5 +1,6 @@
 import { useChatbot } from '@/features/chat'
 import { links } from '@/data/links'
+import { Hint } from '@/shared/ui'
 import './SiteFooter.scss'
 
 const newWindow = <span className="sr-only"> (otvorí sa v novom okne)</span>
@@ -11,14 +12,18 @@ export function SiteFooter() {
     <footer className="site-footer">
       <ul className="site-footer__links">
         <li>
-          <a href={links.residenceAct} target="_blank" rel="noreferrer">
-            Zákon č. 404/2011 Z. z. o pobyte cudzincov{newWindow}
-          </a>
+          <Hint text="Otvorí sa v novom okne" side="top">
+            <a href={links.residenceAct} target="_blank" rel="noreferrer">
+              Zákon č. 404/2011 Z. z. o pobyte cudzincov{newWindow}
+            </a>
+          </Hint>
         </li>
         <li>
-          <a href={links.foreignPolice} target="_blank" rel="noreferrer">
-            Povinnosti cudzincov (MV SR){newWindow}
-          </a>
+          <Hint text="Otvorí sa v novom okne" side="top">
+            <a href={links.foreignPolice} target="_blank" rel="noreferrer">
+              Povinnosti cudzincov (MV SR){newWindow}
+            </a>
+          </Hint>
         </li>
         <li>
           <button type="button" className="site-footer__link-button" onClick={openSupport}>

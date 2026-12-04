@@ -152,11 +152,20 @@
     }
   }
 
+  // Odkaz v texte: podčiarknutý a modrý ako ostatné odkazy ID-SK (reset z ID-SK ich inak zmaže).
   &__external {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-space-1);
     width: fit-content;
+    color: var(--text-link-default);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
+    }
   }
 
   &__with-link {

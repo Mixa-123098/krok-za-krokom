@@ -18,8 +18,13 @@
     text-decoration: none;
 
     &:hover .theme-tiles__name {
-      text-decoration: underline;
+      text-decoration-thickness: 2px;
     }
+  }
+
+  &__name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   &__arrow {
@@ -56,8 +61,10 @@
       }
     }
 
+    // Riadok so šípkou je zjavne odkaz, podčiarknutie tu nie je potrebné.
     &__name {
       flex: 1;
+      text-decoration: none;
     }
 
     &__arrow {

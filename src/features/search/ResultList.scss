@@ -16,7 +16,7 @@
       color: var(--text-link-hover);
 
       .result-list__title {
-        text-decoration: underline;
+        text-decoration-thickness: 2px;
       }
     }
   }
@@ -28,6 +28,8 @@
   }
 
   &__title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
     font-size: var(--headline-s-font-size);
     line-height: 28px;
     font-weight: var(--fontweight-bold);

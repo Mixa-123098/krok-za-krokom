@@ -38,3 +38,24 @@ export function resultCountText(count: number) {
   if (count >= 2 && count <= 4) return `Našli sme ${count} situácie.`
   return `Našli sme ${count} situácií.`
 }
+
+/**
+ * Rozdelí názov na časti a označí začiatky slov, ktoré sa zhodujú s dopytom
+ * (rovnako ako návrhy: bez ohľadu na veľké písmená a diakritiku).
+ */
+export function matchParts(title: string, query: string) {
+  const queryWords = words(query)
+  return title
+    .split(/([^\p{L}\p{N}]+)/u)
+    .filter(Boolean)
+    .flatMap((part) => {
+      const length = Math.max(0, ...queryWords.filter((word) => normalize(part).startsWith(word)).map((word) => word.length))
+      return length
+        ? [
+            { text: part.slice(0, length), match: true },
+            { text: part.slice(length), match: false },
+          ]
+        : [{ text: part, match: false }]
+    })
+    .filter((part) => part.text)
+}

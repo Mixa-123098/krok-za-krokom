@@ -2,6 +2,7 @@ import { Button, Input } from '@id-sk/react'
 import { Search, X } from 'lucide-react'
 import { type FocusEvent, type FormEvent, type KeyboardEvent, useId, useRef, useState } from 'react'
 import type { Situation } from '@/data/situations'
+import { matchParts } from './searchSituations'
 import './SearchBox.scss'
 
 type SearchBoxProps = {
@@ -92,7 +93,11 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
             {items.map((situation) => (
               <li key={situation.slug}>
                 <button type="button" onClick={() => onSuggestionSelect?.(situation)}>
-                  {situation.title}
+                  {filled
+                    ? matchParts(situation.title, value).map((part, index) =>
+                        part.match ? <strong key={index}>{part.text}</strong> : part.text,
+                      )
+                    : situation.title}
                 </button>
               </li>
             ))}

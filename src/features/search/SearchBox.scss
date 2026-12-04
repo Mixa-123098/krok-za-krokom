@@ -80,6 +80,11 @@
       color: var(--text-primary);
       cursor: pointer;
 
+      // Zhoda s napísaným textom (unlayered reset ID-SK by inak zrušil tučné písmo).
+      strong {
+        font-weight: 700;
+      }
+
       &:hover,
       &:focus-visible {
         background: var(--surface-hover);

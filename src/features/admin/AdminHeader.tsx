@@ -3,7 +3,7 @@ import { BookOpen, CircleUser, Globe } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { canAccess, roleLabels, type Section, signOut, useCurrentAccount } from '@/data/accountStore'
 import { useContent } from '@/data/contentStore'
-import { Hint } from '@/shared/ui'
+import { Hint, ThemeToggle } from '@/shared/ui'
 import './AdminHeader.scss'
 
 /**
@@ -42,6 +42,7 @@ export function AdminHeader() {
         showLogin={false}
         actions={
           <div className="admin-header__actions">
+            <ThemeToggle />
             <Hint text="Prejsť na verejný web Krok za krokom">
               <Link className="admin-header__web" to="/">
                 <Globe size={20} aria-hidden="true" />

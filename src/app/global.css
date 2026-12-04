@@ -73,3 +73,62 @@ h1, h2, h3 { color: var(--text-primary); }
 .idsk-breadcrumbs__link,
 .idsk-breadcrumbs__link:visited { color: var(--text-link-default); }
 .idsk-breadcrumbs__link:hover { color: var(--text-link-hover); }
+
+/*
+ * Tmavý režim. ID-SK 3 tmavú paletu nemá, preto sú tu tie isté odtiene ako v ID-SK (sivá, modrá, stavové farby)
+ * v tmavých tónoch. Prepisujú sa aj primitíva, lebo ich komponenty ID-SK používajú priamo (napr. --base-white ako pozadie).
+ * Kontrast textu je aspoň 4,5 : 1 (prehľad v súbore Paleta_farieb.md mimo repozitára).
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Sivá: obrátená stupnica, pozadia tmavé, text svetlý */
+  --system-canvas: #121212;
+  --base-white: #1c1c1c;
+  --neutral-090: #202020;
+  --neutral-100: #262626;
+  --neutral-200: #2e2e2e;
+  --neutral-300: #3a3a3a;
+  --neutral-400: #5e5e5e;
+  --neutral-500: #808080;
+  --neutral-600: #a6a6a6;
+  --neutral-700: #bdbdbd;
+  --neutral-800: #dedede;
+  --neutral-900: #f2f2f2;
+
+  /* Modrá: svetlejšie odkazy a akcent, tmavé modré pozadia; tlačidlo zostáva #126dff s bielym textom */
+  --primary-100: #10223f;
+  --primary-200: #1b3a6b;
+  --primary-300: #3567b5;
+  --primary-500: #8ab4f8;
+  --primary-600: #c3d9f9;
+  --accent-violet-500: #c79aff;
+
+  /* Stavy: základná farba svetlejšia (text, ikony, rámiky), pozadie tmavé, „strong“ text svetlý */
+  --status-error-base: #ff7a85;
+  --status-error-background: #3b1217;
+  --status-error-soft: #7a2631;
+  --status-error-strong: #ffd0d5;
+  --status-warning-base: #e8a33d;
+  --status-warning-background: #36260f;
+  --status-warning-soft: #6e4a14;
+  --status-warning-strong: #f6dcb5;
+  --status-success-base: #4fc15c;
+  --status-success-background: #0f2c15;
+  --status-success-soft: #22612c;
+  --status-success-strong: #bfeac4;
+  --status-info-base: #5b9bff;
+  --status-info-background: #10223f;
+  --status-info-soft: #1b3a6b;
+  --status-info-strong: #c3d9f9;
+
+  /* Väzby, ktoré v tmavom režime musia byť iné */
+  --text-link-hover: var(--primary-600);
+  --component-button-primary-foreground-default: #fff;
+  --component-button-primary-background-active: #0b4199;
+  --surface-overlay: rgb(0 0 0 / 60%);
+}
+
+/* Hlavné tlačidlo ID-SK berie farbu textu priamo z --base-white, ktorá je v tmavom režime tmavá. */
+:root[data-theme='dark'] .idsk-button--primary { color: #fff; }
+:root[data-theme='dark'] .idsk-button--primary:active { background-color: #0b4199; }

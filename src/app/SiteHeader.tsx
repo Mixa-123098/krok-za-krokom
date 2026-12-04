@@ -1,6 +1,6 @@
 import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
-import { ArrowLeft, BookOpen, Moon } from 'lucide-react'
-import { Hint } from '@/shared/ui'
+import { ArrowLeft, BookOpen } from 'lucide-react'
+import { Hint, ThemeToggle } from '@/shared/ui'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
@@ -57,11 +57,7 @@ export function SiteHeader() {
         actions={
           <div className="site-header__actions">
             <LanguagePicker languages={[{ value: 'sk', label: 'SK' }]} value="sk" />
-            <Hint text="Tmavý režim (v prototype zatiaľ nefunguje)">
-              <Button variant="tertiary" iconOnly aria-label="Tmavý režim (v prototype nefunkčný)">
-                <Moon size={24} aria-hidden="true" />
-              </Button>
-            </Hint>
+            <ThemeToggle />
           </div>
         }
       />

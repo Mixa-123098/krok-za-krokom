@@ -46,7 +46,7 @@ function AppLayout() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/vysledky" element={<ResultsPage />} />
-          <Route path="/situacia/strata-dokladu-o-pobyte" element={<SituationPage />} />
+          <Route path="/situacia/:slug" element={<SituationPage />} />
           <Route path="/pripravujeme/:slug" element={<PreparingPage />} />
           <Route path="/tema/:theme" element={<ThemePage />} />
         </Routes>

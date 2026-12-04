@@ -1,9 +1,10 @@
 import { Breadcrumbs, Button, Checkbox, CheckboxGroup } from '@id-sk/react'
 import { ExternalLink } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
-import { residencePermitLoss as situation, type SectionId, situationSections } from '@/data/situationDetail'
-import { Page } from '@/shared/ui'
+import { bookingSteps, findSituationDetail, type SectionId, sectionsOf, type SituationDetail } from '@/data/situationDetail'
+import { Notice, Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
 import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
@@ -13,24 +14,46 @@ import { useActiveSection } from './useActiveSection'
 import './SituationPage.scss'
 
 const newWindow = <span className="sr-only"> (otvorí sa v novom okne)</span>
-const sectionIds = situationSections.map((section) => section.id)
+
+function ExternalLinkText({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="situation-section__external">
+      {children}
+      <ExternalLink size={18} aria-hidden="true" />
+      {newWindow}
+    </a>
+  )
+}
 
 export function SituationPage() {
+  const { slug } = useParams()
+  const situation = findSituationDetail(slug)
+  if (!situation) return <Navigate to="/" replace />
+  // key: pri prechode na inú situáciu sa stav (označené doklady, aktívna sekcia) začne odznova.
+  return <SituationContent key={situation.slug} situation={situation} />
+}
+
+/**
+ * Stránka situácie podľa SDS prototypu (zmena #1 po testovaní): všetky sekcie na jednej stránke.
+ * Hore veľká lehota a nápoveda „Ďalej: Postup“, vľavo pevné bočné menu so zvýraznenou sekciou.
+ */
+function SituationContent({ situation }: { situation: SituationDetail }) {
+  const sections = useMemo(() => sectionsOf(situation), [situation])
+  const sectionIds = useMemo(() => sections.map((section) => section.id), [sections])
   const [active, setActive] = useActiveSection(sectionIds)
+  const [checked, setChecked] = useState(() => situation.documents.map(() => false))
+  const [touched, setTouched] = useState(false)
 
   // Pri príchode s kotvou (napr. #doklady) sa posunie na danú sekciu.
   useEffect(() => {
     const id = window.location.hash.slice(1) as SectionId
     if (sectionIds.includes(id)) document.getElementById(id)?.scrollIntoView({ block: 'start' })
-  }, [])
-  const [checked, setChecked] = useState(() => situation.documents.map(() => false))
-  const [touched, setTouched] = useState(false)
+  }, [sectionIds])
 
   const goToSection = (id: SectionId) => {
     setActive(id)
-    const heading = document.getElementById(`${id}-nadpis`)
     document.getElementById(id)?.scrollIntoView({ block: 'start' })
-    heading?.focus({ preventScroll: true })
+    document.getElementById(`${id}-nadpis`)?.focus({ preventScroll: true })
     history.replaceState(null, '', `#${id}`)
   }
 
@@ -39,32 +62,40 @@ export function SituationPage() {
     setChecked((values) => values.map((value, i) => (i === index ? !value : value)))
   }
 
+  const nextSection = sections[1]
+
   return (
     <Page title={situation.title} className="situation-page">
       <Breadcrumbs
-        collapseMobile
+        className="situation-page__breadcrumbs"
         items={[
           { label: 'Úvod', href: '/' },
           { label: situation.theme.name, href: `/tema/${situation.theme.slug}` },
           { label: situation.title },
         ]}
       />
+      <h1 className="sr-only">{situation.title}</h1>
 
       <div className="situation-page__columns">
-        <h1 className="situation-page__title">{situation.title}</h1>
-
         <aside className="situation-page__sidebar">
-          <DeadlineCard {...situation.deadline} />
-          <SectionMenu sections={situationSections} active={active} onSelect={goToSection} />
+          <div className="situation-page__sidebar-deadline">
+            <DeadlineCard {...situation.deadline} />
+          </div>
+          <SectionMenu sections={sections} active={active} onSelect={goToSection} />
         </aside>
 
-        <div className="situation-page__content">
-          <section id="lehota" className="situation-section" aria-labelledby="lehota-nadpis">
-            <h2 id="lehota-nadpis" tabIndex={-1}>Lehota</h2>
-            <p className="situation-section__lead">{situation.deadline.title}</p>
-            <p>{situation.deadline.text}.</p>
-          </section>
+        <section id="lehota" className="situation-page__lehota" aria-labelledby="lehota-nadpis">
+          <h2 id="lehota-nadpis" className="sr-only" tabIndex={-1}>Lehota</h2>
+          <p className={`situation-page__deadline situation-page__deadline--${situation.deadline.urgency}`}>
+            {situation.deadline.title}
+          </p>
+          <p className="situation-page__deadline-text">{situation.deadline.text}</p>
+          <Button variant="tertiary" size="sm" className="situation-page__next" onClick={() => goToSection(nextSection.id)}>
+            Ďalej: {nextSection.label}
+          </Button>
+        </section>
 
+        <div className="situation-page__content">
           <section id="postup" className="situation-section" aria-labelledby="postup-nadpis">
             <h2 id="postup-nadpis" tabIndex={-1}>Postup</h2>
             <ProcedureSteps steps={situation.steps} />
@@ -73,20 +104,16 @@ export function SituationPage() {
           <section id="institucia" className="situation-section" aria-labelledby="institucia-nadpis">
             <h2 id="institucia-nadpis" tabIndex={-1}>Inštitúcia</h2>
             <p className="situation-section__lead">{situation.institution.name}</p>
-            <DetailList items={situation.institution.details} />
-            <p>{situation.institution.note}</p>
-            <Button asChild variant="tertiary">
-              <a href={situation.institution.mapUrl} target="_blank" rel="noreferrer">
-                Zobraziť na mape
-                <ExternalLink size={20} aria-hidden="true" />
-                {newWindow}
-              </a>
-            </Button>
+            <DetailList
+              items={situation.institution.details}
+              links={situation.institution.mapUrl ? { Adresa: <ExternalLinkText href={situation.institution.mapUrl}>Zobraziť na mape</ExternalLinkText> } : undefined}
+            />
+            <p className="body-small">{situation.institution.note}</p>
           </section>
 
           <section id="doklady" className="situation-section" aria-labelledby="doklady-nadpis">
             <h2 id="doklady-nadpis" tabIndex={-1}>Potrebné doklady</h2>
-            <CheckboxGroup legend="Označte, čo už máte pripravené.">
+            <CheckboxGroup legend="Označte si, čo už máte pripravené.">
               {situation.documents.map((document, index) => (
                 <Checkbox
                   key={document}
@@ -97,33 +124,45 @@ export function SituationPage() {
                 />
               ))}
             </CheckboxGroup>
-            <Button asChild variant="secondary">
-              <a href={links.applicationForm} target="_blank" rel="noreferrer">
-                Stiahnuť žiadosť
-                {newWindow}
-              </a>
-            </Button>
+            {situation.applicationForm && (
+              <Button asChild variant="secondary">
+                <a href={situation.applicationForm} target="_blank" rel="noreferrer">
+                  Stiahnuť žiadosť
+                  {newWindow}
+                </a>
+              </Button>
+            )}
             <div className="situation-section__status" aria-live="polite">
               {touched && <DocumentStatus documents={situation.documents} checked={checked} />}
             </div>
           </section>
 
-          <section id="objednanie" className="situation-section" aria-labelledby="objednanie-nadpis">
-            <h2 id="objednanie-nadpis" tabIndex={-1}>Ako si objednám termín</h2>
-            <p>{situation.booking.text}</p>
-            <Button asChild>
-              <a href={situation.booking.url} target="_blank" rel="noreferrer">
-                Otvoriť objednávací systém
-                <ExternalLink size={20} aria-hidden="true" />
-                {newWindow}
-              </a>
-            </Button>
-          </section>
+          {situation.appointment && (
+            <>
+              <section id="objednanie" className="situation-section" aria-labelledby="objednanie-nadpis">
+                <h2 id="objednanie-nadpis" tabIndex={-1}>Ako si objednám termín?</h2>
+                <ol className="situation-section__steps">
+                  {bookingSteps.map((step, index) => (
+                    <li key={step}>
+                      <span className="situation-section__step-title">{index + 1}. {step}</span>
+                      {index === 0 && <ExternalLinkText href={links.bookingSystem}>Otvoriť objednávací systém</ExternalLinkText>}
+                    </li>
+                  ))}
+                </ol>
+                <Notice title="Najbližší voľný termín je až po lehote?">Zavolajte na oddelenie a dohodnite sa, čo máte robiť.</Notice>
+              </section>
 
-          <section id="kontrola" className="situation-section" aria-labelledby="kontrola-nadpis">
-            <h2 id="kontrola-nadpis" tabIndex={-1}>Ako skontrolujem termín</h2>
-            <p>{situation.check}</p>
-          </section>
+              <section id="kontrola" className="situation-section" aria-labelledby="kontrola-nadpis">
+                <h2 id="kontrola-nadpis" tabIndex={-1}>Ako skontrolujem termín?</h2>
+                <p>Po objednaní vám príde e-mail s potvrdením termínu.</p>
+                <p className="situation-section__with-link">
+                  Ak e-mail nepríde, otvorte objednávací systém a skontrolujte termín tam.
+                  <ExternalLinkText href={links.bookingSystem}>Otvoriť objednávací systém</ExternalLinkText>
+                </p>
+                <p>Ak termín v systéme nie je, zavolajte na oddelenie.</p>
+              </section>
+            </>
+          )}
         </div>
       </div>
     </Page>

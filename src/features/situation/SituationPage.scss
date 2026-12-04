@@ -1,19 +1,19 @@
 @use '@/shared/styles/breakpoints' as *;
 
+// Rozloženie podľa SDS: vľavo pevné bočné menu (lehota + sekcie), vpravo sekcie v strede stĺpca.
 .situation-page {
-  &__columns {
-    display: grid;
-    grid-template-columns: 320px minmax(0, 740px);
-    grid-template-areas:
-      'sidebar title'
-      'sidebar content';
-    gap: var(--spacing-space-9);
-    align-items: start;
-    margin-top: var(--spacing-space-5);
+  &__breadcrumbs {
+    margin-bottom: var(--spacing-space-5);
   }
 
-  &__title {
-    grid-area: title;
+  &__columns {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas:
+      'sidebar lehota'
+      'sidebar content';
+    column-gap: var(--spacing-space-9);
+    align-items: start;
   }
 
   &__sidebar {
@@ -21,28 +21,100 @@
     position: sticky;
     top: var(--spacing-space-5);
     display: grid;
-    gap: var(--spacing-space-4);
+    gap: var(--spacing-space-5);
+  }
+
+  // Lehota zaberá prvú obrazovku; nápoveda „Ďalej“ je na jej spodku a pri posúvaní odíde.
+  &__lehota {
+    grid-area: lehota;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100dvh - 190px);
+    padding-top: var(--spacing-space-12);
+    text-align: center;
+  }
+
+  &__deadline {
+    max-width: 640px;
+    font-size: var(--headline-xl-font-size);
+    line-height: var(--headline-xl-line-height);
+    font-weight: var(--headline-xl-font-weight);
+
+    &--high { color: var(--text-error-strong); }
+    &--medium { color: var(--text-warning-strong); }
+    &--low { color: var(--text-info-strong); }
+  }
+
+  // Na desktope je text lehoty v karte v bočnom menu (SDS), na mobile pod nadpisom.
+  &__deadline-text {
+    display: none;
+  }
+
+  &__next {
+    margin-top: auto;
   }
 
   &__content {
     grid-area: content;
     display: grid;
-    gap: var(--spacing-space-9);
+    justify-items: center;
+    gap: var(--spacing-space-12);
+    padding-bottom: var(--spacing-space-12);
+
+    > * {
+      width: 100%;
+      max-width: 640px;
+    }
   }
 
+  // Tablet a mobil (SDS): sekcie pod sebou od začiatku; lehota, potom menu sekcií, potom obsah.
   @include tablet {
     &__columns {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
-        'title'
+        'lehota'
         'sidebar'
         'content';
-      gap: var(--spacing-space-6);
+      row-gap: var(--spacing-space-6);
     }
 
     &__sidebar {
       position: static;
       max-width: 480px;
+    }
+
+    &__sidebar-deadline,
+    &__next {
+      display: none;
+    }
+
+    &__lehota {
+      align-items: flex-start;
+      min-height: 0;
+      padding-top: 0;
+      text-align: left;
+    }
+
+    &__deadline-text {
+      display: block;
+      margin-top: var(--spacing-space-2);
+    }
+
+    &__content {
+      justify-items: start;
+      gap: var(--spacing-space-9);
+    }
+  }
+
+  @include mobile {
+    &__breadcrumbs {
+      display: none;
+    }
+
+    &__deadline {
+      font-size: var(--headline-l-font-size);
+      line-height: var(--headline-l-line-height);
     }
   }
 }
@@ -65,8 +137,31 @@
     font-weight: var(--fontweight-regular);
   }
 
-  &__lead {
+  &__lead,
+  &__step-title {
     font-weight: var(--fontweight-bold);
+  }
+
+  &__steps {
+    display: grid;
+    gap: var(--spacing-space-4);
+
+    li {
+      display: grid;
+      gap: var(--spacing-space-1);
+    }
+  }
+
+  &__external {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-space-1);
+    width: fit-content;
+  }
+
+  &__with-link {
+    display: grid;
+    gap: var(--spacing-space-1);
   }
 
   &__status {

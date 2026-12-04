@@ -1,5 +1,19 @@
+@use '@/shared/styles/breakpoints' as *;
+
 .theme-page {
   display: grid;
   align-content: start;
+  justify-items: center;
   gap: var(--spacing-space-5);
+  padding-top: var(--spacing-space-12);
+
+  h1 {
+    font-size: var(--headline-m-font-size);
+    line-height: var(--headline-m-line-height);
+  }
+
+  @include mobile {
+    justify-items: stretch;
+    padding-top: var(--spacing-space-6);
+  }
 }

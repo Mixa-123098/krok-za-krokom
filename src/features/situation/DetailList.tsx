@@ -1,9 +1,14 @@
+import type { ReactNode } from 'react'
 import './DetailList.scss'
 
-type DetailListProps = { items: { label: string; value: string[] }[] }
+type DetailListProps = {
+  items: { label: string; value: string[] }[]
+  /** Odkaz pod hodnotou podľa názvu údaja (napr. mapa pod adresou). */
+  links?: Record<string, ReactNode>
+}
 
-/** Súhrn údajov (vzor Summary list z ID-SK / GOV.UK). */
-export function DetailList({ items }: DetailListProps) {
+/** Údaje pod sebou podľa SDS: tučný názov, pod ním hodnota. */
+export function DetailList({ items, links = {} }: DetailListProps) {
   return (
     <dl className="detail-list">
       {items.map((item) => (
@@ -13,6 +18,7 @@ export function DetailList({ items }: DetailListProps) {
             {item.value.map((line) => (
               <span key={line}>{line}</span>
             ))}
+            {links[item.label]}
           </dd>
         </div>
       ))}

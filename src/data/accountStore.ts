@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react'
  */
 
 export type Role = 'author' | 'reviewer' | 'support'
+export type Section = 'postupy' | 'kontrola' | 'spravy'
 export type Account = { name: string; email: string; role: Role; passwordHash: string }
 
 export const roleLabels: Record<Role, string> = {
@@ -14,22 +15,44 @@ export const roleLabels: Record<Role, string> = {
   support: 'Podpora',
 }
 
-/** Ukážkový účet, aby sa dalo prihlásiť aj bez registrácie (heslo: krokzakrokom). */
-export const demoAccount = { email: 'redaktor@krokzakrokom.sk', password: 'krokzakrokom' }
+/** Každá úloha vidí len svoju časť správy obsahu. */
+const roleSections: Record<Role, Section[]> = {
+  author: ['postupy'],
+  reviewer: ['kontrola'],
+  support: ['spravy'],
+}
+
+export function canAccess(account: Account | null, section: Section) {
+  return account ? roleSections[account.role].includes(section) : false
+}
+
+/** Ukážkové účty pre každú úlohu, aby sa dalo prihlásiť aj bez registrácie; heslo majú rovnaké. */
+export const demoPassword = 'krokzakrokom'
 const demoHash = 'aa641ad1e32453c31b443b54e0809bb9c2053829b09e54e6b41f0ba77e181a75'
+export const demoAccounts: Account[] = [
+  { name: 'Ukážkový autor', email: 'autor@krokzakrokom.sk', role: 'author', passwordHash: demoHash },
+  { name: 'Ukážkový kontrolór', email: 'kontrolor@krokzakrokom.sk', role: 'reviewer', passwordHash: demoHash },
+  { name: 'Ukážková podpora', email: 'podpora@krokzakrokom.sk', role: 'support', passwordHash: demoHash },
+]
 
 type State = { accounts: Account[]; signedIn: string | null }
 
 const storageKey = 'krok-za-krokom-ucty-v1'
 const initialState: State = {
-  accounts: [{ name: 'Ukážkový redaktor', email: demoAccount.email, role: 'author', passwordHash: demoHash }],
+  accounts: demoAccounts,
   signedIn: null,
 }
 
 function load(): State {
   try {
     const saved = localStorage.getItem(storageKey)
-    if (saved) return { ...initialState, ...(JSON.parse(saved) as Partial<State>) }
+    if (saved) {
+      // Ukážkové účty vždy podľa kódu (aj namiesto staršieho redaktor@), k nim účty zaregistrované v tomto prehliadači.
+      const { accounts = [], signedIn = null } = JSON.parse(saved) as Partial<State>
+      const demoEmails = [...demoAccounts.map((account) => account.email), 'redaktor@krokzakrokom.sk']
+      const registered = accounts.filter((account) => !demoEmails.includes(account.email))
+      return { accounts: [...demoAccounts, ...registered], signedIn }
+    }
   } catch {
     // Poškodené alebo nedostupné úložisko: začíname s ukážkovým účtom.
   }

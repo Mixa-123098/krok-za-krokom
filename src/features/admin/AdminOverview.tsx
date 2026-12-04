@@ -1,5 +1,7 @@
 import { ClipboardCheck, FileText, Mail } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { canAccess, roleLabels, type Section, useCurrentAccount } from '@/data/accountStore'
 import { getSituations, useContent } from '@/data/contentStore'
 import { Page, Tag } from '@/shared/ui'
 import { plural } from './labels'
@@ -8,8 +10,10 @@ import './AdminOverview.scss'
 /**
  * Prehľad správy obsahu: tri úlohy v poradí, v akom idú po sebe
  * (autor upraví postup → kontrolór ho overí → podpora odpovedá na správy), pri každej počet úloh.
+ * Zobrazia sa len časti, ku ktorým má prihlásená úloha prístup.
  */
 export function AdminOverview() {
+  const account = useCurrentAccount()
   const content = useContent()
   const situations = getSituations(content)
   const reviews = Object.values(content.reviews)
@@ -17,8 +21,9 @@ export function AdminOverview() {
   const outdated = reviews.filter((review) => review.status === 'outdated').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
 
-  const cards = [
+  const cards: { section: Section; icon: typeof FileText; title: string; href: string; status: ReactNode; text: string }[] = [
     {
+      section: 'postupy',
       icon: FileText,
       title: 'Postupy',
       href: '/admin/postupy',
@@ -26,6 +31,7 @@ export function AdminOverview() {
       text: 'Upravte lehotu, kroky, inštitúciu a doklady. Zmeny sa hneď prejavia na webe.',
     },
     {
+      section: 'kontrola',
       icon: ClipboardCheck,
       title: 'Kontrola',
       href: '/admin/kontrola',
@@ -39,6 +45,7 @@ export function AdminOverview() {
       text: 'Overte, či sú postupy správne a aktuálne. Po každej úprave postup čaká na kontrolu.',
     },
     {
+      section: 'spravy',
       icon: Mail,
       title: 'Správy',
       href: '/admin/spravy',
@@ -54,9 +61,9 @@ export function AdminOverview() {
   return (
     <Page title="Prehľad – Správa obsahu" className="admin-overview">
       <h1>Správa obsahu</h1>
-      <p className="admin-overview__lead">Vyberte, čo chcete urobiť.</p>
+      {account && <p className="admin-overview__lead">Vaša úloha: {roleLabels[account.role]}.</p>}
       <ul className="admin-overview__cards">
-        {cards.map(({ icon: Icon, title, href, status, text }) => (
+        {cards.filter(({ section }) => canAccess(account, section)).map(({ icon: Icon, title, href, status, text }) => (
           <li key={href} className="admin-overview__card">
             <Icon className="admin-overview__icon" size={32} aria-hidden="true" />
             <h2>

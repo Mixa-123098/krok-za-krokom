@@ -2,6 +2,7 @@ import { Button, Textarea } from '@id-sk/react'
 import { ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { canAccess, useCurrentAccount } from '@/data/accountStore'
 import { getSituations, type ReviewStatus, setReview, useContent } from '@/data/contentStore'
 import { Page, Tag } from '@/shared/ui'
 import { formatDate, reviewLabels } from './labels'
@@ -22,6 +23,8 @@ const groupTitles: Record<ReviewStatus, string> = {
  */
 export function ReviewPage() {
   const content = useContent()
+  // Upravovať môže len autor; kontrolór mu nechá poznámku cez „Treba aktualizovať“.
+  const canEdit = canAccess(useCurrentAccount(), 'postupy')
   const [reporting, setReporting] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const [noteError, setNoteError] = useState('')
@@ -85,7 +88,7 @@ export function ReviewPage() {
                         <ExternalLink size={18} aria-hidden="true" />
                         <span className="sr-only"> (otvorí sa v novom okne)</span>
                       </a>
-                      <Link to={`/admin/postupy/${situation.slug}`} className="review-page__link">Upraviť postup</Link>
+                      {canEdit && <Link to={`/admin/postupy/${situation.slug}`} className="review-page__link">Upraviť postup</Link>}
                     </p>
 
                     {reporting === situation.slug ? (

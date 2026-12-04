@@ -1,7 +1,7 @@
 import { Button, Header, HeaderMainSection, WebsiteNavigation } from '@id-sk/react'
 import { BookOpen, CircleUser, Globe } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { roleLabels, signOut, useCurrentAccount } from '@/data/accountStore'
+import { canAccess, roleLabels, type Section, signOut, useCurrentAccount } from '@/data/accountStore'
 import { useContent } from '@/data/contentStore'
 import './AdminHeader.scss'
 
@@ -17,11 +17,16 @@ export function AdminHeader() {
   const pending = Object.values(content.reviews).filter((review) => review.status !== 'approved').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
 
+  const sections: { id: Section; label: string }[] = [
+    { id: 'postupy', label: 'Postupy' },
+    { id: 'kontrola', label: pending ? `Kontrola (${pending})` : 'Kontrola' },
+    { id: 'spravy', label: newMessages ? `Správy (${newMessages})` : 'Správy' },
+  ]
   const items = [
     { id: 'prehlad', label: 'Prehľad', href: '/admin', active: pathname === '/admin' },
-    { id: 'postupy', label: 'Postupy', href: '/admin/postupy', active: pathname.startsWith('/admin/postupy') },
-    { id: 'kontrola', label: pending ? `Kontrola (${pending})` : 'Kontrola', href: '/admin/kontrola', active: pathname === '/admin/kontrola' },
-    { id: 'spravy', label: newMessages ? `Správy (${newMessages})` : 'Správy', href: '/admin/spravy', active: pathname === '/admin/spravy' },
+    ...sections
+      .filter(({ id }) => canAccess(account, id))
+      .map(({ id, label }) => ({ id, label, href: `/admin/${id}`, active: pathname.startsWith(`/admin/${id}`) })),
   ]
 
   return (

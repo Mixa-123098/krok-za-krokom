@@ -1,9 +1,11 @@
 import { Button, Input } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { demoAccount, signIn } from '@/data/accountStore'
+import { demoAccounts, demoPassword, type Role, signIn } from '@/data/accountStore'
 import { ErrorSummary, type FieldError, Notice, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
+
+const demoLabels: Record<Role, string> = { author: 'Autor', reviewer: 'Kontrolór', support: 'Podpora' }
 
 /** Prihlásenie do správy obsahu; po prihlásení presmeruje AdminApp na pôvodne otvorenú stránku. */
 export function SignInPage() {
@@ -35,8 +37,14 @@ export function SignInPage() {
     <Page title="Prihlásenie – Správa obsahu" className="auth-page">
       <h1>Prihlásenie</h1>
       <p className="auth-page__lead">Správa obsahu je pre autorov, kontrolórov a podporu.</p>
-      <Notice title="Ukážkový účet">
-        E-mail {demoAccount.email}, heslo {demoAccount.password}
+      <Notice title="Ukážkové účty">
+        Každá úloha vidí len svoju časť správy obsahu.
+        {demoAccounts.map((demo) => (
+          <span key={demo.email} className="auth-page__demo">
+            {demoLabels[demo.role]}: {demo.email}
+          </span>
+        ))}
+        <span className="auth-page__demo">Heslo: {demoPassword}</span>
       </Notice>
 
       <form className="auth-page__form" onSubmit={submit} noValidate>

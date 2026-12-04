@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { useCurrentAccount } from '@/data/accountStore'
+import { canAccess, useCurrentAccount } from '@/data/accountStore'
 import { AdminHeader } from './AdminHeader'
 import { AdminOverview } from './AdminOverview'
 import { MessagesPage } from './MessagesPage'
@@ -12,6 +12,7 @@ import { SituationList } from './SituationList'
 /**
  * Správa obsahu: prehľad, úprava postupov, kontrola správnosti a správy z podpory.
  * Bez prihlásenia sú dostupné len Prihlásenie a Registrácia; po prihlásení sa otvorí stránka, ktorú chcel používateľ vidieť.
+ * Každá úloha má prístup len k svojej časti; inú adresu presmeruje na prehľad.
  */
 export function AdminApp() {
   const account = useCurrentAccount()
@@ -24,10 +25,10 @@ export function AdminApp() {
       {account ? (
         <Routes>
           <Route index element={<AdminOverview />} />
-          <Route path="postupy" element={<SituationList />} />
-          <Route path="postupy/:slug" element={<SituationEditor />} />
-          <Route path="kontrola" element={<ReviewPage />} />
-          <Route path="spravy" element={<MessagesPage />} />
+          {canAccess(account, 'postupy') && <Route path="postupy" element={<SituationList />} />}
+          {canAccess(account, 'postupy') && <Route path="postupy/:slug" element={<SituationEditor />} />}
+          {canAccess(account, 'kontrola') && <Route path="kontrola" element={<ReviewPage />} />}
+          {canAccess(account, 'spravy') && <Route path="spravy" element={<MessagesPage />} />}
           <Route path="prihlasenie" element={<Navigate to={from} replace />} />
           <Route path="registracia" element={<Navigate to="/admin" replace />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />

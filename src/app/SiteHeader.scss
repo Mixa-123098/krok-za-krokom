@@ -8,6 +8,26 @@
     color: var(--text-link-default);
   }
 
+  // Na úvod vedie aj názov „Krok za krokom“, nielen ikona: odkaz loga sa roztiahne na celý blok s názvom.
+  .idsk-header-main__owner {
+    position: relative;
+    flex: 0 1 auto;
+  }
+
+  .idsk-header-main__logo-link {
+    position: static;
+  }
+
+  .idsk-header-main__logo-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .idsk-header-main__owner:hover .idsk-header-main__org-name {
+    text-decoration: underline;
+  }
+
   &__actions {
     display: flex;
     align-items: center;

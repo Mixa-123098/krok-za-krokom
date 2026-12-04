@@ -1,15 +1,14 @@
-import { Button, Checkbox, Input } from '@id-sk/react'
+import { Button, Input } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { demoAccount, signIn } from '@/data/accountStore'
-import { ErrorSummary, type FieldError, Notice, Page } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Notice, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
 /** Prihlásenie do správy obsahu; po prihlásení presmeruje AdminApp na pôvodne otvorenú stránku. */
 export function SignInPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
   const [errors, setErrors] = useState<FieldError[]>([])
   const [attempts, setAttempts] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -53,9 +52,8 @@ export function SignInPage() {
           variant={errorFor('prihlasenie-email') ? 'error' : 'default'}
           errorDescription={errorFor('prihlasenie-email')}
         />
-        <Input
+        <PasswordInput
           id="prihlasenie-heslo"
-          type={showPassword ? 'text' : 'password'}
           label="Heslo"
           autoComplete="current-password"
           required
@@ -63,12 +61,6 @@ export function SignInPage() {
           onChange={(event) => setPassword(event.target.value)}
           variant={errorFor('prihlasenie-heslo') ? 'error' : 'default'}
           errorDescription={errorFor('prihlasenie-heslo')}
-        />
-        <Checkbox
-          id="prihlasenie-zobrazit"
-          label="Zobraziť heslo"
-          checked={showPassword}
-          onChange={(event) => setShowPassword(event.target.checked)}
         />
         <Button type="submit" disabled={busy}>Prihlásiť sa</Button>
       </form>

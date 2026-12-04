@@ -1,8 +1,8 @@
-import { Button, Checkbox, Input, Radio, RadioGroup } from '@id-sk/react'
+import { Button, Input, Radio, RadioGroup } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { accountExists, register, type Role, roleLabels } from '@/data/accountStore'
-import { ErrorSummary, type FieldError, Page } from '@/shared/ui'
+import { ErrorSummary, type FieldError, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -35,7 +35,6 @@ function validate(form: Form): FieldError[] {
 /** Registrácia lokálneho účtu; po vytvorení je používateľ hneď prihlásený. */
 export function RegisterPage() {
   const [form, setForm] = useState<Form>({ name: '', email: '', role: '', password: '', confirm: '' })
-  const [showPassword, setShowPassword] = useState(false)
   const [errors, setErrors] = useState<FieldError[]>([])
   const [attempts, setAttempts] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -95,9 +94,8 @@ export function RegisterPage() {
             />
           ))}
         </RadioGroup>
-        <Input
+        <PasswordInput
           id="reg-heslo"
-          type={showPassword ? 'text' : 'password'}
           label="Heslo"
           description={`Aspoň ${minPasswordLength} znakov.`}
           autoComplete="new-password"
@@ -107,9 +105,8 @@ export function RegisterPage() {
           variant={errorFor('reg-heslo') ? 'error' : 'default'}
           errorDescription={errorFor('reg-heslo')}
         />
-        <Input
+        <PasswordInput
           id="reg-heslo-znova"
-          type={showPassword ? 'text' : 'password'}
           label="Zopakujte heslo"
           autoComplete="new-password"
           required
@@ -117,12 +114,6 @@ export function RegisterPage() {
           onChange={(event) => set({ confirm: event.target.value })}
           variant={errorFor('reg-heslo-znova') ? 'error' : 'default'}
           errorDescription={errorFor('reg-heslo-znova')}
-        />
-        <Checkbox
-          id="reg-zobrazit"
-          label="Zobraziť heslo"
-          checked={showPassword}
-          onChange={(event) => setShowPassword(event.target.checked)}
         />
         <Button type="submit" disabled={busy}>Vytvoriť účet</Button>
       </form>

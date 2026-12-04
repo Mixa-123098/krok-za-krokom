@@ -28,4 +28,17 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Knižnice v samostatných súboroch: menšie časti a prehliadač ich má v cache aj po zmene aplikácie.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            { name: 'id-sk', test: /node_modules[\\/](@id-sk|radix-ui|@radix-ui)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
 })

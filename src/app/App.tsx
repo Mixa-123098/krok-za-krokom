@@ -1,6 +1,5 @@
-import { type MouseEvent, useEffect, useRef } from 'react'
+import { lazy, type MouseEvent, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AdminApp } from '@/features/admin'
 import { ChatbotProvider } from '@/features/chat'
 import { HomePage } from '@/features/home'
 import { ResultsPage } from '@/features/search'
@@ -11,6 +10,9 @@ import { HintProvider } from '@/shared/ui'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 import { appTexts } from './texts'
+
+// Správu obsahu potrebuje len pár ľudí: načíta sa samostatne až pri otvorení /admin, verejný web je tak menší.
+const AdminApp = lazy(() => import('@/features/admin').then((module) => ({ default: module.AdminApp })))
 
 /** Odkazy z komponentov ID-SK (logo, menu, omrvinky) sú obyčajné <a>; tu ich smerujeme cez router. */
 function useInternalLinks() {
@@ -53,7 +55,14 @@ function AppLayout() {
         <a className="skip-link" href="#obsah">{t.skipLink}</a>
         {isAdmin ? (
           <Routes>
-            <Route path="/admin/*" element={<AdminApp />} />
+            <Route
+              path="/admin/*"
+              element={
+                <Suspense fallback={null}>
+                  <AdminApp />
+                </Suspense>
+              }
+            />
           </Routes>
         ) : (
           <>

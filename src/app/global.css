@@ -61,3 +61,15 @@ h1, h2, h3 { color: var(--text-primary); }
   }
   .page { padding-block: var(--spacing-space-6); }
 }
+
+/*
+ * Hlavné menu (ID-SK WebsiteNavigation, na webe aj v správe obsahu):
+ * pri ukázaní myšou namiesto rámčeka podčiarknutie svetlejšou modrou; aktívna položka má sýtu modrú.
+ */
+.idsk-header-menu-item:not([data-state=open]):hover::before { display: none; }
+.idsk-header-menu-item:hover:not(.idsk-header-menu-item--active) .idsk-header-menu-item__content { border-bottom-color: var(--primary-300); }
+
+/* Omrvinky: odkazy modré ako ostatné odkazy, aktuálna stránka čierna, oddeľovač sivý. */
+.idsk-breadcrumbs__link,
+.idsk-breadcrumbs__link:visited { color: var(--text-link-default); }
+.idsk-breadcrumbs__link:hover { color: var(--text-link-hover); }

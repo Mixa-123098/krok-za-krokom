@@ -6,6 +6,12 @@ import './Hint.scss'
 let lastScroll = 0
 window.addEventListener('scroll', () => (lastScroll = performance.now()), { capture: true, passive: true })
 
+// Či používateľ práve ovláda stránku klávesnicou (Tab, šípky, Enter…); kliknutie myšou to zruší.
+const navigationKeys = ['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape']
+let keyboardNavigation = false
+window.addEventListener('keydown', (event) => navigationKeys.includes(event.key) && (keyboardNavigation = true), { capture: true })
+window.addEventListener('pointerdown', () => (keyboardNavigation = false), { capture: true })
+
 type HintProps = {
   /** Krátky text, len čistý text bez odkazov (WCAG 1.4.13). */
   text: string
@@ -30,14 +36,24 @@ export function Hint({ text, side = 'bottom', children }: HintProps) {
   // Radix zatvorí nápovedu pri posúvaní stránky. Keď sa na prvok prejde Tabom, prehliadač ho posunie do zorného poľa;
   // zatvorenie spôsobené posúvaním ignorujeme, kým je prvok vo fokuse (nápoveda sa posúva s ním).
   const [open, setOpen] = useState(false)
+  // Radix otvára nápovedu pri každom fokuse, aj keď ho na prvok presunie aplikácia po kliknutí myšou
+  // (napríklad v chate po „Áno“). Pri fokuse ju preto ukážeme len pri ovládaní klávesnicou.
+  const hovering = useRef(false)
   const changeOpen = (next: boolean) => {
-    if (!next && performance.now() - lastScroll < 50 && document.activeElement === triggerRef.current) return
+    const element = triggerRef.current
+    if (!next && performance.now() - lastScroll < 50 && document.activeElement === element) return
+    if (next && !hovering.current && element && document.activeElement === element && (!keyboardNavigation || !element.matches(':focus-visible'))) return
     setOpen(next)
   }
 
   return (
     <Tooltip.Root open={open} onOpenChange={changeOpen}>
-      <Tooltip.Trigger asChild ref={trigger}>
+      <Tooltip.Trigger
+        asChild
+        ref={trigger}
+        onPointerEnter={() => (hovering.current = true)}
+        onPointerLeave={() => (hovering.current = false)}
+      >
         {children}
       </Tooltip.Trigger>
       <Tooltip.Portal container={container ?? undefined}>

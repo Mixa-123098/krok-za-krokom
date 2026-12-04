@@ -19,11 +19,12 @@ export function SuggestedSituation({ title, onOpen, onReject }: SuggestedSituati
       <p>{t.yourSituation}</p>
       <h3 id="navrhnuta-situacia" className="suggested-situation__title">{title}</h3>
       <div className="suggested-situation__actions">
-        <Hint text={t.openGuideHint} side="top">
+        {/* Nápovedy pod tlačidlami, aby pri fokuse nezakryli názov situácie. */}
+        <Hint text={t.openGuideHint} side="bottom">
           <Button onClick={onOpen}>{t.openGuide}</Button>
         </Hint>
         {onReject && (
-          <Hint text={t.notItHint} side="top">
+          <Hint text={t.notItHint} side="bottom">
             <Button variant="secondary" onClick={onReject}>{t.notIt}</Button>
           </Hint>
         )}

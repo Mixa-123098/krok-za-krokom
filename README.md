@@ -47,9 +47,13 @@ src/
   app/        vstupný bod, smerovanie, hlavička, pätička, globálne štýly
   features/   funkcie aplikácie: home, search, themes, situation, chat, support, admin
               (každá má komponenty, vlastné SCSS a verejný index.ts)
-  shared/     spoločné komponenty, ktoré ID-SK nemá (Dialog, ErrorSummary, Hint, Notice, Page, PasswordInput, Tag) a zlomy rozloženia
-  data/       simulované dáta: situácie, témy, obsah postupov, odkazy, úložisko obsahu a účtov
+  shared/     spoločné komponenty, ktoré ID-SK nemá (Dialog, ErrorSummary, Hint, Notice, Page, PasswordInput, Tag),
+              jazyky (i18n), tmavý režim a zlomy rozloženia
+  data/       simulované dáta: situácie, témy, obsah postupov, odkazy, úložisko obsahu a účtov,
+              preklady obsahu (translations/en.ts, uk.ts)
 ```
+
+Texty rozhrania má každá funkcia vo vlastnom súbore `texts.ts` (slovensky, anglicky, ukrajinsky); TypeScript kontroluje, že žiadny preklad nechýba.
 
 Pravidlá závislostí kontroluje ESLint (`eslint.config.js`): `app` môže importovať všetko, ale `app` neimportuje nikto; funkcia importuje inú funkciu len cez jej `index.ts`; `shared` a `data` nezávisia od funkcií.
 
@@ -73,6 +77,10 @@ Video ukazuje hlavný scenár (strata dokladu o pobyte), neštandardný scenár 
 - Sedem postupov: Strata dokladu o pobyte, Predĺženie pobytu, Lekár bez poistenia a Prerušenie štúdia (zo SDS prototypu); Strata cestovného pasu, Strata karty poistenca a Poškodenie dokladu o pobyte (z výskumu zdrojov, pozri FigJam).
 - Správa obsahu pre autorov, kontrolórov a podporu (pozri vyššie).
 - Ovládanie len klávesnicou (oba scenáre aj správa obsahu) a nápovedy pri ukázaní myšou alebo pri fokuse.
+- Tri jazyky: slovenčina, angličtina, ukrajinčina (prepínač v hlavičke). Preložené je rozhranie aj obsah všetkých postupov; vyhľadávanie nájde postup aj podľa slovenského názvu.
+- Tmavý režim (tlačidlo s mesiacom v hlavičke); bez vlastnej voľby sa riadi nastavením systému.
+
+Obmedzenia jazykov: správa obsahu je len po slovensky a úpravy z nej sa prejavia len v slovenskej verzii. Počítadlo znakov v poli „Čo sa stalo?“ (komponent ID-SK) číta čítačka obrazovky vždy po slovensky.
 
 ## Reflexia
 
@@ -91,13 +99,13 @@ Preto je postup jedna stránka, kde je všetko pod sebou a bočné menu ukazuje,
 **Ktorý problém zostal nevyriešený.**
 Chatbot je len simulácia: rozpozná niekoľko kľúčových slov (doklad, pobyt, lekár), skutočné porozumenie voľnému textu sa neoverilo.
 Tri nové postupy vychádzajú len zo zdrojov; na cudzineckej polícii ani so študentmi neboli overené (v správe obsahu majú stav „Čaká na kontrolu“).
-Prepínač jazyka a tmavý režim nefungujú, hoci sprievodca je určený zahraničným študentom a je len v slovenčine.
+Anglický a ukrajinský preklad pripravila AI; rodení hovoriaci ho nekontrolovali. Úpravy zo správy obsahu sa do prekladov neprenášajú.
 
 **Čo by som testoval alebo zmenil v ďalšej iterácii.**
 Druhé testovanie so zahraničnými študentmi priamo na mobile: či nájdu adresu oddelenia a otváracie hodiny a či rozumejú zoznamu „Pripravené / Treba doniesť“.
 Overiť, či fotka dokladu v chate pomáha aj pri iných dokladoch (pas, karta poistenca).
 Overiť na cudzineckej polícii, či sa na ohlásenie straty pasu objednáva termín a aký je poplatok za nový doklad o pobyte.
-Pridať anglickú verziu a porovnať, či skracuje čas na nájdenie postupu.
+Porovnať so študentmi, či anglická alebo ukrajinská verzia skracuje čas na nájdenie postupu, a dať preklady skontrolovať rodeným hovoriacim.
 
 ## Deklarácia použitia generatívnej AI
 
@@ -105,7 +113,7 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 
 - **Použitie AI:** Áno
 - **Nástroje:** Figma Make, Claude (claude.ai), Claude Code
-- **Účely:** Figma Make: vytvorenie východiskovej štruktúry React projektu, komponentov a ich variantov. Claude: návrhy textov rozhrania a promptu pre Figma Make. Claude Code: úpravy zdrojového kódu po exporte (upratanie, štruktúra podľa funkcií, rozloženie podľa SDS prototypu, responzivita, prístupnosť, zmenšenie zostavy), vyhľadanie zdrojov pre tri chýbajúce postupy, správa obsahu, nápovedy, automatická kontrola scenárov a prístupnosti, koncept tohto README.
+- **Účely:** Figma Make: vytvorenie východiskovej štruktúry React projektu, komponentov a ich variantov. Claude: návrhy textov rozhrania a promptu pre Figma Make. Claude Code: úpravy zdrojového kódu po exporte (upratanie, štruktúra podľa funkcií, rozloženie podľa SDS prototypu, responzivita, prístupnosť, zmenšenie zostavy), vyhľadanie zdrojov pre tri chýbajúce postupy, správa obsahu, nápovedy, preklad rozhrania a obsahu do angličtiny a ukrajinčiny, tmavý režim, automatická kontrola scenárov a prístupnosti, koncept tohto README.
 - **Kritické posúdenie:** Rozloženie obrazoviek, ktoré vygenerovala AI („Finálny dizajn (ID-SK 3)“ vo Figma Design), som nepoužil: líšilo sa od môjho SDS prototypu, ktorý testovalo 6–7 ľudí. Rozloženie je podľa SDS, z ID-SK je len vizuálny jazyk. Návrh AI rozdeliť kód do priečinkov `src/components` a `src/pages` som tiež nepoužil, pretože kód rozdelený podľa funkcií (vyhľadávanie, situácia, chat, podpora) sa ľahšie udržiava. Fakty z výskumu, ktorý pripravila AI (lehoty, doklady), som porovnal so zdrojmi uvedenými vo FigJame; čo sa overiť nedalo, je v prototype označené ako „Čaká na kontrolu“.
 
 ## Nepovinné podklady
@@ -129,6 +137,8 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 | Obsah postupov sa nedal upraviť bez programátora a nikto nekontroloval jeho aktuálnosť | Správa obsahu: úprava postupov, kontrola správnosti a aktuálnosti, správy z podpory; každá úloha vidí len svoju časť | Návrh rozšírenia prototypu | Implementované, údaje len v prehliadači |
 | Odkazy nevyzerali ako odkazy | Odkazy podčiarknuté vo farbe odkazu ID-SK, aj v omrvinkách | Kontrola prototypu | Implementované |
 | Ikony bez textu nemali vysvetlenie | Nápovedy pri ukázaní myšou (po 700 ms) aj pri fokuse klávesnicou, Esc ich zavrie | [NN/g: Tooltip Guidelines](https://www.nngroup.com/articles/tooltip-guidelines/), dizajnové systémy (300–750 ms) | Overené v prehliadači myšou aj klávesnicou |
+| Sprievodca pre zahraničných študentov bol len v slovenčine; prepínač jazyka nefungoval | Slovenčina, angličtina, ukrajinčina pre rozhranie aj obsah postupov; atribút `lang` stránky sa mení s jazykom | Cieľová skupina: zahraniční študenti | Overené v prehliadači a axe-core vo všetkých troch jazykoch; preklad rodenými hovoriacimi neoverený |
+| Tlačidlo tmavého režimu nefungovalo | Tmavá paleta z odtieňov ID-SK, kontrast textu aspoň 4,5 : 1 | WCAG 2.2 (1.4.3) | Overené axe-core vo svetlom aj tmavom režime |
 | Export z Figma Make nepoužíval dizajnový systém dôsledne | Komponenty ID-SK, vlastné komponenty len tam, kde ich ID-SK nemá, na tokenoch ID-SK | ID-SK 3 | Porovnané so snímkami (1280 a 393 px) |
 | Písmo Source Sans 3 sa v exporte nenačítalo | Písmo sa načítava v `index.html` | Implementácia | Overené v prehliadači |
 | Zostava mala 7 MB JS a 7 MB CSS (písma v base64 vložené dvakrát) | Plugin `idsk-slim` vo `vite.config.ts`, bez vlastného Tailwindu: 561 kB JS a 247 kB CSS | Implementácia | Overené zostavením |

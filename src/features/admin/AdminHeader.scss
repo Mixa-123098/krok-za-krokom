@@ -8,6 +8,37 @@
     color: var(--text-link-default);
   }
 
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-4);
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-2);
+    padding-left: var(--spacing-space-4);
+    border-left: 1px solid var(--border-divider);
+    color: var(--text-primary);
+
+    > span {
+      display: grid;
+    }
+  }
+
+  &__name {
+    font-size: var(--fontsize-16);
+    font-weight: var(--fontweight-bold);
+    line-height: 20px;
+  }
+
+  &__role {
+    font-size: var(--fontsize-14);
+    color: var(--text-secondary);
+    line-height: 20px;
+  }
+
   &__web {
     display: inline-flex;
     align-items: center;
@@ -28,6 +59,25 @@
   @include mobile {
     .idsk-header-main .idsk-header-main__menu-btn {
       display: none;
+    }
+
+    // Meno sa na úzky displej nezmestí; zostane Zobraziť web a Odhlásiť sa.
+    .admin-header__user {
+      display: none;
+    }
+
+    .admin-header__actions {
+      gap: var(--spacing-space-2);
+    }
+
+    // Na mobile len ikona; text zostáva pre čítačku obrazovky.
+    .admin-header__web-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
 
     .idsk-header-main ~ .idsk-website-nav,

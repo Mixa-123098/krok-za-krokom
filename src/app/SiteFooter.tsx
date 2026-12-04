@@ -25,6 +25,10 @@ export function SiteFooter() {
             Kontaktujte podporu
           </button>
         </li>
+        <li>
+          {/* Pre autorov, kontrolórov a podporu; študenti ju nepotrebujú, preto je len v pätičke. */}
+          <a href="/admin">Správa obsahu</a>
+        </li>
       </ul>
       <p className="site-footer__note">
         Krok za krokom – študentský prototyp, predmet UX, TUKE. Informácie si vždy overte na oddelení cudzineckej polície.

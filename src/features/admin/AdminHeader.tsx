@@ -1,16 +1,18 @@
-import { Header, HeaderMainSection, WebsiteNavigation } from '@id-sk/react'
-import { BookOpen, Globe } from 'lucide-react'
+import { Button, Header, HeaderMainSection, WebsiteNavigation } from '@id-sk/react'
+import { BookOpen, CircleUser, Globe } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { roleLabels, signOut, useCurrentAccount } from '@/data/accountStore'
 import { useContent } from '@/data/contentStore'
 import './AdminHeader.scss'
 
 /**
  * Hlavička správy obsahu podľa zaužívaného rozloženia (ID-SK, Bernard 2001):
- * logo a názov vľavo hore, prechod na verejný web vpravo hore, hlavné menu pod nimi.
+ * logo a názov vľavo hore, prechod na verejný web a účet vpravo hore, hlavné menu pod nimi (len po prihlásení).
  * Pri položkách menu je počet úloh, takže hneď vidno, kde treba niečo urobiť.
  */
 export function AdminHeader() {
   const { pathname } = useLocation()
+  const account = useCurrentAccount()
   const content = useContent()
   const pending = Object.values(content.reviews).filter((review) => review.status !== 'approved').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
@@ -23,7 +25,7 @@ export function AdminHeader() {
   ]
 
   return (
-    <Header hasNavigation className="admin-header">
+    <Header hasNavigation={Boolean(account)} className="admin-header">
       <HeaderMainSection
         logo={<BookOpen size={32} aria-hidden="true" />}
         logoHref="/admin"
@@ -33,13 +35,27 @@ export function AdminHeader() {
         showSearch={false}
         showLogin={false}
         actions={
-          <Link className="admin-header__web" to="/">
-            <Globe size={20} aria-hidden="true" />
-            Zobraziť web
-          </Link>
+          <div className="admin-header__actions">
+            <Link className="admin-header__web" to="/">
+              <Globe size={20} aria-hidden="true" />
+              <span className="admin-header__web-text">Zobraziť web</span>
+            </Link>
+            {account && (
+              <>
+                <span className="admin-header__user">
+                  <CircleUser size={24} aria-hidden="true" />
+                  <span>
+                    <span className="admin-header__name">{account.name}</span>
+                    <span className="admin-header__role">{roleLabels[account.role]}</span>
+                  </span>
+                </span>
+                <Button variant="tertiary" size="sm" onClick={signOut}>Odhlásiť sa</Button>
+              </>
+            )}
+          </div>
         }
       />
-      <WebsiteNavigation items={items} ariaLabel="Správa obsahu" />
+      {account && <WebsiteNavigation items={items} ariaLabel="Správa obsahu" />}
     </Header>
   )
 }

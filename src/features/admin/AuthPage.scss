@@ -1,0 +1,31 @@
+// Prihlásenie a registrácia: jeden úzky stĺpec v strede, ako formulár podpory.
+.auth-page {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-space-4);
+  max-width: calc(560px + 2 * var(--page-padding-inline));
+
+  &__lead {
+    color: var(--text-secondary);
+  }
+
+  &__form {
+    display: grid;
+    gap: var(--spacing-space-4);
+
+    > button {
+      justify-self: start;
+    }
+  }
+
+  &__link {
+    color: var(--text-link-default);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
+    }
+  }
+}

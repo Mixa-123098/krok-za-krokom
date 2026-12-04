@@ -43,7 +43,18 @@
     padding: var(--spacing-space-4);
   }
 
+  // Malé okno chatu v pravom dolnom rohu (SDS, PP08).
+  &--corner {
+    position: fixed;
+    inset: auto var(--spacing-space-6) var(--spacing-space-6) auto;
+    z-index: 30;
+    width: 400px;
+    height: min(560px, calc(100dvh - 2 * var(--spacing-space-6)));
+    margin: 0;
+  }
+
   @include mobile {
+    inset: 0;
     width: 100%;
     max-width: none;
     height: 100dvh;

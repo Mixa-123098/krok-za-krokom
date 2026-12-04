@@ -1,6 +1,7 @@
 import { Button } from '@id-sk/react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Notice } from '@/shared/ui'
 import { ChatInput } from './ChatInput'
 import { ChatMessage } from './ChatMessage'
 import { DocumentPhoto } from './DocumentPhoto'
@@ -8,16 +9,33 @@ import { MessageSuggestions } from './MessageSuggestions'
 import { SuggestedSituation } from './SuggestedSituation'
 import './ChatConversation.scss'
 
-type Attachment = 'photo' | 'suggestion' | 'support-choice'
+/** Vetvy rozhovoru podľa SDS prototypu: na čo sa chatbot dopytuje a akú situáciu navrhne. */
+const topics = {
+  document: { question: 'Vyzerá váš stratený doklad takto?', photo: true, slug: 'strata-dokladu-o-pobyte', title: 'Strata dokladu o pobyte' },
+  stay: { question: 'Chcete zostať na Slovensku aj po skončení platnosti dokladu?', photo: false, slug: 'predlzenie-pobytu', title: 'Predĺženie pobytu' },
+  doctor: { question: 'Ste bez zdravotného poistenia?', photo: false, slug: 'lekar-bez-poistenia', title: 'Lekár bez poistenia' },
+}
+type Topic = keyof typeof topics
+
+const normalize = (text: string) => text.toLocaleLowerCase('sk').normalize('NFD').replace(/[̀-ͯ]/g, '')
+
+/** Jednoduché rozpoznanie témy z voľného textu (simulácia); inak sa chatbot pýta na stratený doklad. */
+function detectTopic(text: string): Topic {
+  const words = normalize(text)
+  if (/(pobyt|predlz|konci|skonc|platnost|viz)/.test(words)) return 'stay'
+  if (/(lekar|poisten|chor|zdrav|osetr|nemocnic)/.test(words)) return 'doctor'
+  return 'document'
+}
+
+type Attachment = 'photo' | 'yes-no' | 'suggestion' | 'support-choice'
 type Message = { id: number; from: 'user' | 'bot'; text: string; attachment?: Attachment }
 type Stage = 'intro' | 'question' | 'suggested' | 'retry' | 'support-choice'
 
 const suggestions = ['Stratil som kartu s fotkou a adresou.', 'Končí sa mi pobyt', 'Potrebujem lekára']
 const texts = {
-  intro: 'Opíšte vlastnými slovami, čo sa vám stalo. Pomôžem vám nájsť správny postup.',
-  question: 'Vyzerá váš stratený doklad takto?',
+  intro: 'Napíšte vlastnými slovami, čo sa stalo.',
   retry: 'Skúsme to inak. Môžete situáciu opísať inými slovami?',
-  support: 'Vašu situáciu sa mi zatiaľ nepodarilo nájsť. Chcete napísať podpore, alebo to skúsiť znova?',
+  support: 'Zatiaľ sa nám nepodarilo nájsť riešenie. Chcete kontaktovať podporu, alebo to skúsite ešte raz?',
 }
 
 type ChatConversationProps = {
@@ -25,10 +43,14 @@ type ChatConversationProps = {
   onClose: () => void
 }
 
-/** Rozhovor s chatbotom: otázka s fotkou dokladu, Áno → navrhnutá situácia, dvakrát Nie → podpora. */
+/**
+ * Rozhovor s chatbotom podľa SDS: chatbot sa podľa správy dopytuje (pri doklade hneď s fotkou),
+ * Áno → navrhnutá situácia, prvé Nie → skúsiť inými slovami, druhé Nie → podpora alebo znova.
+ */
 export function ChatConversation({ onOpenSupport, onClose }: ChatConversationProps) {
   const [messages, setMessages] = useState<Message[]>([])
   const [stage, setStage] = useState<Stage>('intro')
+  const [topic, setTopic] = useState<Topic>('document')
   const [noCount, setNoCount] = useState(0)
   const [draft, setDraft] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
@@ -42,7 +64,9 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
     setMessages((current) => [...current, ...items.map((item, index) => ({ ...item, id: current.length + index }))])
 
   const send = (text: string) => {
-    add({ from: 'user', text }, { from: 'bot', text: texts.question, attachment: 'photo' })
+    const next = detectTopic(text)
+    setTopic(next)
+    add({ from: 'user', text }, { from: 'bot', text: topics[next].question, attachment: topics[next].photo ? 'photo' : 'yes-no' })
     setDraft('')
     setStage('question')
   }
@@ -52,12 +76,12 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
     setStage('suggested')
   }
 
-  const answerNo = () => {
+  const answerNo = (text = 'Nie') => {
     if (noCount === 0) {
-      add({ from: 'user', text: 'Nie' }, { from: 'bot', text: texts.retry })
+      add({ from: 'user', text }, { from: 'bot', text: texts.retry })
       setStage('retry')
     } else {
-      add({ from: 'user', text: 'Nie' }, { from: 'bot', text: texts.support, attachment: 'support-choice' })
+      add({ from: 'user', text }, { from: 'bot', text: texts.support, attachment: 'support-choice' })
       setStage('support-choice')
     }
     setNoCount((count) => count + 1)
@@ -71,39 +95,41 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
 
   const openSituation = () => {
     onClose()
-    navigate('/situacia/strata-dokladu-o-pobyte')
+    navigate(`/situacia/${topics[topic].slug}`)
   }
 
   const isLast = (message: Message) => message.id === messages.length - 1
+  const yesNo = (
+    <div className="chat-conversation__actions">
+      <Button variant="secondary" onClick={answerYes}>Áno</Button>
+      <Button variant="secondary" onClick={() => answerNo()}>Nie</Button>
+    </div>
+  )
 
   return (
     <div className="chat-conversation">
       <div className="chat-conversation__log" aria-live="polite">
-        {stage === 'intro' && <ChatMessage from="bot">{texts.intro}</ChatMessage>}
+        {stage === 'intro' && (
+          <>
+            <Notice title="Pomôžem nájsť situáciu.">Nedávam právne rady.</Notice>
+            <ChatMessage from="bot">{texts.intro}</ChatMessage>
+          </>
+        )}
         {messages.map((message) => (
           <div key={message.id} className="chat-conversation__entry">
             {message.text && <ChatMessage from={message.from}>{message.text}</ChatMessage>}
-            {message.attachment === 'photo' && (
-              <>
-                <DocumentPhoto />
-                {isLast(message) && stage === 'question' && (
-                  <div className="chat-conversation__actions">
-                    <Button variant="secondary" onClick={answerYes}>Áno</Button>
-                    <Button variant="secondary" onClick={answerNo}>Nie</Button>
-                  </div>
-                )}
-              </>
-            )}
+            {message.attachment === 'photo' && <DocumentPhoto />}
+            {(message.attachment === 'photo' || message.attachment === 'yes-no') && isLast(message) && stage === 'question' && yesNo}
             {message.attachment === 'suggestion' && (
               <SuggestedSituation
-                title="Strata dokladu o pobyte"
+                title={topics[topic].title}
                 onOpen={openSituation}
-                onReject={isLast(message) ? answerNo : undefined}
+                onReject={isLast(message) ? () => answerNo('Nie je to ono') : undefined}
               />
             )}
             {message.attachment === 'support-choice' && isLast(message) && (
               <div className="chat-conversation__actions">
-                <Button onClick={onOpenSupport}>Napísať podpore</Button>
+                <Button onClick={onOpenSupport}>Kontaktovať podporu</Button>
                 <Button variant="secondary" onClick={restart}>Skúsiť znova</Button>
               </div>
             )}

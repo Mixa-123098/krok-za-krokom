@@ -8,7 +8,7 @@ export function ChatMessage({ from, children }: ChatMessageProps) {
   return (
     <div className={`chat-message chat-message--${from}`}>
       <p className="chat-message__bubble">
-        <span className="sr-only">{from === 'user' ? 'Vy: ' : 'Chatbot: '}</span>
+        <span className="sr-only">{from === 'user' ? 'Vy: ' : 'Pomocník Alex: '}</span>
         {children}
       </p>
     </div>

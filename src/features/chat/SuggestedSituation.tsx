@@ -8,16 +8,15 @@ type SuggestedSituationProps = {
   onReject?: () => void
 }
 
-/** Výsledok chatu: navrhnutá situácia s tlačidlom Otvoriť postup. */
+/** Výsledok chatu podľa SDS: „Vaša situácia je“, názov situácie, Otvoriť postup / Nie je to ono. */
 export function SuggestedSituation({ title, onOpen, onReject }: SuggestedSituationProps) {
   return (
-    <section className="suggested-situation" aria-label="Navrhnutá situácia">
-      <p className="suggested-situation__label">Navrhnutá situácia</p>
-      <h3>{title}</h3>
-      <p className="body-small">Postup, lehota a doklady, ktoré si potrebujete pripraviť.</p>
+    <section className="suggested-situation" aria-labelledby="navrhnuta-situacia">
+      <p>Vaša situácia je</p>
+      <h3 id="navrhnuta-situacia" className="suggested-situation__title">{title}</h3>
       <div className="suggested-situation__actions">
         <Button onClick={onOpen}>Otvoriť postup</Button>
-        {onReject && <Button variant="tertiary" onClick={onReject}>Nie je to ono</Button>}
+        {onReject && <Button variant="secondary" onClick={onReject}>Nie je to ono</Button>}
       </div>
     </section>
   )

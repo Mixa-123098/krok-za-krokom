@@ -37,7 +37,6 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
 
   return (
     <form className="support-form" onSubmit={submit} noValidate>
-      <p>Napíšte nám, čo sa stalo. Odpovieme vám e-mailom.</p>
       {errors.length > 0 && <ErrorSummary errors={errors} focusKey={attempts} />}
       <Input
         id="podpora-email"
@@ -45,7 +44,7 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
         label="E-mail"
         required
         autoComplete="email"
-        placeholder="meno@gmail.com"
+        description="Odpovieme vám na tento e-mail."
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         variant={errorFor('podpora-email') ? 'error' : 'default'}
@@ -53,7 +52,8 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
       />
       <Textarea
         id="podpora-popis"
-        label="Čo sa stalo"
+        label="Čo sa stalo?"
+        placeholder="Opíšte svoju situáciu vlastnými slovami."
         required
         maxLength={1000}
         value={description}

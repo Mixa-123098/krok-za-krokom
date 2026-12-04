@@ -1,4 +1,3 @@
-import { Search } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AskChatbotButton, ChatLauncher } from '@/features/chat'
@@ -33,7 +32,6 @@ export function ResultsPage() {
         </>
       ) : (
         <section className="results-page__empty" aria-labelledby="nic-sme-nenasli">
-          <Search className="results-page__empty-icon" size={48} aria-hidden="true" />
           <h2 id="nic-sme-nenasli">Nič sme nenašli</h2>
           <p>Skúste iné slová alebo sa opýtajte chatbota.</p>
           <AskChatbotButton />

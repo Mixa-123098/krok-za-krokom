@@ -1,57 +1,67 @@
 @use '@/shared/styles/breakpoints' as *;
 
 .theme-tiles {
-  width: 100%;
-
   ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 264px));
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: var(--spacing-space-4);
-
-    @include tablet {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include mobile {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--spacing-space-3);
-    }
+    gap: var(--spacing-space-2) var(--spacing-space-6);
   }
 
-  &__tile {
-    display: grid;
-    align-content: start;
-    gap: var(--spacing-space-2);
-    height: 100%;
-    padding: var(--spacing-space-4);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--corner-radius-rounding-m);
-    background: var(--surface-default);
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-space-1);
+    min-height: 44px;
     color: var(--text-link-default);
+    font-size: var(--body-font-size);
     text-decoration: none;
 
-    &:hover {
-      padding: calc(var(--spacing-space-4) - 1px);
-      border: 2px solid var(--border-accent);
-      background: var(--surface-hover);
-
-      .theme-tiles__name {
-        text-decoration: underline;
-      }
+    &:hover .theme-tiles__name {
+      text-decoration: underline;
     }
   }
 
-  &__name {
-    font-size: var(--headline-s-font-size);
-    line-height: 28px;
-    font-weight: var(--fontweight-bold);
-    letter-spacing: 0.15px;
+  &__arrow {
+    display: none;
   }
 
-  &__description {
-    font-size: var(--fontsize-16);
-    line-height: 24px;
-    color: var(--text-secondary);
+  // Mobil (SDS): zoznam v rámčeku, celý riadok je odkaz so šípkou vpravo.
+  @include mobile {
+    width: 100%;
+
+    ul {
+      display: block;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--corner-radius-rounding-m);
+      overflow: hidden;
+    }
+
+    li + li {
+      border-top: 1px solid var(--border-divider);
+    }
+
+    &__link {
+      display: flex;
+      gap: var(--spacing-space-2);
+      min-height: 52px;
+      padding: var(--spacing-space-2) var(--spacing-space-3);
+
+      &:hover {
+        background: var(--surface-hover);
+      }
+
+      &:focus-visible {
+        outline-offset: calc(-1 * var(--idsk-focus-ring-width));
+      }
+    }
+
+    &__name {
+      flex: 1;
+    }
+
+    &__arrow {
+      display: block;
+    }
   }
 }

@@ -6,6 +6,8 @@ export type Situation = {
   themes: string[]
   /** Postup je hotový a má vlastnú stránku. */
   ready?: boolean
+  /** Ukáže sa v zozname „Časté situácie“ pod prázdnym vyhľadávaním (SDS prototyp). */
+  frequent?: boolean
 }
 
 export const situations: Situation[] = [
@@ -15,6 +17,7 @@ export const situations: Situation[] = [
     slug: 'strata-dokladu-o-pobyte',
     themes: ['strata-dokladov'],
     ready: true,
+    frequent: true,
   },
   {
     title: 'Strata cestovného pasu',
@@ -39,14 +42,18 @@ export const situations: Situation[] = [
     description: 'Čo urobiť pred skončením pobytu.',
     slug: 'predlzenie-pobytu',
     themes: ['pobyt'],
+    frequent: true,
   },
   {
     title: 'Prerušenie štúdia',
     description: 'Ako prerušenie ovplyvní váš pobyt.',
     slug: 'prerusenie-studia',
     themes: ['studium', 'pobyt'],
+    frequent: true,
   },
 ]
+
+export const frequentSituations = situations.filter((situation) => situation.frequent)
 
 export function situationPath(situation: Situation) {
   return situation.ready ? `/situacia/${situation.slug}` : `/pripravujeme/${situation.slug}`

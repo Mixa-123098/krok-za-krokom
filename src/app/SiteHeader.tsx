@@ -1,7 +1,6 @@
 import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
-import { BookOpen, Moon } from 'lucide-react'
-import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { ArrowLeft, BookOpen, Moon } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { situations } from '@/data/situations'
 import { themes } from '@/data/themes'
 import './SiteHeader.scss'
@@ -16,9 +15,14 @@ function currentTheme(pathname: string) {
   return undefined
 }
 
+/**
+ * Horná lišta podľa SDS prototypu, v jazyku ID-SK.
+ * Desktop: logo vľavo, menu tém v strede, jazyk a tmavý režim vpravo (na úvode bez menu).
+ * Mobil: na úvode logo, jazyk a tmavý režim; na ostatných stránkach Späť, logo a Úvod.
+ */
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const onHome = pathname === '/'
   const activeTheme = currentTheme(pathname)
 
@@ -32,20 +36,23 @@ export function SiteHeader() {
     })),
   ]
 
+  // Späť v rámci aplikácie; pri priamom otvorení stránky (bez histórie) na úvod.
+  const goBack = () => {
+    const historyIndex = (window.history.state as { idx?: number } | null)?.idx ?? 0
+    if (historyIndex > 0) navigate(-1)
+    else navigate('/')
+  }
+
   return (
-    <Header hasNavigation={!onHome} className="site-header">
+    <Header className={onHome ? 'site-header site-header--home' : 'site-header'}>
       <HeaderMainSection
+        className="site-header__main"
         logo={<BookOpen size={32} aria-hidden="true" />}
         logoHref="/"
         logoAriaLabel="Krok za krokom – prejsť na úvod"
         orgName="Krok za krokom"
-        orgSubtitle="Sprievodca pre zahraničných študentov"
         showSearch={false}
         showLogin={false}
-        menuLabel={onHome ? undefined : 'Menu'}
-        onMenuClick={onHome ? undefined : () => setMenuOpen((open) => !open)}
-        menuDrawerOpen={menuOpen}
-        menuDrawerId="hlavne-menu"
         actions={
           <div className="site-header__actions">
             <LanguagePicker languages={[{ value: 'sk', label: 'SK' }]} value="sk" />
@@ -56,13 +63,21 @@ export function SiteHeader() {
         }
       />
       {!onHome && (
-        <div
-          id="hlavne-menu"
-          className={menuOpen ? 'site-header__nav site-header__nav--open' : 'site-header__nav'}
-          onClick={() => setMenuOpen(false)}
-        >
-          <WebsiteNavigation items={items} ariaLabel="Témy" />
-        </div>
+        <>
+          <div className="site-header__nav">
+            <WebsiteNavigation items={items} ariaLabel="Témy" />
+          </div>
+          <div className="site-header__mobile-bar">
+            <Button variant="tertiary" iconOnly aria-label="Späť" onClick={goBack}>
+              <ArrowLeft size={24} aria-hidden="true" />
+            </Button>
+            <Link className="site-header__mobile-logo" to="/" aria-label="Krok za krokom – prejsť na úvod">
+              <BookOpen size={24} aria-hidden="true" />
+              <span>Krok za krokom</span>
+            </Link>
+            <Link className="site-header__mobile-home" to="/">Úvod</Link>
+          </div>
+        </>
       )}
     </Header>
   )

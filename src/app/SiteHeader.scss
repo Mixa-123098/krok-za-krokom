@@ -12,22 +12,75 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-space-4);
+  }
 
-    @include mobile {
-      display: none;
+  // Menu tém v strede lišty (SDS): presne v strede bez ohľadu na šírku loga a ovládania.
+  &__nav {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    display: flex;
+    align-items: center;
+    transform: translateX(-50%);
+
+    .idsk-website-nav,
+    .idsk-website-nav__container {
+      width: auto;
+      padding: 0;
+    }
+
+    // Tablet: na menu v strede nie je miesto, ide do druhého riadka.
+    @include tablet {
+      position: static;
+      transform: none;
+      padding: 0 var(--page-padding-inline);
     }
   }
 
-  &__nav {
-    padding-inline: var(--spacing-space-7);
+  &__mobile-bar {
+    display: none;
+  }
 
-    @include mobile {
+  @include mobile {
+    // ID-SK pod 520 px nahrádza ovládanie tlačidlom Menu; SDS ho nemá (na úvode jazyk a tmavý režim).
+    .idsk-header-main__menu-btn {
       display: none;
-      padding: 0 var(--spacing-space-4) var(--spacing-space-4);
+    }
 
-      &--open {
-        display: block;
+    .idsk-header-main__actions > .site-header__actions {
+      display: flex;
+      gap: var(--spacing-space-2);
+    }
+
+    // Mobil (SDS): Späť – logo – Úvod; menu tém sa nezobrazuje.
+    &:not(&--home) &__main,
+    &__nav {
+      display: none;
+    }
+
+    &__mobile-bar {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: center;
+      gap: var(--spacing-space-2);
+      padding: var(--spacing-space-2) var(--page-padding-inline);
+    }
+
+    &__mobile-logo {
+      display: inline-flex;
+      justify-self: center;
+      align-items: center;
+      gap: var(--spacing-space-1);
+      color: var(--text-link-default);
+      font-weight: var(--fontweight-bold);
+      text-decoration: none;
+
+      &:hover span {
+        text-decoration: underline;
       }
+    }
+
+    &__mobile-home {
+      font-size: var(--body-font-size);
     }
   }
 }

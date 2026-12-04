@@ -8,6 +8,10 @@ import { SearchBox } from './SearchBox'
 import { resultCountText, searchSituations } from './searchSituations'
 import './ResultsPage.scss'
 
+/**
+ * Výsledky podľa SDS prototypu: hore vyhľadávanie, pod ním zoznam, oboje v strede.
+ * Viditeľný nadpis ani počet výsledkov nie sú; pre čítačku obrazovky zostávajú skryté.
+ */
 export function ResultsPage() {
   const [params] = useSearchParams()
   const submitted = params.get('q') ?? ''
@@ -18,13 +22,13 @@ export function ResultsPage() {
   const search = () => navigate(`/vysledky?q=${encodeURIComponent(query.trim())}`)
 
   return (
-    <Page title="Výsledky vyhľadávania" className="results-page">
-      <h1>Výsledky vyhľadávania</h1>
-      <SearchBox value={query} onChange={setQuery} onSubmit={search} />
+    <Page title={submitted ? `Hľadanie: ${submitted}` : 'Hľadanie'} className="results-page">
+      <h1 className="sr-only">Hľadanie</h1>
+      <SearchBox value={query} onChange={setQuery} onSubmit={search} onClear={() => setQuery('')} />
       {results.length > 0 ? (
         <>
-          <p className="results-page__count" role="status">{resultCountText(results.length)}</p>
-          <ResultList items={results} label="Výsledky vyhľadávania" />
+          <p className="sr-only" role="status">{resultCountText(results.length)}</p>
+          <ResultList items={results} label="Nájdené situácie" />
           <ChatLauncher prompt="Nenašli ste, čo hľadáte?" />
         </>
       ) : (

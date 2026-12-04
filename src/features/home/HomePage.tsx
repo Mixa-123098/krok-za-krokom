@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { frequentSituations } from '@/data/situations'
 import { ChatLauncher } from '@/features/chat'
 import { SearchBox, searchSituations } from '@/features/search'
 import { ThemeTiles } from '@/features/themes'
@@ -15,15 +16,18 @@ export function HomePage() {
 
   return (
     <Page title="Úvod" className="home-page">
-      <h1>S čím potrebujete pomoc?</h1>
-      <SearchBox
-        value={query}
-        onChange={setQuery}
-        onSubmit={() => showResults(query)}
-        suggestions={suggestions}
-        onSuggestionSelect={(situation) => showResults(situation.title)}
-      />
-      <ThemeTiles />
+      <div className="home-page__center">
+        <h1>S čím potrebujete pomoc?</h1>
+        <SearchBox
+          value={query}
+          onChange={setQuery}
+          onSubmit={() => showResults(query)}
+          suggestions={suggestions}
+          frequent={frequentSituations}
+          onSuggestionSelect={(situation) => showResults(situation.title)}
+        />
+        <ThemeTiles />
+      </div>
       <ChatLauncher />
     </Page>
   )

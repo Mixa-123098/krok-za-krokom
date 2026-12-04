@@ -43,7 +43,7 @@
     pointer-events: none;
   }
 
-  &__submit {
+  &__action {
     position: absolute;
     right: var(--spacing-space-1);
     top: 50%;
@@ -60,6 +60,13 @@
     border-top: 0;
     background: var(--surface-default);
     box-shadow: var(--idsk-shadow-middle);
+
+    &-title {
+      padding: var(--spacing-space-3) var(--spacing-space-3) var(--spacing-space-1);
+      font-size: var(--fontsize-16);
+      font-weight: var(--fontweight-bold);
+      color: var(--text-secondary);
+    }
 
     button {
       width: 100%;

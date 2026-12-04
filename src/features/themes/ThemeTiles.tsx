@@ -1,11 +1,14 @@
-import { BookOpen, Calendar, FileText, Info } from 'lucide-react'
+import { Book, ChevronRight, FileText, Heart, House } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { themes } from '@/data/themes'
 import './ThemeTiles.scss'
 
-const icons = { 'file-text': FileText, calendar: Calendar, info: Info, 'book-open': BookOpen }
+const icons = { house: House, heart: Heart, book: Book, 'file-text': FileText }
 
-/** Dlaždice tém na úvodnej stránke; každá vedie na zoznam situácií v téme. */
+/**
+ * Témy na úvodnej stránke podľa SDS prototypu:
+ * desktop – riadok odkazov s ikonou pod vyhľadávaním, mobil – zoznam riadkov so šípkou.
+ */
 export function ThemeTiles() {
   return (
     <nav className="theme-tiles" aria-label="Témy">
@@ -14,10 +17,10 @@ export function ThemeTiles() {
           const Icon = icons[theme.icon]
           return (
             <li key={theme.slug}>
-              <Link className="theme-tiles__tile" to={`/tema/${theme.slug}`}>
-                <Icon size={32} aria-hidden="true" />
+              <Link className="theme-tiles__link" to={`/tema/${theme.slug}`}>
+                <Icon size={20} aria-hidden="true" />
                 <span className="theme-tiles__name">{theme.name}</span>
-                <span className="theme-tiles__description">{theme.description}</span>
+                <ChevronRight className="theme-tiles__arrow" size={24} aria-hidden="true" />
               </Link>
             </li>
           )

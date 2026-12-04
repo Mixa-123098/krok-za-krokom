@@ -1,10 +1,13 @@
+// Výsledky podľa SDS: vyhľadávanie a zoznam v jednom stĺpci v strede stránky.
 .results-page {
   display: grid;
   align-content: start;
+  justify-items: center;
   gap: var(--spacing-space-5);
 
-  &__count {
-    color: var(--text-secondary);
+  > * {
+    width: 100%;
+    max-width: 720px;
   }
 
   &__empty {

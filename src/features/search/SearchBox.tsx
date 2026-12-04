@@ -1,6 +1,6 @@
 import { Button, Input } from '@id-sk/react'
-import { Search } from 'lucide-react'
-import type { FormEvent } from 'react'
+import { Search, X } from 'lucide-react'
+import { type FocusEvent, type FormEvent, type KeyboardEvent, useId, useRef, useState } from 'react'
 import type { Situation } from '@/data/situations'
 import './SearchBox.scss'
 
@@ -8,51 +8,96 @@ type SearchBoxProps = {
   value: string
   onChange: (value: string) => void
   onSubmit: () => void
-  /** Návrhy situácií pod poľom (len na úvodnej stránke). */
+  /** Návrhy pod poľom, keď je niečo napísané (len na úvodnej stránke). */
   suggestions?: Situation[]
+  /** Časté situácie pod prázdnym poľom vo fokuse (len na úvodnej stránke). */
+  frequent?: Situation[]
   onSuggestionSelect?: (situation: Situation) => void
+  /** Keď je zadané, vyplnené pole má vpravo krížik na vymazanie namiesto lupy (stránka výsledkov). */
+  onClear?: () => void
 }
 
 /**
- * Pole vyhľadávania. Prázdne: lupa vľavo je len značka a odoslať sa nedá.
- * Vyplnené: lupa vpravo je tlačidlo Hľadať.
+ * Pole vyhľadávania podľa SDS prototypu, v jazyku ID-SK.
+ * Prázdne: lupa vľavo je len značka. Vyplnené: lupa vpravo odošle hľadanie,
+ * na stránke výsledkov je tam krížik na vymazanie (hľadá sa klávesom Enter).
  */
-export function SearchBox({ value, onChange, onSubmit, suggestions = [], onSuggestionSelect }: SearchBoxProps) {
+export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequent = [], onSuggestionSelect, onClear }: SearchBoxProps) {
+  const [open, setOpen] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const listId = useId()
   const filled = value.trim().length > 0
+  const items = filled ? suggestions : frequent
+  const showList = open && items.length > 0
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (filled) onSubmit()
   }
 
+  // Zoznam zostane otvorený, kým je fokus v poli alebo v návrhoch.
+  const closeIfOutside = (event: FocusEvent<HTMLFormElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
+  }
+
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && showList) {
+      setOpen(false)
+      inputRef.current?.focus()
+    }
+  }
+
+  const clear = () => {
+    onClear?.()
+    inputRef.current?.focus()
+  }
+
   return (
-    <form className="search-box" role="search" onSubmit={submit}>
+    <form
+      className="search-box"
+      role="search"
+      onSubmit={submit}
+      onFocus={() => setOpen(true)}
+      onBlur={closeIfOutside}
+      onKeyDown={closeOnEscape}
+    >
       <div className={filled ? 'search-box__field search-box__field--filled' : 'search-box__field'}>
         {!filled && <Search className="search-box__icon" size={24} aria-hidden="true" />}
         <Input
+          ref={inputRef}
           type="search"
           aria-label="Vyhľadať životnú situáciu"
+          aria-controls={showList ? listId : undefined}
+          aria-expanded={showList}
           placeholder="Napríklad: strata dokladu o pobyte"
           autoComplete="off"
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
-        {filled && (
-          <Button type="submit" iconOnly aria-label="Hľadať" className="search-box__submit">
-            <Search size={24} aria-hidden="true" />
-          </Button>
-        )}
-      </div>
-      {suggestions.length > 0 && (
-        <ul className="search-box__suggestions" aria-label="Návrhy">
-          {suggestions.map((situation) => (
-            <li key={situation.slug}>
-              <button type="button" onClick={() => onSuggestionSelect?.(situation)}>
-                {situation.title}
-              </button>
-            </li>
+        {filled &&
+          (onClear ? (
+            <Button type="button" variant="tertiary" iconOnly aria-label="Vymazať" className="search-box__action" onClick={clear}>
+              <X size={24} aria-hidden="true" />
+            </Button>
+          ) : (
+            <Button type="submit" variant="tertiary" iconOnly aria-label="Hľadať" className="search-box__action">
+              <Search size={24} aria-hidden="true" />
+            </Button>
           ))}
-        </ul>
+      </div>
+      {showList && (
+        <div className="search-box__suggestions" id={listId}>
+          {!filled && <p className="search-box__suggestions-title">Časté situácie</p>}
+          <ul aria-label={filled ? 'Návrhy' : 'Časté situácie'}>
+            {items.map((situation) => (
+              <li key={situation.slug}>
+                <button type="button" onClick={() => onSuggestionSelect?.(situation)}>
+                  {situation.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </form>
   )

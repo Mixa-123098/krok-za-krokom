@@ -118,8 +118,15 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 
 ## Nepovinné podklady
 
-- FigJam (výskum, testovanie, rozhodnutia): https://www.figma.com/board/sk3Iz9FNhZ2IPclQK6Rg7S
-- Figma Design (komponenty ID-SK a návrhy): https://www.figma.com/design/e4Oh68kBmy2NgC1CMEJEo1
+- FigJam, sekcia Odovzdávka 3: https://www.figma.com/board/sk3Iz9FNhZ2IPclQK6Rg7S?node-id=451-6508
+  - obrázky implementovaného prototypu po scenároch (desktop 1280 px, mobil 393 px), správa obsahu, tmavý režim a jazyky,
+  - dokumentácia dizajnového systému: použité komponenty ID-SK, vlastné komponenty, farby, typografia, rozmery,
+  - implementácia ďalších scenárov: PP04 predĺženie pobytu, PP05 lekár bez poistenia, PP06 prerušenie štúdia, PP07 chatbot nepomohol, PP08 malý chatbot, PP09 nápoveda pri vyhľadávaní,
+  - druhé testovanie implementovaného prototypu: príprava, úlohy, protokol, SUS a tabuľka na porovnanie s prvým testovaním,
+  - výskum zdrojov pre tri chýbajúce postupy.
+- Figma Design, strana „Prototyp (React) – 3. odovzdávka“: https://www.figma.com/design/e4Oh68kBmy2NgC1CMEJEo1?node-id=2075-59327
+  - obrazovky všetkých scenárov z komponentov ID-SK, premenné pre svetlý a tmavý režim, palety farieb s kontrastom, komponenty s variantmi, texty všetkých nápovied.
+- FigJam, celý projekt (výskum, 1. testovanie, rozhodnutia): https://www.figma.com/board/sk3Iz9FNhZ2IPclQK6Rg7S
 
 ### Podrobný prehľad zmien
 

@@ -82,6 +82,9 @@ export function SearchBox({ value, onChange, onSubmit, suggestions = [], frequen
           ref={inputRef}
           type="search"
           aria-label="Vyhľadať životnú situáciu"
+          // Pole s návrhmi pod ním (vzor combobox): čítačka oznámi, či je zoznam návrhov otvorený.
+          role="combobox"
+          aria-autocomplete="list"
           aria-controls={showList ? listId : undefined}
           aria-expanded={showList}
           placeholder="Napríklad: strata dokladu o pobyte"

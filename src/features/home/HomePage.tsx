@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { frequentSituations } from '@/data/situations'
+import { getSituations } from '@/data/contentStore'
+import { frequentSlugs } from '@/data/situations'
 import { ChatLauncher } from '@/features/chat'
 import { SearchBox, searchSituations } from '@/features/search'
 import { ThemeTiles } from '@/features/themes'
@@ -23,7 +24,7 @@ export function HomePage() {
           onChange={setQuery}
           onSubmit={() => showResults(query)}
           suggestions={suggestions}
-          frequent={frequentSituations}
+          frequent={frequentSlugs.flatMap((slug) => getSituations().filter((situation) => situation.slug === slug))}
           onSuggestionSelect={(situation) => showResults(situation.title)}
         />
         <ThemeTiles />

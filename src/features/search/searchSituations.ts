@@ -1,4 +1,5 @@
-import { type Situation, situations } from '@/data/situations'
+import { getSituations } from '@/data/contentStore'
+import type { Situation } from '@/data/situations'
 
 const normalize = (text: string) =>
   text
@@ -20,7 +21,7 @@ export function searchSituations(query: string, { prefix = false } = {}): Situat
   const matches = (titleWord: string, queryWord: string) =>
     prefix ? titleWord.startsWith(queryWord) : titleWord === queryWord
 
-  return situations
+  return getSituations()
     .map((situation) => {
       const titleWords = words(situation.title)
       const score = queryWords.filter((queryWord) => titleWords.some((titleWord) => matches(titleWord, queryWord))).length

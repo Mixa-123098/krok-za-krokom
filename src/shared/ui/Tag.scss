@@ -1,0 +1,27 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--spacing-space-2);
+  border-radius: var(--corner-radius-rounding-s);
+  font-size: var(--fontsize-16);
+  line-height: 24px;
+  font-weight: var(--fontweight-bold);
+  white-space: nowrap;
+
+  @each $tone in success, warning, error {
+    &--#{$tone} {
+      background: var(--surface-#{$tone}-soft);
+      color: var(--text-#{$tone}-strong);
+    }
+  }
+
+  &--info {
+    background: var(--surface-info);
+    color: var(--text-info-strong);
+  }
+
+  &--neutral {
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+  }
+}

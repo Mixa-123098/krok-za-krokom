@@ -1,0 +1,50 @@
+.messages-page {
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-2);
+    margin-top: var(--spacing-space-2);
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--spacing-space-3);
+    max-width: 880px;
+  }
+
+  &__item {
+    display: grid;
+    gap: var(--spacing-space-2);
+    padding: var(--spacing-space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--corner-radius-rounding-m);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-3);
+  }
+
+  &__date {
+    font-size: var(--fontsize-16);
+    color: var(--text-secondary);
+  }
+
+  &__mail {
+    color: var(--text-link-default);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &__empty {
+    padding-block: var(--spacing-space-6);
+    color: var(--text-secondary);
+  }
+}

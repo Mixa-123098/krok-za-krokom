@@ -3,7 +3,8 @@ import { ExternalLink } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
-import { bookingSteps, findSituationDetail, type SectionId, sectionsOf, type SituationDetail } from '@/data/situationDetail'
+import { useSituationDetail } from '@/data/contentStore'
+import { bookingSteps, type SectionId, sectionsOf, type SituationDetail } from '@/data/situationDetail'
 import { Notice, Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
 import { DetailList } from './DetailList'
@@ -27,7 +28,7 @@ function ExternalLinkText({ href, children }: { href: string; children: string }
 
 export function SituationPage() {
   const { slug } = useParams()
-  const situation = findSituationDetail(slug)
+  const situation = useSituationDetail(slug)
   if (!situation) return <Navigate to="/" replace />
   // key: pri prechode na inú situáciu sa stav (označené doklady, aktívna sekcia) začne odznova.
   return <SituationContent key={situation.slug} situation={situation} />

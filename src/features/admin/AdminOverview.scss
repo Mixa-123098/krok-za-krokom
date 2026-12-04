@@ -1,0 +1,73 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.admin-overview {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-space-3);
+
+  &__lead {
+    color: var(--text-secondary);
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-space-5);
+    margin-top: var(--spacing-space-4);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Celá karta je odkaz (roztiahnutý odkaz v nadpise), odkaz zostáva podčiarknutý.
+  &__card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-space-2);
+    padding: var(--spacing-space-5);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--corner-radius-rounding-m);
+    background: var(--surface-default);
+
+    &:hover {
+      background: var(--surface-hover);
+
+      .admin-overview__link {
+        text-decoration-thickness: 2px;
+      }
+    }
+
+    &:focus-within {
+      outline: var(--idsk-focus-ring-width) solid var(--idsk-focus-ring-color);
+      outline-offset: var(--idsk-focus-ring-gap);
+    }
+  }
+
+  &__icon {
+    color: var(--text-link-default);
+  }
+
+  &__link {
+    color: var(--text-link-default);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-1);
+  }
+}

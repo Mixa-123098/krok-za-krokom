@@ -1,0 +1,87 @@
+@use '@/shared/styles/breakpoints' as *;
+
+// Spoločné pre stránky správy obsahu: nadpis, úvodná veta a tabuľka.
+.admin-page {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-space-3);
+
+  &__lead {
+    max-width: 720px;
+    color: var(--text-secondary);
+  }
+}
+
+.admin-table {
+  width: 100%;
+  margin-top: var(--spacing-space-3);
+  border-collapse: collapse;
+  font-size: var(--fontsize-16);
+  line-height: 24px;
+
+  th,
+  td {
+    padding: var(--spacing-space-3) var(--spacing-space-2);
+    border-bottom: 1px solid var(--border-divider);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: var(--fontweight-bold);
+    border-bottom-width: 2px;
+  }
+
+  &__title {
+    display: block;
+    color: var(--text-link-default);
+    font-size: var(--body-font-size);
+    font-weight: var(--fontweight-bold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &__secondary {
+    color: var(--text-secondary);
+  }
+
+  // Mobil: každý riadok ako blok, pred hodnotou jej názov zo stĺpca.
+  @include mobile {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    tr {
+      display: grid;
+      gap: var(--spacing-space-1);
+      padding: var(--spacing-space-3) 0;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    td {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-space-1) var(--spacing-space-2);
+      padding: 0;
+      border: 0;
+    }
+
+    td:not(:first-child)::before {
+      content: attr(data-label) ':';
+      color: var(--text-secondary);
+    }
+
+    td:first-child {
+      display: grid;
+    }
+  }
+}

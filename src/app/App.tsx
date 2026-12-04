@@ -1,5 +1,6 @@
 import { type MouseEvent, useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { AdminApp } from '@/features/admin'
 import { ChatbotProvider } from '@/features/chat'
 import { HomePage } from '@/features/home'
 import { ResultsPage } from '@/features/search'
@@ -26,6 +27,8 @@ function useInternalLinks() {
 function AppLayout() {
   const { pathname } = useLocation()
   const handleLinks = useInternalLinks()
+  // Správa obsahu má vlastnú hlavičku a nemá pätičku verejného webu.
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
   const firstRender = useRef(true)
 
   // Po prechode na inú stránku: hore a fokus na obsah, aby čítačka obrazovky začala od neho.
@@ -42,15 +45,23 @@ function AppLayout() {
     <ChatbotProvider>
       <div className="app-shell" onClick={handleLinks}>
         <a className="skip-link" href="#obsah">Preskočiť na obsah</a>
-        <SiteHeader />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/vysledky" element={<ResultsPage />} />
-          <Route path="/situacia/:slug" element={<SituationPage />} />
-          <Route path="/pripravujeme/:slug" element={<PreparingPage />} />
-          <Route path="/tema/:theme" element={<ThemePage />} />
-        </Routes>
-        <SiteFooter />
+        {isAdmin ? (
+          <Routes>
+            <Route path="/admin/*" element={<AdminApp />} />
+          </Routes>
+        ) : (
+          <>
+            <SiteHeader />
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/vysledky" element={<ResultsPage />} />
+              <Route path="/situacia/:slug" element={<SituationPage />} />
+              <Route path="/pripravujeme/:slug" element={<PreparingPage />} />
+              <Route path="/tema/:theme" element={<ThemePage />} />
+            </Routes>
+            <SiteFooter />
+          </>
+        )}
       </div>
     </ChatbotProvider>
   )

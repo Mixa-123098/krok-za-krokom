@@ -12,6 +12,12 @@
     flex: none;
   }
 
+  &--success {
+    border-left-color: var(--border-success);
+    background: var(--surface-success);
+    color: var(--text-success-strong);
+  }
+
   &__title {
     font-weight: var(--fontweight-bold);
   }

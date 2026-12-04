@@ -62,9 +62,7 @@ export const situations: Situation[] = [
 ]
 
 /** „Časté situácie“ pod prázdnym vyhľadávaním na úvode (poradie z SDS prototypu). */
-export const frequentSituations = ['strata-dokladu-o-pobyte', 'predlzenie-pobytu', 'lekar-bez-poistenia', 'prerusenie-studia']
-  .map((slug) => situations.find((situation) => situation.slug === slug))
-  .filter((situation): situation is Situation => Boolean(situation))
+export const frequentSlugs = ['strata-dokladu-o-pobyte', 'predlzenie-pobytu', 'lekar-bez-poistenia', 'prerusenie-studia']
 
 export function situationPath(situation: Situation) {
   return situation.ready ? `/situacia/${situation.slug}` : `/pripravujeme/${situation.slug}`

@@ -1,0 +1,127 @@
+import { Button, Textarea } from '@id-sk/react'
+import { ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getSituations, type ReviewStatus, setReview, useContent } from '@/data/contentStore'
+import { Page, Tag } from '@/shared/ui'
+import { formatDate, reviewLabels } from './labels'
+import './AdminTable.scss'
+import './ReviewPage.scss'
+
+/** Najprv to, čo čaká na kontrolu, potom to, čo treba opraviť, nakoniec overené. */
+const groups: ReviewStatus[] = ['pending', 'outdated', 'approved']
+const groupTitles: Record<ReviewStatus, string> = {
+  pending: 'Čaká na kontrolu',
+  outdated: 'Treba aktualizovať',
+  approved: 'Overené',
+}
+
+/**
+ * Kontrola správnosti a aktuálnosti: kontrolór si postup pozrie na webe,
+ * potom ho označí ako overený alebo napíše, čo treba opraviť.
+ */
+export function ReviewPage() {
+  const content = useContent()
+  const [reporting, setReporting] = useState<string | null>(null)
+  const [note, setNote] = useState('')
+  const [noteError, setNoteError] = useState('')
+  const [announcement, setAnnouncement] = useState('')
+  const situations = getSituations(content)
+
+  const approve = (slug: string, title: string) => {
+    setReview(slug, 'approved', '')
+    setAnnouncement(`Postup ${title} je overený.`)
+  }
+
+  const startReport = (slug: string) => {
+    setReporting(slug)
+    setNote('')
+    setNoteError('')
+  }
+
+  const saveReport = (slug: string, title: string) => {
+    if (!note.trim()) {
+      setNoteError('Napíšte, čo treba v postupe opraviť.')
+      document.getElementById(`poznamka-${slug}`)?.focus()
+      return
+    }
+    setReview(slug, 'outdated', note.trim())
+    setReporting(null)
+    setAnnouncement(`Postup ${title} je označený na aktualizáciu.`)
+  }
+
+  return (
+    <Page title="Kontrola – Správa obsahu" className="admin-page review-page">
+      <h1>Kontrola</h1>
+      <p className="admin-page__lead">
+        Pozrite si postup na webe a overte, či je správny a aktuálny. Po každej úprave postup čaká na novú kontrolu.
+      </p>
+      <p className="sr-only" role="status">{announcement}</p>
+
+      {groups.map((status) => {
+        const items = situations.filter((situation) => content.reviews[situation.slug]?.status === status)
+        if (!items.length) return null
+        return (
+          <section key={status} className="review-page__group" aria-labelledby={`skupina-${status}`}>
+            <h2 id={`skupina-${status}`}>
+              {groupTitles[status]} ({items.length})
+            </h2>
+            <ul className="review-page__list">
+              {items.map((situation) => {
+                const review = content.reviews[situation.slug]
+                return (
+                  <li key={situation.slug} className="review-page__item">
+                    <div className="review-page__head">
+                      <h3>{situation.title}</h3>
+                      <Tag tone={reviewLabels[status].tone}>{reviewLabels[status].label}</Tag>
+                    </div>
+                    <p className="review-page__meta">
+                      {status === 'approved' ? 'Overené' : 'Od'} {formatDate(review.date)}
+                    </p>
+                    {review.note && <p className="review-page__note">{review.note}</p>}
+                    <p className="review-page__links">
+                      <a href={`/situacia/${situation.slug}`} target="_blank" rel="noreferrer" className="review-page__link">
+                        Zobraziť na webe
+                        <ExternalLink size={18} aria-hidden="true" />
+                        <span className="sr-only"> (otvorí sa v novom okne)</span>
+                      </a>
+                      <Link to={`/admin/postupy/${situation.slug}`} className="review-page__link">Upraviť postup</Link>
+                    </p>
+
+                    {reporting === situation.slug ? (
+                      <div className="review-page__report">
+                        <Textarea
+                          id={`poznamka-${situation.slug}`}
+                          label="Čo treba opraviť?"
+                          required
+                          maxLength={500}
+                          value={note}
+                          onChange={(event) => setNote(event.target.value)}
+                          variant={noteError ? 'error' : 'default'}
+                          errorDescription={noteError || undefined}
+                        />
+                        <div className="review-page__actions">
+                          <Button onClick={() => saveReport(situation.slug, situation.title)}>Uložiť poznámku</Button>
+                          <Button variant="tertiary" onClick={() => setReporting(null)}>Zrušiť</Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="review-page__actions">
+                        {status !== 'approved' && (
+                          <Button variant="secondary" onClick={() => approve(situation.slug, situation.title)}>
+                            Označiť ako overené
+                          </Button>
+                        )}
+                        <Button variant="secondary" onClick={() => startReport(situation.slug)}>Treba aktualizovať</Button>
+                      </div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )
+      })}
+    </Page>
+  )
+}

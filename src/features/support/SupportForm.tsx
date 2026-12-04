@@ -1,5 +1,6 @@
 import { Button, Input, Textarea } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
+import { addSupportMessage } from '@/data/contentStore'
 import { ErrorSummary, type FieldError } from '@/shared/ui'
 import { SupportSuccess } from './SupportSuccess'
 import './SupportForm.scss'
@@ -30,7 +31,10 @@ export function SupportForm({ onClose }: { onClose: () => void }) {
     const found = validate(email, description)
     setErrors(found)
     setAttempts((count) => count + 1)
-    if (!found.length) setSent(true)
+    if (found.length) return
+    // Správa sa zobrazí v správe obsahu v časti Správy.
+    addSupportMessage(email.trim(), description.trim())
+    setSent(true)
   }
 
   if (sent) return <SupportSuccess onClose={onClose} />

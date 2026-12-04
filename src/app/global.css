@@ -5,6 +5,7 @@
   --surface-error-soft: var(--status-error-soft);
   --surface-warning-soft: var(--status-warning-soft);
   --surface-info-soft: var(--status-info-soft);
+  --surface-success-soft: var(--status-success-soft);
   --text-error-strong: var(--status-error-strong);
   --text-warning-strong: var(--status-warning-strong);
   --text-info-strong: var(--status-info-strong);

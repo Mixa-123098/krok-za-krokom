@@ -1,0 +1,157 @@
+import { useSyncExternalStore } from 'react'
+import { findSituationDetail, type SituationDetail } from './situationDetail'
+import { type Situation, situations as baseSituations } from './situations'
+
+/**
+ * Obsah, ktorý sa mení v správe obsahu: úpravy postupov, stav kontroly a správy z podpory.
+ * Prototyp nemá server, preto sa všetko ukladá v prehliadači (localStorage).
+ */
+
+export type ReviewStatus = 'pending' | 'approved' | 'outdated'
+export type Review = { status: ReviewStatus; date: string; note: string }
+
+export type MessageStatus = 'new' | 'done'
+export type SupportMessage = { id: string; date: string; email: string; text: string; status: MessageStatus }
+
+type Edit = { detail: SituationDetail; description: string; date: string }
+
+type Content = {
+  edits: Record<string, Edit>
+  reviews: Record<string, Review>
+  messages: SupportMessage[]
+}
+
+const storageKey = 'krok-za-krokom-obsah-v1'
+
+export const today = () => new Date().toISOString().slice(0, 10)
+
+/** Východiskový stav: postupy zo SDS sú overené testovaním, nové postupy z výskumu čakajú na kontrolu. */
+const initialContent: Content = {
+  edits: {},
+  reviews: {
+    'strata-dokladu-o-pobyte': { status: 'approved', date: '2026-11-27', note: '' },
+    'predlzenie-pobytu': { status: 'approved', date: '2026-11-27', note: '' },
+    'lekar-bez-poistenia': { status: 'outdated', date: '2026-11-27', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia.' },
+    'prerusenie-studia': { status: 'approved', date: '2026-11-27', note: '' },
+    'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
+    'strata-karty-poistenca': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť postup pri komerčnom poistení.' },
+    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť poplatok a fotografiu.' },
+  },
+  messages: [
+    {
+      id: 'ukazka-1',
+      date: '2026-12-03',
+      email: 'student@example.com',
+      text: 'Stratil som kartu, na ktorej je moja fotka a adresa. Neviem, ako sa ten doklad volá.',
+      status: 'new',
+    },
+    {
+      id: 'ukazka-2',
+      date: '2026-12-02',
+      email: 'olena@example.com',
+      text: 'Končí mi platnosť pasu. Musím to hlásiť aj na cudzineckej polícii?',
+      status: 'new',
+    },
+  ],
+}
+
+function load(): Content {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    if (saved) return { ...initialContent, ...(JSON.parse(saved) as Partial<Content>) }
+  } catch {
+    // Poškodené alebo nedostupné úložisko: pokračujeme s východiskovým obsahom.
+  }
+  return initialContent
+}
+
+let content = load()
+const listeners = new Set<() => void>()
+
+function update(next: Content) {
+  content = next
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(content))
+  } catch {
+    // Bez úložiska zmeny platia len do obnovenia stránky.
+  }
+  listeners.forEach((listener) => listener())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+/** Aktuálny obsah; komponent sa prekreslí pri každej zmene. */
+export function useContent() {
+  return useSyncExternalStore(subscribe, () => content)
+}
+
+/* Čítanie */
+
+export function getSituations(state: Content = content): Situation[] {
+  return baseSituations.map((situation) => {
+    const edit = state.edits[situation.slug]
+    return edit ? { ...situation, title: edit.detail.title, description: edit.description } : situation
+  })
+}
+
+export function getSituationDetail(slug: string | undefined, state: Content = content): SituationDetail | undefined {
+  if (!slug) return undefined
+  return state.edits[slug]?.detail ?? findSituationDetail(slug)
+}
+
+export function useSituationDetail(slug: string | undefined) {
+  return getSituationDetail(slug, useContent())
+}
+
+/** Dátum poslednej úpravy v správe obsahu (ak bol postup upravený). */
+export function editDate(slug: string, state: Content = content) {
+  return state.edits[slug]?.date
+}
+
+/* Postupy */
+
+/** Uloží upravený postup; zmenený obsah musí znova skontrolovať kontrolór. */
+export function saveSituation(detail: SituationDetail, description: string) {
+  update({
+    ...content,
+    edits: { ...content.edits, [detail.slug]: { detail, description, date: today() } },
+    reviews: {
+      ...content.reviews,
+      [detail.slug]: { status: 'pending', date: today(), note: 'Obsah sa zmenil, treba ho skontrolovať.' },
+    },
+  })
+}
+
+/** Vráti postup do pôvodného znenia z prototypu. */
+export function resetSituation(slug: string) {
+  const edits = { ...content.edits }
+  delete edits[slug]
+  update({
+    ...content,
+    edits,
+    reviews: { ...content.reviews, [slug]: initialContent.reviews[slug] },
+  })
+}
+
+/* Kontrola */
+
+export function setReview(slug: string, status: ReviewStatus, note: string) {
+  update({ ...content, reviews: { ...content.reviews, [slug]: { status, date: today(), note } } })
+}
+
+/* Správy z podpory */
+
+export function addSupportMessage(email: string, text: string) {
+  const message: SupportMessage = { id: Date.now().toString(36), date: today(), email, text, status: 'new' }
+  update({ ...content, messages: [message, ...content.messages] })
+}
+
+export function setMessageStatus(id: string, status: MessageStatus) {
+  update({
+    ...content,
+    messages: content.messages.map((message) => (message.id === id ? { ...message, status } : message)),
+  })
+}

@@ -1,0 +1,46 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.admin-header {
+  position: relative;
+  z-index: 20;
+
+  .idsk-header-main__logo-link {
+    color: var(--text-link-default);
+  }
+
+  &__web {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-space-1);
+    min-height: 44px;
+    color: var(--text-link-default);
+    font-size: var(--fontsize-16);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  // Mobil: ID-SK by menu schoval za tlačidlo Menu; štyri položky sa zmestia, preto zostanú viditeľné.
+  @include mobile {
+    .idsk-header-main .idsk-header-main__menu-btn {
+      display: none;
+    }
+
+    .idsk-header-main ~ .idsk-website-nav,
+    .idsk-website-nav {
+      display: block;
+    }
+
+    .idsk-website-nav__container {
+      padding-inline: var(--spacing-space-2);
+    }
+
+    .idsk-website-nav ul {
+      flex-wrap: wrap;
+    }
+  }
+}

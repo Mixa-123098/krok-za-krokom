@@ -1,8 +1,13 @@
+// Okno chatu: posúvajú sa len správy, pole na písanie zostáva vždy viditeľné dole.
+.dialog__body:has(> .chat-conversation) {
+  overflow: hidden;
+  padding: 0;
+}
+
 .chat-conversation {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-space-3);
   min-height: 0;
 
   &__log {
@@ -10,6 +15,10 @@
     align-content: start;
     flex: 1;
     gap: var(--spacing-space-3);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--spacing-space-4);
   }
 
   &__entry {
@@ -25,7 +34,10 @@
 
   &__footer {
     display: grid;
+    flex: none;
     gap: var(--spacing-space-3);
-    padding-top: var(--spacing-space-3);
+    padding: var(--spacing-space-3) var(--spacing-space-4) var(--spacing-space-4);
+    border-top: 1px solid var(--border-divider);
+    background: var(--surface-default);
   }
 }

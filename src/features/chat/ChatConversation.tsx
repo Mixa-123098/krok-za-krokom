@@ -54,7 +54,7 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
   const [topic, setTopic] = useState<Topic>('document')
   const [noCount, setNoCount] = useState(0)
   const [draft, setDraft] = useState('')
-  const endRef = useRef<HTMLDivElement>(null)
+  const logRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const started = useRef(false)
   const navigate = useNavigate()
@@ -62,8 +62,10 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
   const situations = useSituations()
   const phraseText = (phrase: Phrase) => (phrase === 'question' ? t.questions[topic] : t[phrase])
 
+  // Nová správa: posunie sa len zoznam správ (pole na písanie stojí na mieste).
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'end' })
+    const log = logRef.current
+    if (log) log.scrollTop = log.scrollHeight
   }, [messages])
 
   // Klávesnica: po odpovedi chatbota fokus na prvú možnosť odpovede (Áno, Otvoriť postup, Kontaktovať podporu),
@@ -135,7 +137,7 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
 
   return (
     <div className="chat-conversation" ref={rootRef}>
-      <div className="chat-conversation__log" aria-live="polite">
+      <div className="chat-conversation__log" aria-live="polite" ref={logRef}>
         {stage === 'intro' && (
           <>
             <Notice title={t.noticeTitle}>{t.notice}</Notice>
@@ -168,7 +170,6 @@ export function ChatConversation({ onOpenSupport, onClose }: ChatConversationPro
             )}
           </div>
         ))}
-        <div ref={endRef} />
       </div>
 
       {stage !== 'support-choice' && (

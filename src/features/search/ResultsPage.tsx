@@ -32,7 +32,7 @@ export function ResultsPage() {
         <>
           <p className="sr-only" role="status">{t.count(results.length)}</p>
           <ResultList items={results} label={t.found} />
-          <ChatLauncher prompt={t.notFoundPrompt} />
+          <ChatLauncher />
         </>
       ) : (
         <section className="results-page__empty" aria-labelledby="nic-sme-nenasli">

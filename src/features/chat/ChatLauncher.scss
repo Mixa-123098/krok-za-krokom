@@ -1,24 +1,14 @@
 @use '@/shared/styles/breakpoints' as *;
 
-// Ľahká karta v pravom dolnom rohu obrazovky: text a tlačidlo na jednom bielom podklade,
-// bez rámika, len s jemným tieňom, aby neodvádzala pozornosť od obsahu.
+// Plávajúce tlačidlo chatbota v pravom dolnom rohu obrazovky; jemný tieň ho oddelí od obsahu pod ním.
 .chat-launcher {
   position: fixed;
   z-index: 12;
   right: var(--spacing-space-6);
   bottom: var(--spacing-space-6);
-  display: grid;
-  justify-items: start;
-  gap: var(--spacing-space-1);
-  padding: var(--spacing-space-2) var(--spacing-space-2) var(--spacing-space-2) var(--spacing-space-3);
-  border-radius: var(--corner-radius-rounding-m);
-  background: var(--surface-default);
-  box-shadow: 0 2px 12px -2px #1a1a1a26;
-  font-size: var(--fontsize-14);
-  line-height: 20px;
 
-  p {
-    color: var(--text-secondary);
+  button {
+    box-shadow: 0 4px 14px -2px #1a1a1a59;
   }
 
   @include mobile {
@@ -27,13 +17,17 @@
   }
 }
 
-// Miesto pre kartu, aby neprekryla posledný riadok obsahu ani odkazy v pätičke.
+// Miesto pre tlačidlo, aby neprekrylo posledný riadok obsahu ani odkazy v pätičke.
 .app-shell:has(.chat-launcher) {
   .page {
-    padding-bottom: 140px;
+    padding-bottom: 120px;
   }
 
+  // Na širokej obrazovke je tlačidlo mimo stĺpca pätičky, miesto sa rezervuje len vtedy, keď by ho prekrylo.
   .site-footer__inner {
-    padding-right: 300px;
+    padding-right: max(
+      var(--page-padding-inline),
+      calc(260px + var(--page-padding-inline) - (100vw - var(--page-max-width)) / 2)
+    );
   }
 }

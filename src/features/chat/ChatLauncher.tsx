@@ -19,12 +19,14 @@ export function AskChatbotButton({ placement = 'modal' }: { placement?: ChatPlac
   )
 }
 
-/** Vstup do chatu v pravom dolnom rohu stránky. */
-export function ChatLauncher({ prompt }: { prompt?: string }) {
+/**
+ * Vstup do chatu v pravom dolnom rohu obrazovky: len tlačidlo s textom a ikonou (NN/g Chat UX: vpravo dole,
+ * kontrastné, text namiesto samotnej ikony; slovo „chatbot“ hovorí, že odpovedá program).
+ */
+export function ChatLauncher() {
   const t = useTexts(chatTexts)
   return (
     <aside className="chat-launcher" aria-label={t.launcherLabel}>
-      <p>{prompt ?? t.launcherPrompt}</p>
       <AskChatbotButton placement="corner" />
     </aside>
   )

@@ -1,47 +1,37 @@
 @use '@/shared/styles/breakpoints' as *;
 
-// Tichá pätička: bez farebného pruhu a sivého pozadia, malé písmo; štruktúru dávajú len stĺpce.
+// Základná päta ID-SK: svetlosivé pozadie a tenká čiara oddelia pätu od obsahu bez toho,
+// aby pútala pozornosť; odkazy v bežnej veľkosti (NN/g: nie drobný text).
 .site-footer {
   border-top: 1px solid var(--border-divider);
+  background: var(--surface-subtle);
 
   &__inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: var(--spacing-space-4) var(--spacing-space-7);
+    gap: var(--spacing-space-4);
     max-width: var(--page-max-width);
     margin-inline: auto;
-    padding: var(--spacing-space-5) var(--page-padding-inline) var(--spacing-space-6);
-    font-size: var(--fontsize-14);
-    line-height: 20px;
-  }
-
-  &__column {
-    display: grid;
-    align-content: start;
-    gap: var(--spacing-space-1);
-  }
-
-  &__heading {
-    font-size: inherit;
-    line-height: inherit;
-    font-weight: var(--fontweight-bold);
-    color: var(--text-secondary);
+    padding: var(--spacing-space-6) var(--page-padding-inline);
   }
 
   &__links {
-    display: grid;
-    gap: var(--spacing-space-1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-2) var(--spacing-space-6);
+    font-size: var(--fontsize-16);
+    line-height: 24px;
 
     a,
     button {
       color: var(--text-link-default);
-      text-align: left;
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     a:hover,
     button:hover {
       color: var(--text-link-hover);
+      text-decoration-thickness: 2px;
     }
   }
 
@@ -53,9 +43,14 @@
     cursor: pointer;
   }
 
+  // Riadok o stránke pod tenkou čiarou, ako riadok o prevádzkovateľovi v ID-SK.
   &__note {
-    max-width: 40ch;
-    color: var(--text-secondary);
+    padding-top: var(--spacing-space-4);
+    border-top: 1px solid var(--border-divider);
+    font-size: var(--fontsize-14);
+    line-height: 20px;
+    // #616161: sivá z ID-SK, ktorá má na sivom pozadí kontrast aspoň 4,5 : 1.
+    color: var(--neutral-700);
   }
 
   // Podľa návrhu len na desktope; na mobile je podpora dostupná cez chat.

@@ -2,8 +2,17 @@
 
 // Rozloženie podľa SDS: vľavo pevné bočné menu (lehota + sekcie), vpravo sekcie v strede stĺpca.
 .situation-page {
+  // Navigačná cesta je v strede medzery medzi hlavičkou a bočným menu (40 px nad aj pod ňou).
+  &.page {
+    padding-top: var(--spacing-space-7);
+
+    @include mobile {
+      padding-top: var(--spacing-space-6);
+    }
+  }
+
   &__breadcrumbs {
-    margin-bottom: var(--spacing-space-5);
+    margin-bottom: var(--spacing-space-7);
   }
 
   &__columns {

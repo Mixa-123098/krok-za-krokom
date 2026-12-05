@@ -33,12 +33,12 @@ const initialContent: Content = {
   // Žiadny postup zatiaľ neoveril odborník s oficiálnym znením zákona; poznámky sú z porovnania so zdrojmi 5. 12. 2026.
   reviews: {
     'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok.' },
-    'predlzenie-pobytu': { status: 'outdated', date: '2026-12-05', note: 'Krok 4: polícia pri štúdiu rozhoduje do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14), nie do 30 dní.' },
+    'predlzenie-pobytu': { status: 'pending', date: '2026-12-05', note: 'Opravené: rozhodnutie do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14 a 16). Overiť zoznam dokladov.' },
     'lekar-bez-poistenia': { status: 'outdated', date: '2026-12-05', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia. Lehota 3 pracovné dni súhlasí s § 111 ods. 1 písm. d).' },
-    'prerusenie-studia': { status: 'outdated', date: '2026-12-05', note: 'Lehota: zánik účelu pobytu treba oznámiť polícii do 3 pracovných dní (§ 111 ods. 1 písm. n)). Krok 4: rozhodnutie do 90 dní, nie do 30.' },
+    'prerusenie-studia': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa § 111 ods. 1 písm. n) a § 20 ods. 2. Overiť, či prerušenie štúdia znamená zánik účelu pobytu, či na oznámenie treba termín a kde sa podáva nová žiadosť (§ 31 ods. 7).' },
     'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-05', note: 'Lehoty súhlasia s § 111 ods. 1 písm. g) a i). Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
-    'strata-karty-poistenca': { status: 'outdated', date: '2026-12-05', note: 'VšZP: nový preukaz do 30 dní, náhradný certifikát hneď na pobočke. Údaj „zadarmo, 12 až 30 dní“ sa nepodarilo overiť.' },
-    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť poplatok, fotografiu a lehotu vydania 30 dní.' },
+    'strata-karty-poistenca': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa stránky VšZP. Overiť postup v iných poisťovniach a pri komerčnom poistení.' },
+    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Odstránená neoverená lehota vydania 30 dní. Overiť poplatok a fotografiu.' },
   },
   messages: [
     {

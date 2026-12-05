@@ -81,13 +81,17 @@ const law404 = (paragraph: string): Source => ({ label: `${paragraph} zákona č
 const bookingSource: Source = { label: 'Objednávací systém na OCP (MV SR)', url: links.bookingSystem }
 const formsSource: Source = { label: 'Pobyt cudzinca – tlačivá (MV SR)', url: links.applicationForm }
 const reportLoss = law404('§ 111 ods. 1 písm. i)')
+const purposeEnded = law404('§ 111 ods. 1 písm. n)')
 
 const bookAppointment = {
   title: 'Objednajte si termín',
   text: 'Na oddelení cudzineckej polície si objednajte termín cez objednávací systém.',
 }
 const prepareDocuments = { title: 'Pripravte si potrebné doklady', text: 'Zoznam nájdete v časti Potrebné doklady.' }
-const waitForDecision = { title: 'Počkajte na rozhodnutie', text: 'Polícia rozhodne do 30 dní od podania úplnej žiadosti.' }
+const waitForDecision = {
+  title: 'Počkajte na rozhodnutie',
+  text: 'Polícia rozhodne do 90 dní od podania žiadosti. Kým nerozhodne, môžete na Slovensku zostať.',
+}
 
 /** Kroky objednania termínu (rovnaké pre všetky situácie na cudzineckej polícii). */
 export const bookingSteps = ['Otvorte objednávací systém', 'Vyberte oddelenie', 'Vyberte dátum a čas', 'Stlačte tlačidlo Objednať termín']
@@ -136,7 +140,7 @@ export const situationDetails: SituationDetail[] = [
     institution: foreignPoliceBratislava,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o pokračovaní v štúdiu', 'Potvrdenie o verejnom zdravotnom poistení'],
     appointment: true,
-    sources: { lehota: [law404('§ 34 ods. 2')], objednanie: [bookingSource] },
+    sources: { lehota: [law404('§ 34 ods. 2')], postup: [law404('§ 34 ods. 14 a 16')], objednanie: [bookingSource] },
   },
   {
     slug: 'lekar-bez-poistenia',
@@ -163,20 +167,26 @@ export const situationDetails: SituationDetail[] = [
     title: 'Prerušenie štúdia',
     theme: { name: 'Štúdium', slug: 'studium' },
     deadline: {
-      urgency: 'low',
-      title: 'Podajte žiadosť najneskôr v posledný deň platnosti dokladu o pobyte',
-      text: 'ak chcete na Slovensku zostať z iného dôvodu',
+      urgency: 'high',
+      title: 'Máte 3 pracovné dni',
+      text: 'na oznámenie polícii, že ste prestali študovať',
     },
     steps: [
-      { title: 'Oznámte prerušenie škole', text: 'Požiadajte školu o potvrdenie o prerušení štúdia.' },
-      bookAppointment,
-      { title: 'Podajte žiadosť o zmenu účelu pobytu', text: 'Na oddelení cudzineckej polície podajte žiadosť o zmenu účelu pobytu.' },
+      { title: 'Požiadajte školu o potvrdenie', text: 'Škola vám vydá potvrdenie o prerušení štúdia.' },
+      {
+        title: 'Do 3 pracovných dní to oznámte polícii',
+        text: 'Na oddelení cudzineckej polície oznámte, že účel vášho pobytu (štúdium) zanikol.',
+      },
+      {
+        title: 'Ak chcete zostať, podajte novú žiadosť',
+        text: 'Pobyt platí len na jeden účel. Na iný účel, napríklad prácu, podajte novú žiadosť o prechodný pobyt. Termín si objednajte v objednávacom systéme.',
+      },
       waitForDecision,
     ],
     institution: foreignPoliceBratislava,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o prerušení štúdia', 'Doklad o zaplatení správneho poplatku'],
     appointment: true,
-    sources: { objednanie: [bookingSource] },
+    sources: { lehota: [purposeEnded], postup: [purposeEnded, law404('§ 20 ods. 2'), law404('§ 33 ods. 8 a 12')], objednanie: [bookingSource] },
   },
   {
     slug: 'strata-cestovneho-pasu',
@@ -212,15 +222,16 @@ export const situationDetails: SituationDetail[] = [
         title: 'Nahláste stratu poisťovni',
         text: 'Pri verejnom poistení cez elektronickú pobočku, aplikáciu alebo na pobočke. Pri komerčnom poistení tomu, kto vám poistenie predal.',
       },
-      { title: 'Požiadajte o novú kartu', text: 'Pri verejnom poistení je nová karta zadarmo a príde poštou do 12 až 30 dní.' },
+      { title: 'Požiadajte o novú kartu', text: 'Všeobecná zdravotná poisťovňa vydá nový preukaz najneskôr do 30 dní. Iné poisťovne majú vlastné lehoty.' },
       {
-        title: 'Kým karta nepríde, ukážte doklad o pobyte',
-        text: 'Pri verejnom poistení sa u lekára preukážete dokladom o pobyte s čipom alebo kartou v aplikácii poisťovne.',
+        title: 'Kým karta nepríde, požiadajte o náhradný certifikát',
+        text: 'Vo Všeobecnej zdravotnej poisťovni ho dostanete hneď na ktorejkoľvek pobočke. Platí 3 mesiace.',
       },
     ],
     institution: healthInsurer,
     documents: ['Doklad o pobyte alebo cestovný pas', 'Číslo poistnej zmluvy, ak máte komerčné poistenie'],
     appointment: false,
+    sources: { postup: [{ label: 'Preukaz poistenca (VšZP)', url: links.insuranceCard }] },
   },
   {
     slug: 'poskodenie-dokladu-o-pobyte',
@@ -238,7 +249,7 @@ export const situationDetails: SituationDetail[] = [
         title: 'Ohláste poškodenie a podajte žiadosť',
         text: 'Na oddelení ohláste poškodenie, odovzdajte poškodený doklad a podajte žiadosť o nový doklad o pobyte.',
       },
-      { title: 'Vyzdvihnite si nový doklad', text: 'Polícia vydá nový doklad do 30 dní od podania žiadosti.' },
+      { title: 'Vyzdvihnite si nový doklad', text: 'Keď bude nový doklad hotový, vyzdvihnete si ho na oddelení.' },
     ],
     institution: foreignPoliceBratislava,
     documents: [

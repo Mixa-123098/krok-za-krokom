@@ -38,7 +38,10 @@ const bookAppointment = {
   text: 'Book an appointment at the Foreign Police department in the online booking system.',
 }
 const prepareDocuments = { title: 'Prepare the required documents', text: 'You will find the list in the Required documents section.' }
-const waitForDecision = { title: 'Wait for the decision', text: 'The police will decide within 30 days of receiving your complete application.' }
+const waitForDecision = {
+  title: 'Wait for the decision',
+  text: 'The police will decide within 90 days of your application. Until they decide, you may stay in Slovakia.',
+}
 
 export const en: ContentTranslation = {
   sectionLabels: {
@@ -110,11 +113,14 @@ export const en: ContentTranslation = {
       title: 'Interrupting your studies',
       description: 'You interrupted your studies or you are finishing them.',
       detail: {
-        deadline: { urgency: 'low', title: 'Apply no later than the last day your residence permit is valid', text: 'if you want to stay in Slovakia for another reason' },
+        deadline: { urgency: 'high', title: 'You have 3 working days', text: 'to tell the police that you stopped studying' },
         steps: [
-          { title: 'Tell your school', text: 'Ask your school for a confirmation that your studies are interrupted.' },
-          bookAppointment,
-          { title: 'Apply for a change of the purpose of residence', text: 'At the Foreign Police department, apply for a change of the purpose of your residence.' },
+          { title: 'Ask your school for a confirmation', text: 'Your school will confirm that your studies are interrupted.' },
+          { title: 'Tell the police within 3 working days', text: 'At the Foreign Police department, report that the purpose of your residence (study) has ended.' },
+          {
+            title: 'If you want to stay, apply again',
+            text: 'Residence is granted for one purpose only. For another purpose, such as work, submit a new application for temporary residence. Book an appointment in the booking system.',
+          },
           waitForDecision,
         ],
         institution: foreignPoliceBratislava,
@@ -148,10 +154,10 @@ export const en: ContentTranslation = {
             title: 'Report the loss to your insurance company',
             text: 'With public insurance: online, in the app or at a branch. With commercial insurance: to whoever sold you the insurance.',
           },
-          { title: 'Ask for a new card', text: 'With public insurance, the new card is free and comes by post within 12 to 30 days.' },
+          { title: 'Ask for a new card', text: 'Všeobecná zdravotná poisťovňa issues a new card within 30 days at the latest. Other insurers have their own deadlines.' },
           {
-            title: 'Until the card arrives, show your residence permit',
-            text: 'With public insurance, you can show the doctor your residence permit with a chip or the card in your insurer’s app.',
+            title: 'Until the card arrives, ask for a replacement certificate',
+            text: 'At Všeobecná zdravotná poisťovňa, you get it on the spot at any branch. It is valid for 3 months.',
           },
         ],
         institution: healthInsurer,
@@ -171,7 +177,7 @@ export const en: ContentTranslation = {
             title: 'Report the damage and apply',
             text: 'At the department, report the damage, hand in the damaged card and apply for a new residence permit.',
           },
-          { title: 'Collect your new card', text: 'The police will issue the new card within 30 days of your application.' },
+          { title: 'Collect your new card', text: 'When the new card is ready, you will collect it at the department.' },
         ],
         institution: foreignPoliceBratislava,
         documents: [

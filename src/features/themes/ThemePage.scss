@@ -7,9 +7,10 @@
   gap: var(--spacing-space-5);
   padding-top: var(--spacing-space-12);
 
+  // Nadpis stránky (Headline L) je zreteľne väčší ako názvy situácií v zozname (Headline S).
   h1 {
-    font-size: var(--headline-m-font-size);
-    line-height: var(--headline-m-line-height);
+    font-size: var(--headline-l-font-size);
+    line-height: var(--headline-l-line-height);
   }
 
   @include mobile {

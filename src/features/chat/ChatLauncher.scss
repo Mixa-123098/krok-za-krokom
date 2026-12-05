@@ -27,11 +27,13 @@
     }
   }
 
-  // Na širokej obrazovke je tlačidlo mimo stĺpca pätičky, miesto sa rezervuje len vtedy, keď by ho prekrylo.
-  .site-footer__inner {
-    padding-right: max(
-      var(--page-padding-inline),
-      calc(260px + var(--page-padding-inline) - (100vw - var(--page-max-width)) / 2)
+  // Tlačidlo na konci stránky zasahuje len do spodného riadka pätičky (riadok o stránke). Miesto sa rezervuje
+  // iba tam, a len keď je tlačidlo nad stĺpcom pätičky; odkazy majú celú šírku a zmestia sa do jedného riadka.
+  .site-footer__note {
+    // 260 px = tlačidlo s odstupom od okraja; od toho sa odpočíta okraj stránky a voľné miesto vedľa stĺpca.
+    margin-right: max(
+      0px,
+      calc(260px - var(--page-padding-inline) - max(0px, (100vw - var(--page-max-width)) / 2))
     );
   }
 }

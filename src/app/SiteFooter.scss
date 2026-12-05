@@ -1,36 +1,36 @@
 @use '@/shared/styles/breakpoints' as *;
 
+// Tichá pätička: bez farebného pruhu a sivého pozadia, malé písmo; štruktúru dávajú len stĺpce.
 .site-footer {
-  border-top: 4px solid var(--surface-accent);
-  background: var(--surface-subtle);
+  border-top: 1px solid var(--border-divider);
 
-  // Rovnaká šírka ako obsah stránky, takže riadky nie sú na veľkej obrazovke príliš dlhé.
   &__inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--spacing-space-6) var(--spacing-space-9);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-space-4) var(--spacing-space-7);
     max-width: var(--page-max-width);
     margin-inline: auto;
-    padding: var(--spacing-space-7) var(--page-padding-inline);
+    padding: var(--spacing-space-5) var(--page-padding-inline) var(--spacing-space-6);
+    font-size: var(--fontsize-14);
+    line-height: 20px;
   }
 
   &__column {
     display: grid;
     align-content: start;
-    gap: var(--spacing-space-2);
+    gap: var(--spacing-space-1);
   }
 
   &__heading {
-    font-size: var(--fontsize-16);
-    line-height: 24px;
+    font-size: inherit;
+    line-height: inherit;
     font-weight: var(--fontweight-bold);
+    color: var(--text-secondary);
   }
 
   &__links {
     display: grid;
-    gap: var(--spacing-space-2);
-    font-size: var(--fontsize-16);
-    line-height: 24px;
+    gap: var(--spacing-space-1);
 
     a,
     button {
@@ -55,10 +55,7 @@
 
   &__note {
     max-width: 40ch;
-    font-size: var(--fontsize-14);
-    line-height: 20px;
-    // #616161: sivá z ID-SK, ktorá má na sivom pozadí kontrast aspoň 4,5 : 1.
-    color: var(--neutral-700);
+    color: var(--text-secondary);
   }
 
   // Podľa návrhu len na desktope; na mobile je podpora dostupná cez chat.

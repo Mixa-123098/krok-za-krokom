@@ -23,21 +23,22 @@ type Content = {
   messages: SupportMessage[]
 }
 
-const storageKey = 'krok-za-krokom-obsah-v1'
+const storageKey = 'krok-za-krokom-obsah-v2'
 
 export const today = () => new Date().toISOString().slice(0, 10)
 
-/** Východiskový stav: postupy zo SDS sú overené testovaním, nové postupy z výskumu čakajú na kontrolu. */
+/** Východiskový stav: každý postup čaká na overenie odborníkom; nesúlad so zdrojom je označený ako neaktuálny. */
 const initialContent: Content = {
   edits: {},
+  // Žiadny postup zatiaľ neoveril odborník s oficiálnym znením zákona; poznámky sú z porovnania so zdrojmi 5. 12. 2026.
   reviews: {
-    'strata-dokladu-o-pobyte': { status: 'approved', date: '2026-11-27', note: '' },
-    'predlzenie-pobytu': { status: 'approved', date: '2026-11-27', note: '' },
-    'lekar-bez-poistenia': { status: 'outdated', date: '2026-11-27', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia.' },
-    'prerusenie-studia': { status: 'approved', date: '2026-11-27', note: '' },
-    'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
-    'strata-karty-poistenca': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť postup pri komerčnom poistení.' },
-    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-04', note: 'Nový postup z výskumu. Overiť poplatok a fotografiu.' },
+    'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok.' },
+    'predlzenie-pobytu': { status: 'outdated', date: '2026-12-05', note: 'Krok 4: polícia pri štúdiu rozhoduje do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14), nie do 30 dní.' },
+    'lekar-bez-poistenia': { status: 'outdated', date: '2026-12-05', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia. Lehota 3 pracovné dni súhlasí s § 111 ods. 1 písm. d).' },
+    'prerusenie-studia': { status: 'outdated', date: '2026-12-05', note: 'Lehota: zánik účelu pobytu treba oznámiť polícii do 3 pracovných dní (§ 111 ods. 1 písm. n)). Krok 4: rozhodnutie do 90 dní, nie do 30.' },
+    'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-05', note: 'Lehoty súhlasia s § 111 ods. 1 písm. g) a i). Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
+    'strata-karty-poistenca': { status: 'outdated', date: '2026-12-05', note: 'VšZP: nový preukaz do 30 dní, náhradný certifikát hneď na pobočke. Údaj „zadarmo, 12 až 30 dní“ sa nepodarilo overiť.' },
+    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť poplatok, fotografiu a lehotu vydania 30 dní.' },
   },
   messages: [
     {
@@ -110,7 +111,14 @@ export function getSituationDetail(slug: string | undefined, state: Content = co
   if (!slug) return undefined
   const base = findSituationDetail(slug)
   if (lang !== 'sk') return base && localizeDetail(base, lang)
-  return state.edits[slug]?.detail ?? base
+  const edited = state.edits[slug]?.detail
+  // Úpravy uložené pred zavedením zdrojov zdroje nemajú: preberú sa z pôvodného postupu.
+  return edited ? { ...edited, sources: edited.sources ?? base?.sources } : base
+}
+
+/** Stav kontroly postupu (overený, čaká, neaktuálny) s dátumom poslednej kontroly. */
+export function useReview(slug: string) {
+  return useContent().reviews[slug] as Review | undefined
 }
 
 /** Postup v jazyku webu; správa obsahu je vo vnútenej slovenčine, takže upravuje slovenský text. */

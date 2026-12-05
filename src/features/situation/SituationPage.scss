@@ -55,6 +55,24 @@
     margin-top: auto;
   }
 
+  // Upozornenie na neoverený postup: nad lehotou, zarovnané vľavo ako ostatné upozornenia.
+  &__review {
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: var(--spacing-space-7);
+    text-align: left;
+  }
+
+  &__lehota .source-line {
+    margin-top: var(--spacing-space-3);
+  }
+
+  &__verified {
+    padding-top: var(--spacing-space-4);
+    border-top: 1px solid var(--border-divider);
+    color: var(--text-secondary);
+  }
+
   &__content {
     grid-area: content;
     display: grid;

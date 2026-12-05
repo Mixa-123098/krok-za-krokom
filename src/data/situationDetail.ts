@@ -21,6 +21,9 @@ export type Institution = {
   mapUrl?: string
 }
 
+/** Oficiálny zdroj údaja: paragraf zákona alebo stránka úradu. */
+export type Source = { label: string; url: string }
+
 export type SituationDetail = {
   slug: string
   title: string
@@ -34,6 +37,11 @@ export type SituationDetail = {
   applicationForm?: string
   /** Situácia sa rieši na cudzineckej polícii: má sekcie Ako si objednám termín a Ako skontrolujem termín. */
   appointment: boolean
+  /**
+   * Zdroje podľa sekcií. Uvádzajú sa len tam, kde text sekcie so zdrojom súhlasí;
+   * sekcia bez zdroja čaká na doplnenie (vidno to v kontrole).
+   */
+  sources?: Partial<Record<SectionId, Source[]>>
 }
 
 /** Oddelenie cudzineckej polície – spoločné pre situácie okolo pobytu. */
@@ -67,6 +75,12 @@ const healthInsurer: Institution = {
   ],
   note: 'Ak nehovoríte po slovensky, vezmite si so sebou niekoho, kto vám pomôže.',
 }
+
+/** Zdroje (overené v znení zákona č. 404/2011 Z. z. platnom od 1. 10. 2026). */
+const law404 = (paragraph: string): Source => ({ label: `${paragraph} zákona č. 404/2011 Z. z.`, url: links.residenceAct })
+const bookingSource: Source = { label: 'Objednávací systém na OCP (MV SR)', url: links.bookingSystem }
+const formsSource: Source = { label: 'Pobyt cudzinca – tlačivá (MV SR)', url: links.applicationForm }
+const reportLoss = law404('§ 111 ods. 1 písm. i)')
 
 const bookAppointment = {
   title: 'Objednajte si termín',
@@ -102,6 +116,7 @@ export const situationDetails: SituationDetail[] = [
     documents: ['Platný cestovný pas', 'Vyplnená žiadosť o vydanie dokladu o pobyte', 'Doklad o zaplatení správneho poplatku'],
     applicationForm: links.applicationForm,
     appointment: true,
+    sources: { lehota: [reportLoss], doklady: [formsSource], objednanie: [bookingSource] },
   },
   {
     slug: 'predlzenie-pobytu',
@@ -121,6 +136,7 @@ export const situationDetails: SituationDetail[] = [
     institution: foreignPoliceBratislava,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o pokračovaní v štúdiu', 'Potvrdenie o verejnom zdravotnom poistení'],
     appointment: true,
+    sources: { lehota: [law404('§ 34 ods. 2')], objednanie: [bookingSource] },
   },
   {
     slug: 'lekar-bez-poistenia',
@@ -140,6 +156,7 @@ export const situationDetails: SituationDetail[] = [
     institution: healthInsurer,
     documents: ['Platný cestovný pas', 'Zmluva o poistení', 'Doklad o zaplatení poistného'],
     appointment: false,
+    sources: { lehota: [law404('§ 111 ods. 1 písm. d)')] },
   },
   {
     slug: 'prerusenie-studia',
@@ -159,6 +176,7 @@ export const situationDetails: SituationDetail[] = [
     institution: foreignPoliceBratislava,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o prerušení štúdia', 'Doklad o zaplatení správneho poplatku'],
     appointment: true,
+    sources: { objednanie: [bookingSource] },
   },
   {
     slug: 'strata-cestovneho-pasu',
@@ -178,6 +196,7 @@ export const situationDetails: SituationDetail[] = [
     institution: foreignPoliceBratislava,
     documents: ['Doklad o pobyte', 'Nový cestovný pas, keď ho budete nahlasovať'],
     appointment: true,
+    sources: { lehota: [reportLoss], postup: [law404('§ 111 ods. 1 písm. g)')], objednanie: [bookingSource] },
   },
   {
     slug: 'strata-karty-poistenca',
@@ -231,6 +250,7 @@ export const situationDetails: SituationDetail[] = [
     ],
     applicationForm: links.applicationForm,
     appointment: true,
+    sources: { lehota: [reportLoss], doklady: [formsSource], objednanie: [bookingSource] },
   },
 ]
 

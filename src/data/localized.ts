@@ -32,6 +32,8 @@ export function localizeDetail(detail: SituationDetail, lang: Lang): SituationDe
     ...translated.detail,
     slug: detail.slug,
     title: translated.title,
+    // Zdroje sú slovenské paragrafy a stránky úradov, rovnaké vo všetkých jazykoch.
+    sources: detail.sources,
     theme: { slug: detail.theme.slug, name: theme?.name ?? detail.theme.name },
   }
 }

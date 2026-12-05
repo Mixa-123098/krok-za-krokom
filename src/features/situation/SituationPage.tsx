@@ -3,7 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
-import { useSituationDetail } from '@/data/contentStore'
+import { useReview, useSituationDetail } from '@/data/contentStore'
 import { bookingStepsFor, sectionsOf } from '@/data/localized'
 import type { SectionId, SituationDetail } from '@/data/situationDetail'
 import { useLang, useTexts } from '@/shared/i18n'
@@ -13,6 +13,7 @@ import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
 import { ProcedureSteps } from './ProcedureSteps'
 import { SectionMenu } from './SectionMenu'
+import { SourceLine } from './SourceLine'
 import { situationTexts } from './texts'
 import { useActiveSection } from './useActiveSection'
 import './SituationPage.scss'
@@ -70,6 +71,12 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
   }
 
   const nextSection = sections[1]
+  const review = useReview(situation.slug)
+  const sources = situation.sources ?? {}
+  const verifiedDate =
+    review?.status === 'approved'
+      ? new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(review.date))
+      : undefined
 
   return (
     <Page title={situation.title} className="situation-page">
@@ -94,10 +101,21 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
 
         <section id="lehota" className="situation-page__lehota" aria-labelledby="lehota-nadpis">
           <h2 id="lehota-nadpis" className="sr-only" tabIndex={-1}>{sections[0].label}</h2>
+          {/* Neoverený alebo neaktuálny postup: upozornenie ešte pred lehotou, ktorá môže byť nesprávna. */}
+          {review && review.status !== 'approved' && (
+            <div className="situation-page__review">
+              {review.status === 'outdated' ? (
+                <Notice title={t.outdatedTitle} tone="error">{t.outdatedText}</Notice>
+              ) : (
+                <Notice title={t.unverifiedTitle}>{t.unverifiedText}</Notice>
+              )}
+            </div>
+          )}
           <p className={`situation-page__deadline situation-page__deadline--${situation.deadline.urgency}`}>
             {situation.deadline.title}
           </p>
           <p className="situation-page__deadline-text">{situation.deadline.text}</p>
+          <SourceLine sources={sources.lehota} />
           <Hint text={t.nextHint}>
             <Button variant="tertiary" size="sm" className="situation-page__next" onClick={() => goToSection(nextSection.id)}>
               {t.next}: {nextSection.label}
@@ -109,6 +127,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
           <section id="postup" className="situation-section" aria-labelledby="postup-nadpis">
             <h2 id="postup-nadpis" tabIndex={-1}>{sections[1].label}</h2>
             <ProcedureSteps steps={situation.steps} />
+            <SourceLine sources={sources.postup} />
           </section>
 
           <section id="institucia" className="situation-section" aria-labelledby="institucia-nadpis">
@@ -119,6 +138,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
               links={situation.institution.mapUrl ? { [t.address]: <ExternalLinkText href={situation.institution.mapUrl}>{t.showOnMap}</ExternalLinkText> } : undefined}
             />
             <p className="body-small">{situation.institution.note}</p>
+            <SourceLine sources={sources.institucia} />
           </section>
 
           <section id="doklady" className="situation-section" aria-labelledby="doklady-nadpis">
@@ -147,6 +167,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
             <div className="situation-section__status" aria-live="polite">
               {touched && <DocumentStatus documents={situation.documents} checked={checked} />}
             </div>
+            <SourceLine sources={sources.doklady} />
           </section>
 
           {situation.appointment && (
@@ -162,6 +183,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
                   ))}
                 </ol>
                 <Notice title={t.lateTitle}>{t.lateText}</Notice>
+                <SourceLine sources={sources.objednanie} />
               </section>
 
               <section id="kontrola" className="situation-section" aria-labelledby="kontrola-nadpis">
@@ -172,9 +194,12 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
                   <ExternalLinkText href={links.bookingSystem}>{t.openBooking}</ExternalLinkText>
                 </p>
                 <p>{t.checkCall}</p>
+                <SourceLine sources={sources.kontrola} />
               </section>
             </>
           )}
+
+          {verifiedDate && <p className="situation-page__verified">{t.verifiedOn} {verifiedDate}.</p>}
         </div>
       </div>
     </Page>

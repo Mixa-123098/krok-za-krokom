@@ -2,10 +2,11 @@
 
 .theme-page {
   display: grid;
-  align-content: start;
+  // Ako úvod: blok vo vizuálnom strede – o niečo vyššie ako v geometrickom (spodný odstup je väčší).
+  align-content: center;
   justify-items: center;
   gap: var(--spacing-space-5);
-  padding-top: var(--spacing-space-12);
+  padding-bottom: calc(var(--spacing-space-7) + 10vh);
 
   // Nadpis stránky (Headline L) je zreteľne väčší ako názvy situácií v zozname (Headline S).
   h1 {
@@ -14,7 +15,9 @@
   }
 
   @include mobile {
+    align-content: start;
     justify-items: stretch;
     padding-top: var(--spacing-space-6);
+    padding-bottom: var(--spacing-space-6);
   }
 }

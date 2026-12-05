@@ -7,6 +7,7 @@ import { PreparingPage, SituationPage } from '@/features/situation'
 import { ThemePage } from '@/features/themes'
 import { useLang } from '@/shared/i18n'
 import { HintProvider } from '@/shared/ui'
+import { MobileTabBar } from './MobileTabBar'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 import { appTexts } from './texts'
@@ -75,6 +76,7 @@ function AppLayout() {
               <Route path="/tema/:theme" element={<ThemePage />} />
             </Routes>
             <SiteFooter />
+            <MobileTabBar />
           </>
         )}
       </div>

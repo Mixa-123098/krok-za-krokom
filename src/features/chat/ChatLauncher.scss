@@ -11,9 +11,9 @@
     box-shadow: 0 4px 14px -2px #1a1a1a59;
   }
 
+  // Na mobile je chatbot v spodnej lište.
   @include mobile {
-    right: var(--spacing-space-4);
-    bottom: var(--spacing-space-4);
+    display: none;
   }
 }
 
@@ -21,6 +21,10 @@
 .app-shell:has(.chat-launcher) {
   .page {
     padding-bottom: 120px;
+
+    @include mobile {
+      padding-bottom: var(--spacing-space-6);
+    }
   }
 
   // Na širokej obrazovke je tlačidlo mimo stĺpca pätičky, miesto sa rezervuje len vtedy, keď by ho prekrylo.

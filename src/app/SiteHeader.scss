@@ -102,18 +102,16 @@
       gap: var(--spacing-space-2);
     }
 
-    // Mobil (SDS): Späť – logo – Úvod; menu tém sa nezobrazuje.
+    // Mobil: hore len logo; Späť, Úvod a Chatbot sú v spodnej lište v dosahu palca. Menu tém sa nezobrazuje.
     &:not(&--home) &__main,
     &__nav {
       display: none;
     }
 
     &__mobile-bar {
-      display: grid;
-      grid-template-columns: 48px 1fr auto;
-      align-items: center;
-      gap: var(--spacing-space-2);
-      padding: var(--spacing-space-2) var(--page-padding-inline);
+      display: flex;
+      justify-content: center;
+      padding: var(--spacing-space-3) var(--page-padding-inline);
     }
 
     &__mobile-logo {
@@ -128,13 +126,6 @@
       &:hover span {
         text-decoration: underline;
       }
-    }
-
-    &__mobile-home {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--spacing-space-1);
-      font-size: var(--body-font-size);
     }
   }
 }

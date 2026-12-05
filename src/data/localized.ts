@@ -1,4 +1,5 @@
 import type { Lang } from '@/shared/i18n'
+import { type City, foreignPoliceOffices } from './foreignPolice'
 import { bookingSteps, type SectionId, sectionLabels, type SituationDetail } from './situationDetail'
 import type { Situation } from './situations'
 import { type Theme, themes } from './themes'
@@ -49,4 +50,9 @@ export function sectionsOf(detail: SituationDetail, lang: Lang) {
 /** Kroky objednania termínu (rovnaké pre všetky situácie na cudzineckej polícii). */
 export function bookingStepsFor(lang: Lang) {
   return lang === 'sk' ? bookingSteps : translations[lang].bookingSteps
+}
+
+/** Oddelenie cudzineckej polície vo vybranom meste a jazyku. */
+export function foreignPoliceFor(city: City, lang: Lang) {
+  return lang === 'sk' ? foreignPoliceOffices[city] : translations[lang].foreignPolice[city]
 }

@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
 import { useReview, useSituationDetail } from '@/data/contentStore'
-import { bookingStepsFor, sectionsOf } from '@/data/localized'
+import { cities, foreignPoliceSource, setCity, useCity } from '@/data/foreignPolice'
+import { bookingStepsFor, foreignPoliceFor, sectionsOf } from '@/data/localized'
 import type { SectionId, SituationDetail } from '@/data/situationDetail'
 import { useLang, useTexts } from '@/shared/i18n'
 import { Hint, Notice, Page } from '@/shared/ui'
@@ -87,6 +88,12 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
 
   const nextSection = sections[1]
   const review = useReview(situation.slug)
+  const city = useCity()
+  // Postup na polícii: oddelenie podľa vybraného mesta; inak inštitúcia z postupu (napr. poisťovňa).
+  const institution = situation.appointment ? foreignPoliceFor(city, lang) : situation.institution
+  const institutionSources = situation.appointment
+    ? [foreignPoliceSource, ...(situation.sources?.institucia ?? [])]
+    : situation.sources?.institucia
   const sources = situation.sources ?? {}
   const verifiedDate =
     review?.status === 'approved'
@@ -147,13 +154,33 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
 
           <section id="institucia" className="situation-section" aria-labelledby="institucia-nadpis">
             <h2 id="institucia-nadpis" tabIndex={-1}>{sections[2].label}</h2>
-            <p className="situation-section__lead">{situation.institution.name}</p>
+            {situation.appointment && (
+              <fieldset className="city-switch">
+                <legend className="city-switch__legend">{t.cityLegend}</legend>
+                <div className="city-switch__options">
+                  {cities.map((value) => (
+                    <label key={value} className="city-switch__option">
+                      <input
+                        type="radio"
+                        name="mesto"
+                        className="city-switch__input"
+                        checked={city === value}
+                        onChange={() => setCity(value)}
+                      />
+                      <span className="city-switch__label">{t.cityNames[value]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            <p className="situation-section__lead" aria-live="polite">{institution.name}</p>
             <DetailList
-              items={situation.institution.details}
-              links={situation.institution.mapUrl ? { [t.address]: <ExternalLinkText href={situation.institution.mapUrl}>{t.showOnMap}</ExternalLinkText> } : undefined}
+              items={institution.details}
+              links={institution.mapUrl ? { [t.address]: <ExternalLinkText href={institution.mapUrl}>{t.showOnMap}</ExternalLinkText> } : undefined}
             />
-            <p className="body-small">{situation.institution.note}</p>
-            <SourceLine sources={sources.institucia} />
+            <p className="body-small">{institution.note}</p>
+            {situation.appointment && <ExternalLinkText href={foreignPoliceSource.url}>{t.otherCity}</ExternalLinkText>}
+            <SourceLine sources={institutionSources} />
           </section>
 
           <section id="doklady" className="situation-section" aria-labelledby="doklady-nadpis">

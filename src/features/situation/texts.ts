@@ -1,3 +1,4 @@
+import type { City } from '@/data/foreignPolice'
 import type { SectionId, Urgency } from '@/data/situationDetail'
 import { defineTexts } from '@/shared/i18n'
 
@@ -41,6 +42,9 @@ export const situationTexts = defineTexts({
     checkCall: 'Ak termín v systéme nie je, zavolajte na oddelenie.',
     preparingTitle: 'Postup sa pripravuje',
     preparing: 'Tento postup ešte pripravujeme.',
+    cityLegend: 'Mesto',
+    cityNames: { kosice: 'Košice', bratislava: 'Bratislava' } as Record<City, string>,
+    otherCity: 'Iné mesto? Zoznam všetkých oddelení cudzineckej polície',
     source: 'Zdroj',
     sources: 'Zdroje',
     verifiedOn: 'Overené so zdrojmi',
@@ -87,6 +91,9 @@ export const situationTexts = defineTexts({
     checkCall: 'If the appointment is not in the system, call the department.',
     preparingTitle: 'Guide in preparation',
     preparing: 'We are still preparing this guide.',
+    cityLegend: 'City',
+    cityNames: { kosice: 'Košice', bratislava: 'Bratislava' },
+    otherCity: 'Another city? List of all Foreign Police departments (in Slovak)',
     source: 'Source',
     sources: 'Sources',
     verifiedOn: 'Checked against sources on',
@@ -133,6 +140,9 @@ export const situationTexts = defineTexts({
     checkCall: 'Якщо запису в системі немає, зателефонуйте до відділу.',
     preparingTitle: 'Інструкція готується',
     preparing: 'Ми ще готуємо цю інструкцію.',
+    cityLegend: 'Місто',
+    cityNames: { kosice: 'Кошице', bratislava: 'Братислава' },
+    otherCity: 'Інше місто? Список усіх відділів поліції у справах іноземців (словацькою)',
     source: 'Джерело',
     sources: 'Джерела',
     verifiedOn: 'Перевірено за джерелами',

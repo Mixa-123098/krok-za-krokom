@@ -1,25 +1,37 @@
 import { links } from '@/data/links'
+import type { City } from '@/data/foreignPolice'
 import type { ContentTranslation, Institution } from './types'
 
 /** Anglický preklad obsahu (témy, situácie, postupy). Fakty sú rovnaké ako v slovenskej verzii. */
 
-const foreignPoliceBratislava: Institution = {
-  name: 'Foreign Police Department, Bratislava',
-  details: [
-    { label: 'Address', value: ['Račianska 62, 812 72 Bratislava'] },
-    {
-      label: 'Office hours',
-      value: [
-        'Monday, Wednesday, Friday: 7:30 – 15:30',
-        'Tuesday: 7:30 – 15:00 (visas)',
-        'Thursday: 7:30 – 14:00 (visas, temporary refuge)',
-      ],
-    },
-    { label: 'Phone', value: ['+421 9610 36999'] },
-    { label: 'Language', value: ['Slovak, English'] },
-  ],
-  note: 'If you do not speak these languages, bring someone who does.',
-  mapUrl: links.officeMap,
+/** Oddelenia cudzineckej polície (údaje ako v src/data/foreignPolice.ts). */
+const policeHours = [
+  'Monday, Wednesday, Friday: 7:30 – 15:30',
+  'Tuesday: 7:30 – 15:00 (visas)',
+  'Thursday: 7:30 – 14:00 (visas, temporary refuge)',
+]
+const policeNote = 'If you do not speak Slovak, bring someone who can help you.'
+const foreignPolice: Record<City, Institution> = {
+  kosice: {
+    name: 'Foreign Police Department, Košice',
+    details: [
+      { label: 'Address', value: ['Trieda SNP 35, 040 01 Košice'] },
+      { label: 'Office hours', value: policeHours },
+      { label: 'Phone', value: ['+421 9619 31208'] },
+    ],
+    note: policeNote,
+    mapUrl: links.officeMapKosice,
+  },
+  bratislava: {
+    name: 'Foreign Police Department, Bratislava',
+    details: [
+      { label: 'Address', value: ['Račianska 62, 812 72 Bratislava'] },
+      { label: 'Office hours', value: policeHours },
+      { label: 'Phone', value: ['+421 961 570 635'] },
+    ],
+    note: policeNote,
+    mapUrl: links.officeMapBratislava,
+  },
 }
 
 const healthInsurer: Institution = {
@@ -44,6 +56,7 @@ const waitForDecision = {
 }
 
 export const en: ContentTranslation = {
+  foreignPolice,
   sectionLabels: {
     lehota: 'Deadline',
     postup: 'Steps',
@@ -71,7 +84,7 @@ export const en: ContentTranslation = {
           { title: 'Report the loss and apply', text: 'At the department, report the loss of the card and apply for a new residence permit.' },
           { title: 'Collect your new card', text: 'When the new card is ready, you will collect it at the department.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Valid passport', 'Completed application for a residence permit', 'Proof of payment of the administrative fee'],
         applicationForm: links.applicationForm,
         appointment: true,
@@ -88,7 +101,7 @@ export const en: ContentTranslation = {
           { title: 'Apply for an extension', text: 'At the Foreign Police department, submit the application and pay the administrative fee.' },
           waitForDecision,
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Valid passport', 'Confirmation from your school that you continue your studies', 'Confirmation of public health insurance'],
         appointment: true,
       },
@@ -123,7 +136,7 @@ export const en: ContentTranslation = {
           },
           waitForDecision,
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Valid passport', 'Confirmation from your school that your studies are interrupted', 'Proof of payment of the administrative fee'],
         appointment: true,
       },
@@ -139,7 +152,7 @@ export const en: ContentTranslation = {
           { title: 'Apply for a new passport', text: 'A new passport is issued by the embassy or consulate of your country.' },
           { title: 'Report the new passport', text: 'Within 5 working days of receiving the new passport, report it at the Foreign Police department.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Residence permit', 'New passport, when you report it'],
         appointment: true,
       },
@@ -179,7 +192,7 @@ export const en: ContentTranslation = {
           },
           { title: 'Collect your new card', text: 'When the new card is ready, you will collect it at the department.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: [
           'Valid passport',
           'Damaged residence permit',

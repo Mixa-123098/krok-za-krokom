@@ -1,3 +1,4 @@
+import { foreignPoliceOffices } from './foreignPolice'
 import { links } from './links'
 
 export type SectionId = 'lehota' | 'postup' | 'institucia' | 'doklady' | 'objednanie' | 'kontrola'
@@ -35,7 +36,10 @@ export type SituationDetail = {
   documents: string[]
   /** Odkaz na tlačivo žiadosti pri potrebných dokladoch (ak existuje). */
   applicationForm?: string
-  /** Situácia sa rieši na cudzineckej polícii: má sekcie Ako si objednám termín a Ako skontrolujem termín. */
+  /**
+   * Situácia sa rieši na cudzineckej polícii: má sekcie Ako si objednám termín a Ako skontrolujem termín
+   * a inštitúcia je oddelenie polície podľa vybraného mesta.
+   */
   appointment: boolean
   /**
    * Zdroje podľa sekcií. Uvádzajú sa len tam, kde text sekcie so zdrojom súhlasí;
@@ -44,25 +48,11 @@ export type SituationDetail = {
   sources?: Partial<Record<SectionId, Source[]>>
 }
 
-/** Oddelenie cudzineckej polície – spoločné pre situácie okolo pobytu. */
-const foreignPoliceBratislava: Institution = {
-  name: 'Oddelenie cudzineckej polície PZ Bratislava',
-  details: [
-    { label: 'Adresa', value: ['Račianska 62, 812 72 Bratislava'] },
-    {
-      label: 'Úradné hodiny',
-      value: [
-        'Pondelok, streda, piatok: 7:30 – 15:30',
-        'Utorok: 7:30 – 15:00 (víza)',
-        'Štvrtok: 7:30 – 14:00 (víza, dočasné útočisko)',
-      ],
-    },
-    { label: 'Telefón', value: ['+421 9610 36999'] },
-    { label: 'Jazyk', value: ['Slovenčina, angličtina'] },
-  ],
-  note: 'Ak nehovoríte týmito jazykmi, vezmite si so sebou niekoho, kto nimi hovorí.',
-  mapUrl: links.officeMap,
-}
+/**
+ * Pri postupoch na polícii (appointment) stránka zobrazí oddelenie podľa mesta, ktoré si návštevník vyberie
+ * (src/data/foreignPolice.ts); tu je predvolené oddelenie pre správu obsahu a typy.
+ */
+const foreignPolice: Institution = foreignPoliceOffices.kosice
 
 /** Zdravotná poisťovňa – kontakty sú na karte poistenca alebo v zmluve. */
 const healthInsurer: Institution = {
@@ -116,7 +106,7 @@ export const situationDetails: SituationDetail[] = [
       { title: 'Ohláste stratu a podajte žiadosť', text: 'Na oddelení ohláste stratu dokladu a podajte žiadosť o nový doklad o pobyte.' },
       { title: 'Vyzdvihnite si nový doklad', text: 'Keď bude nový doklad hotový, vyzdvihnete si ho na oddelení.' },
     ],
-    institution: foreignPoliceBratislava,
+    institution: foreignPolice,
     documents: ['Platný cestovný pas', 'Vyplnená žiadosť o vydanie dokladu o pobyte', 'Doklad o zaplatení správneho poplatku'],
     applicationForm: links.applicationForm,
     appointment: true,
@@ -137,7 +127,7 @@ export const situationDetails: SituationDetail[] = [
       { title: 'Podajte žiadosť o predĺženie pobytu', text: 'Na oddelení cudzineckej polície podajte žiadosť a zaplaťte správny poplatok.' },
       waitForDecision,
     ],
-    institution: foreignPoliceBratislava,
+    institution: foreignPolice,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o pokračovaní v štúdiu', 'Potvrdenie o verejnom zdravotnom poistení'],
     appointment: true,
     sources: { lehota: [law404('§ 34 ods. 2')], postup: [law404('§ 34 ods. 14 a 16')], objednanie: [bookingSource] },
@@ -183,7 +173,7 @@ export const situationDetails: SituationDetail[] = [
       },
       waitForDecision,
     ],
-    institution: foreignPoliceBratislava,
+    institution: foreignPolice,
     documents: ['Platný cestovný pas', 'Potvrdenie školy o prerušení štúdia', 'Doklad o zaplatení správneho poplatku'],
     appointment: true,
     sources: { lehota: [purposeEnded], postup: [purposeEnded, law404('§ 20 ods. 2'), law404('§ 33 ods. 8 a 12')], objednanie: [bookingSource] },
@@ -203,7 +193,7 @@ export const situationDetails: SituationDetail[] = [
       { title: 'Požiadajte o nový pas', text: 'Nový pas vydáva veľvyslanectvo alebo konzulát vašej krajiny.' },
       { title: 'Nahláste nový pas', text: 'Do 5 pracovných dní od vydania nového pasu to nahláste na oddelení cudzineckej polície.' },
     ],
-    institution: foreignPoliceBratislava,
+    institution: foreignPolice,
     documents: ['Doklad o pobyte', 'Nový cestovný pas, keď ho budete nahlasovať'],
     appointment: true,
     sources: { lehota: [reportLoss], postup: [law404('§ 111 ods. 1 písm. g)')], objednanie: [bookingSource] },
@@ -251,7 +241,7 @@ export const situationDetails: SituationDetail[] = [
       },
       { title: 'Vyzdvihnite si nový doklad', text: 'Keď bude nový doklad hotový, vyzdvihnete si ho na oddelení.' },
     ],
-    institution: foreignPoliceBratislava,
+    institution: foreignPolice,
     documents: [
       'Platný cestovný pas',
       'Poškodený doklad o pobyte',

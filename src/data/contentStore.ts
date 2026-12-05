@@ -32,7 +32,7 @@ const initialContent: Content = {
   edits: {},
   // Žiadny postup zatiaľ neoveril odborník s oficiálnym znením zákona; poznámky sú z porovnania so zdrojmi 5. 12. 2026.
   reviews: {
-    'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok.' },
+    'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok. Adresa v Bratislave: minv.sk uvádza Račianska 62, slovensko.sk Regrútska 4 – overiť telefonicky.' },
     'predlzenie-pobytu': { status: 'pending', date: '2026-12-05', note: 'Opravené: rozhodnutie do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14 a 16). Overiť zoznam dokladov.' },
     'lekar-bez-poistenia': { status: 'outdated', date: '2026-12-05', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia. Lehota 3 pracovné dni súhlasí s § 111 ods. 1 písm. d).' },
     'prerusenie-studia': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa § 111 ods. 1 písm. n) a § 20 ods. 2. Overiť, či prerušenie štúdia znamená zánik účelu pobytu, či na oznámenie treba termín a kde sa podáva nová žiadosť (§ 31 ods. 7).' },

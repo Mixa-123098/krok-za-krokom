@@ -1,25 +1,37 @@
 import { links } from '@/data/links'
+import type { City } from '@/data/foreignPolice'
 import type { ContentTranslation, Institution } from './types'
 
 /** Ukrajinský preklad obsahu (témy, situácie, postupy). Fakty sú rovnaké ako v slovenskej verzii. */
 
-const foreignPoliceBratislava: Institution = {
-  name: 'Відділ поліції у справах іноземців, Братислава',
-  details: [
-    { label: 'Адреса', value: ['Račianska 62, 812 72 Bratislava'] },
-    {
-      label: 'Години прийому',
-      value: [
-        'Понеділок, середа, п’ятниця: 7:30 – 15:30',
-        'Вівторок: 7:30 – 15:00 (візи)',
-        'Четвер: 7:30 – 14:00 (візи, тимчасовий притулок)',
-      ],
-    },
-    { label: 'Телефон', value: ['+421 9610 36999'] },
-    { label: 'Мова', value: ['Словацька, англійська'] },
-  ],
-  note: 'Якщо ви не говорите цими мовами, візьміть із собою когось, хто ними говорить.',
-  mapUrl: links.officeMap,
+/** Oddelenia cudzineckej polície (údaje ako v src/data/foreignPolice.ts). */
+const policeHours = [
+  'Понеділок, середа, п’ятниця: 7:30 – 15:30',
+  'Вівторок: 7:30 – 15:00 (візи)',
+  'Четвер: 7:30 – 14:00 (візи, тимчасовий притулок)',
+]
+const policeNote = 'Якщо ви не говорите словацькою, візьміть із собою когось, хто вам допоможе.'
+const foreignPolice: Record<City, Institution> = {
+  kosice: {
+    name: 'Відділ поліції у справах іноземців, Кошице',
+    details: [
+      { label: 'Адреса', value: ['Trieda SNP 35, 040 01 Košice'] },
+      { label: 'Години прийому', value: policeHours },
+      { label: 'Телефон', value: ['+421 9619 31208'] },
+    ],
+    note: policeNote,
+    mapUrl: links.officeMapKosice,
+  },
+  bratislava: {
+    name: 'Відділ поліції у справах іноземців, Братислава',
+    details: [
+      { label: 'Адреса', value: ['Račianska 62, 812 72 Bratislava'] },
+      { label: 'Години прийому', value: policeHours },
+      { label: 'Телефон', value: ['+421 961 570 635'] },
+    ],
+    note: policeNote,
+    mapUrl: links.officeMapBratislava,
+  },
 }
 
 const healthInsurer: Institution = {
@@ -44,6 +56,7 @@ const waitForDecision = {
 }
 
 export const uk: ContentTranslation = {
+  foreignPolice,
   sectionLabels: {
     lehota: 'Строк',
     postup: 'Кроки',
@@ -71,7 +84,7 @@ export const uk: ContentTranslation = {
           { title: 'Повідомте про втрату й подайте заяву', text: 'У відділі повідомте про втрату документа й подайте заяву на нову посвідку на проживання.' },
           { title: 'Заберіть новий документ', text: 'Коли новий документ буде готовий, ви заберете його у відділі.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Дійсний закордонний паспорт', 'Заповнена заява на видачу посвідки на проживання', 'Квитанція про сплату адміністративного збору'],
         applicationForm: links.applicationForm,
         appointment: true,
@@ -88,7 +101,7 @@ export const uk: ContentTranslation = {
           { title: 'Подайте заяву на продовження', text: 'У відділі поліції у справах іноземців подайте заяву й сплатіть адміністративний збір.' },
           waitForDecision,
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Дійсний закордонний паспорт', 'Довідка зі школи про продовження навчання', 'Підтвердження державного медичного страхування'],
         appointment: true,
       },
@@ -123,7 +136,7 @@ export const uk: ContentTranslation = {
           },
           waitForDecision,
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Дійсний закордонний паспорт', 'Довідка зі школи про перерву в навчанні', 'Квитанція про сплату адміністративного збору'],
         appointment: true,
       },
@@ -139,7 +152,7 @@ export const uk: ContentTranslation = {
           { title: 'Оформіть новий паспорт', text: 'Новий паспорт видає посольство або консульство вашої країни.' },
           { title: 'Повідомте про новий паспорт', text: 'Протягом 5 робочих днів після отримання нового паспорта повідомте про нього у відділі поліції у справах іноземців.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: ['Посвідка на проживання', 'Новий паспорт, коли будете про нього повідомляти'],
         appointment: true,
       },
@@ -179,7 +192,7 @@ export const uk: ContentTranslation = {
           },
           { title: 'Заберіть новий документ', text: 'Коли новий документ буде готовий, ви заберете його у відділі.' },
         ],
-        institution: foreignPoliceBratislava,
+        institution: foreignPolice.kosice,
         documents: [
           'Дійсний закордонний паспорт',
           'Пошкоджена посвідка на проживання',

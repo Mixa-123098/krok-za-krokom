@@ -34,7 +34,7 @@ function validate(draft: SituationDetail): FieldError[] {
     if (!step.title.trim()) errors.push({ fieldId: `ed-krok-${index}`, message: `Zadajte názov kroku ${index + 1}.` })
   })
   if (!draft.steps.length) errors.push({ fieldId: 'ed-pridat-krok', message: 'Pridajte aspoň jeden krok.' })
-  if (!draft.institution.name.trim()) errors.push({ fieldId: 'ed-institucia', message: 'Zadajte názov inštitúcie.' })
+  if (!draft.appointment && !draft.institution.name.trim()) errors.push({ fieldId: 'ed-institucia', message: 'Zadajte názov inštitúcie.' })
   draft.documents.forEach((document, index) => {
     if (!document.trim()) errors.push({ fieldId: `ed-doklad-${index}`, message: `Vyplňte doklad ${index + 1} alebo ho odstráňte.` })
   })
@@ -278,87 +278,97 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
 
           <fieldset id="institucia" className="situation-editor__part">
             <legend><h2>Inštitúcia</h2></legend>
-            <Input
-              id="ed-institucia"
-              label="Názov inštitúcie"
-              required
-              value={draft.institution.name}
-              onChange={(event) => change({ institution: { ...draft.institution, name: event.target.value } })}
-              variant={errorFor('ed-institucia') ? 'error' : 'default'}
-              errorDescription={errorFor('ed-institucia')}
-            />
-            <ul className="situation-editor__items">
-              {draft.institution.details.map((row, index) => {
-                const setRow = (patch: Partial<typeof row>) =>
-                  change({
-                    institution: {
-                      ...draft.institution,
-                      details: draft.institution.details.map((item, i) => (i === index ? { ...item, ...patch } : item)),
-                    },
-                  })
-                return (
-                  <li key={index} className="situation-editor__item">
-                    <Input
-                      id={`ed-udaj-${index}`}
-                      label="Názov údaju"
-                      description="Napríklad: Adresa, Úradné hodiny, Telefón"
-                      value={row.label}
-                      onChange={(event) => setRow({ label: event.target.value })}
-                    />
-                    <Textarea
-                      id={`ed-udaj-hodnota-${index}`}
-                      label="Hodnota"
-                      description="Každý riadok sa zobrazí zvlášť."
-                      maxLength={500}
-                      rows={Math.max(2, row.value.length)}
-                      value={row.value.join('\n')}
-                      onChange={(event) => setRow({ value: event.target.value.split('\n') })}
-                    />
-                    <ItemActions
-                      name={row.label || `údaj ${index + 1}`}
-                      index={index}
-                      count={draft.institution.details.length}
-                      onMove={(offset) =>
-                        change({ institution: { ...draft.institution, details: move(draft.institution.details, index, offset) } })
-                      }
-                      onRemove={() =>
-                        change({
-                          institution: { ...draft.institution, details: draft.institution.details.filter((_, i) => i !== index) },
-                        })
-                      }
-                    />
-                  </li>
-                )
-              })}
-            </ul>
-            <Hint text="Pridá riadok, napríklad telefón alebo e-mail">
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() =>
-                  change({ institution: { ...draft.institution, details: [...draft.institution.details, { label: '', value: [''] }] } })
-                }
-              >
-                <Plus size={20} aria-hidden="true" />
-                Pridať údaj
-              </Button>
-            </Hint>
-            <Input
-              id="ed-poznamka"
-              label="Poznámka pod údajmi"
-              value={draft.institution.note}
-              onChange={(event) => change({ institution: { ...draft.institution, note: event.target.value } })}
-            />
-            <Input
-              id="ed-mapa"
-              type="url"
-              label="Odkaz na mapu"
-              description="Ak je vyplnený, pod adresou sa zobrazí Zobraziť na mape."
-              value={draft.institution.mapUrl ?? ''}
-              onChange={(event) =>
-                change({ institution: { ...draft.institution, mapUrl: event.target.value.trim() || undefined } })
-              }
-            />
+            {draft.appointment ? (
+              <Notice title="Spoločné údaje cudzineckej polície">
+                Postupy s objednaním termínu zobrazujú oddelenie cudzineckej polície podľa mesta, ktoré si návštevník
+                vyberie (Košice alebo Bratislava). Adresy a úradné hodiny sú spoločné pre všetky tieto postupy a menia sa
+                v súbore src/data/foreignPolice.ts.
+              </Notice>
+            ) : (
+              <>
+                <Input
+                  id="ed-institucia"
+                  label="Názov inštitúcie"
+                  required
+                  value={draft.institution.name}
+                  onChange={(event) => change({ institution: { ...draft.institution, name: event.target.value } })}
+                  variant={errorFor('ed-institucia') ? 'error' : 'default'}
+                  errorDescription={errorFor('ed-institucia')}
+                />
+                <ul className="situation-editor__items">
+                  {draft.institution.details.map((row, index) => {
+                    const setRow = (patch: Partial<typeof row>) =>
+                      change({
+                        institution: {
+                          ...draft.institution,
+                          details: draft.institution.details.map((item, i) => (i === index ? { ...item, ...patch } : item)),
+                        },
+                      })
+                    return (
+                      <li key={index} className="situation-editor__item">
+                        <Input
+                          id={`ed-udaj-${index}`}
+                          label="Názov údaju"
+                          description="Napríklad: Adresa, Úradné hodiny, Telefón"
+                          value={row.label}
+                          onChange={(event) => setRow({ label: event.target.value })}
+                        />
+                        <Textarea
+                          id={`ed-udaj-hodnota-${index}`}
+                          label="Hodnota"
+                          description="Každý riadok sa zobrazí zvlášť."
+                          maxLength={500}
+                          rows={Math.max(2, row.value.length)}
+                          value={row.value.join('\n')}
+                          onChange={(event) => setRow({ value: event.target.value.split('\n') })}
+                        />
+                        <ItemActions
+                          name={row.label || `údaj ${index + 1}`}
+                          index={index}
+                          count={draft.institution.details.length}
+                          onMove={(offset) =>
+                            change({ institution: { ...draft.institution, details: move(draft.institution.details, index, offset) } })
+                          }
+                          onRemove={() =>
+                            change({
+                              institution: { ...draft.institution, details: draft.institution.details.filter((_, i) => i !== index) },
+                            })
+                          }
+                        />
+                      </li>
+                    )
+                  })}
+                </ul>
+                <Hint text="Pridá riadok, napríklad telefón alebo e-mail">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() =>
+                      change({ institution: { ...draft.institution, details: [...draft.institution.details, { label: '', value: [''] }] } })
+                    }
+                  >
+                    <Plus size={20} aria-hidden="true" />
+                    Pridať údaj
+                  </Button>
+                </Hint>
+                <Input
+                  id="ed-poznamka"
+                  label="Poznámka pod údajmi"
+                  value={draft.institution.note}
+                  onChange={(event) => change({ institution: { ...draft.institution, note: event.target.value } })}
+                />
+                <Input
+                  id="ed-mapa"
+                  type="url"
+                  label="Odkaz na mapu"
+                  description="Ak je vyplnený, pod adresou sa zobrazí Zobraziť na mape."
+                  value={draft.institution.mapUrl ?? ''}
+                  onChange={(event) =>
+                    change({ institution: { ...draft.institution, mapUrl: event.target.value.trim() || undefined } })
+                  }
+                />
+              </>
+            )}
           </fieldset>
 
           <fieldset id="doklady" className="situation-editor__part">

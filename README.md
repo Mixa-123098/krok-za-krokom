@@ -122,6 +122,7 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
   - obrázky implementovaného prototypu po scenároch (desktop 1280 px, mobil 393 px), správa obsahu, tmavý režim a jazyky,
   - dokumentácia dizajnového systému: použité komponenty ID-SK, vlastné komponenty, farby, typografia, rozmery,
   - implementácia ďalších scenárov: PP04 predĺženie pobytu, PP05 lekár bez poistenia, PP06 prerušenie štúdia, PP07 chatbot nepomohol, PP08 malý chatbot, PP09 nápoveda pri vyhľadávaní,
+  - nové scenáre PP12–PP19 pre funkcie 3. odovzdávky s obrázkami každého kroku: PP12 jazyky, PP13 tmavý režim, PP14 strata pasu cez tému, PP15 len klávesnica, PP16 autor opraví postup, PP17 kontrolór overí postupy, PP18 podpora odpovie študentovi, PP19 registrácia do správy obsahu,
   - druhé testovanie implementovaného prototypu: príprava, úlohy, protokol, SUS a tabuľka na porovnanie s prvým testovaním,
   - výskum zdrojov pre tri chýbajúce postupy.
 - Figma Design, strana „Prototyp (React) – 3. odovzdávka“: https://www.figma.com/design/e4Oh68kBmy2NgC1CMEJEo1?node-id=2075-59327
@@ -147,6 +148,7 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 | Po „Áno“ v chate nápoveda tlačidla „Otvoriť postup“ zakryla názov navrhnutej situácie, aj keď študent klikal myšou | Nápoveda sa pri fokuse ukáže len pri ovládaní klávesnicou; v navrhnutej situácii je pod tlačidlami | Záverečná kontrola prototypu | Overené v prehliadači myšou aj klávesnicou |
 | Sprievodca pre zahraničných študentov bol len v slovenčine; prepínač jazyka nefungoval | Slovenčina, angličtina, ukrajinčina pre rozhranie aj obsah postupov; atribút `lang` stránky sa mení s jazykom | Cieľová skupina: zahraniční študenti | Overené v prehliadači a axe-core vo všetkých troch jazykoch; preklad rodenými hovoriacimi neoverený |
 | Tlačidlo tmavého režimu nefungovalo | Tmavá paleta z odtieňov ID-SK, kontrast textu aspoň 4,5 : 1 | WCAG 2.2 (1.4.3) | Overené axe-core vo svetlom aj tmavom režime |
+| Nápoveda pri „Uložiť poznámku“ sľubovala, že autor uvidí poznámku kontrolóra, ale editor postupu ju neukazoval | Nad formulárom postupu so stavom „Treba aktualizovať“ je poznámka „Kontrolór žiada opraviť“ | Prechod novým scenárom PP16 (autor opraví postup) | Overené automatickým prechodom scenárov PP12–PP19 v prehliadači |
 | Export z Figma Make nepoužíval dizajnový systém dôsledne | Komponenty ID-SK, vlastné komponenty len tam, kde ich ID-SK nemá, na tokenoch ID-SK | ID-SK 3 | Porovnané so snímkami (1280 a 393 px) |
 | Písmo Source Sans 3 sa v exporte nenačítalo | Písmo sa načítava v `index.html` | Implementácia | Overené v prehliadači |
 | Zostava mala 7 MB JS a 7 MB CSS (písma v base64 vložené dvakrát) | Plugin `idsk-slim` vo `vite.config.ts`, bez vlastného Tailwindu; JS rozdelený na časti: aplikácia 95 kB, React 258 kB, ID-SK 216 kB, správa obsahu 33 kB (načíta sa až pri otvorení), CSS spolu 248 kB | Implementácia | Overené zostavením bez upozornení |

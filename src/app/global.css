@@ -48,7 +48,8 @@ h1, h2, h3 { color: var(--text-primary); }
 .app-shell > main:focus { outline: none; }
 .skip-link { position: absolute; z-index: 100; left: var(--spacing-space-4); top: var(--spacing-space-2); padding: var(--spacing-space-2) var(--spacing-space-3); background: var(--surface-default); color: var(--text-link-default); font-weight: var(--fontweight-bold); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
-.page { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding: var(--spacing-space-7) var(--page-padding-inline); }
+/* Horný odstup 60 px, aby nadpis nebol pritlačený k hlavičke s tieňom; na mobile 30 px. */
+.page { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding: var(--spacing-space-9) var(--page-padding-inline) var(--spacing-space-7); }
 .body-small { font-size: var(--body-small-font-size); line-height: var(--body-small-line-height); }
 
 @media (max-width: 760px) {

@@ -1,12 +1,11 @@
 @use '@/shared/styles/breakpoints' as *;
+@use '@/shared/styles/layout' as *;
 
 .theme-page {
-  display: grid;
-  // Ako úvod: blok vo vizuálnom strede – o niečo vyššie ako v geometrickom (spodný odstup je väčší).
-  align-content: center;
+  // Ako úvod: nadpis a zoznam vo vizuálnom strede.
+  @include visual-center;
   justify-items: center;
   gap: var(--spacing-space-5);
-  padding-bottom: calc(var(--spacing-space-7) + 10vh);
 
   // Nadpis stránky (Headline L) je zreteľne väčší ako názvy situácií v zozname (Headline S).
   h1 {
@@ -15,9 +14,6 @@
   }
 
   @include mobile {
-    align-content: start;
     justify-items: stretch;
-    padding-top: var(--spacing-space-6);
-    padding-bottom: var(--spacing-space-6);
   }
 }

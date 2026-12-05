@@ -1,7 +1,8 @@
-// Prihlásenie a registrácia: jeden úzky stĺpec v strede, ako formulár podpory.
+@use '@/shared/styles/layout' as *;
+
+// Prihlásenie a registrácia: jeden úzky stĺpec vo vizuálnom strede.
 .auth-page {
-  display: grid;
-  align-content: start;
+  @include visual-center;
   gap: var(--spacing-space-4);
   max-width: calc(560px + 2 * var(--page-padding-inline));
 

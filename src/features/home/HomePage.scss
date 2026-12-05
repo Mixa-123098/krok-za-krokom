@@ -1,12 +1,9 @@
 @use '@/shared/styles/breakpoints' as *;
+@use '@/shared/styles/layout' as *;
 
-// Úvod podľa SDS: nadpis, vyhľadávanie a témy v strede obrazovky.
-// Blok je vo vizuálnom strede – o niečo vyššie ako v geometrickom (spodný odstup je väčší ako horný).
+// Úvod podľa SDS: nadpis, vyhľadávanie a témy vo vizuálnom strede obrazovky.
 .home-page {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-bottom: calc(var(--spacing-space-7) + 10vh);
+  @include visual-center;
 
   &__center {
     display: grid;
@@ -21,9 +18,6 @@
   }
 
   @include mobile {
-    justify-content: flex-start;
-    padding-bottom: var(--spacing-space-6);
-
     &__center {
       justify-items: stretch;
       gap: var(--spacing-space-4);

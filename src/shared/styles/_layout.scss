@@ -1,0 +1,16 @@
+@use 'breakpoints' as *;
+
+// Krátka stránka (jeden blok) vo vizuálnom strede: o niečo vyššie ako v geometrickom,
+// spodný odstup je väčší o 10 % výšky okna. Horný odstup aspoň 80 px, aby nadpis nebol pritlačený k hlavičke.
+// Na mobile obsah začína hore.
+@mixin visual-center {
+  display: grid;
+  align-content: center;
+  padding-top: var(--spacing-space-10);
+  padding-bottom: calc(var(--spacing-space-10) + 10vh);
+
+  @include mobile {
+    align-content: start;
+    padding-block: var(--spacing-space-6);
+  }
+}

@@ -6,7 +6,8 @@
   justify-items: center;
   gap: var(--spacing-space-5);
 
-  > * {
+  // Plávajúca karta chatbota má vlastnú šírku.
+  > :not(.chat-launcher) {
     width: 100%;
     max-width: 720px;
   }

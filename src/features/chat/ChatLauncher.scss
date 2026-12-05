@@ -1,40 +1,50 @@
 @use '@/shared/styles/breakpoints' as *;
 
+// Plávajúca karta: text a tlačidlo na jednom podklade, aby bolo jasné, že patria k sebe
+// a že chatbot je samostatný pomocník, nie časť obsahu ani pätičky.
 .chat-launcher {
   position: fixed;
   z-index: 12;
   right: var(--spacing-space-10);
-  bottom: var(--spacing-space-7);
+  bottom: calc(var(--spacing-space-7) + var(--chat-lift, 0px));
   display: grid;
-  justify-items: end;
-  gap: var(--spacing-space-1);
+  justify-items: start;
+  gap: var(--spacing-space-2);
+  max-width: 320px;
+  padding: var(--spacing-space-3) var(--spacing-space-4) var(--spacing-space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--corner-radius-rounding-m);
+  background: var(--surface-default);
+  // Rovnaký tieň ako hlavička ID-SK, len otočený: karta sa vznáša nad obsahom.
+  box-shadow: 0 4px 20px -4px #1a1a1a40;
   font-size: var(--fontsize-16);
   line-height: 24px;
 
   p {
-    padding-inline: var(--spacing-space-1);
-    background: var(--surface-canvas);
+    font-weight: var(--fontweight-bold);
   }
 
+  // Na mobile zostáva aj text: samotné tlačidlo nehovorilo, na čo chatbot slúži.
   @include mobile {
     right: var(--spacing-space-4);
-    bottom: var(--spacing-space-4);
-
-    p {
-      display: none;
-    }
+    left: auto;
+    bottom: calc(var(--spacing-space-4) + var(--chat-lift, 0px));
+    gap: var(--spacing-space-1);
+    padding: var(--spacing-space-2) var(--spacing-space-3) var(--spacing-space-3);
+    font-size: var(--fontsize-14);
+    line-height: 20px;
   }
 }
 
-// Miesto pre plávajúce tlačidlo, aby neprekrylo posledný riadok obsahu ani odkazy v pätičke.
+// Miesto pre plávajúcu kartu, aby neprekryla posledný riadok obsahu.
 .app-shell:has(.chat-launcher) {
-  .site-footer {
-    padding-right: 300px;
+  .page {
+    padding-bottom: 160px;
   }
 
   @include mobile {
     .page {
-      padding-bottom: 100px;
+      padding-bottom: 150px;
     }
   }
 }

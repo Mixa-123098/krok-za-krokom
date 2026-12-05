@@ -63,14 +63,14 @@ export function Dialog({ title, open, onClose, placement = 'modal', contentKey, 
       }}
       onKeyDown={closeOnEscape}
     >
-      <header className="dialog__header">
+      <div className="dialog__header">
         <h2 id={titleId} className="dialog__title">{title}</h2>
         <Hint text={t.closeHint}>
           <Button variant="tertiary" iconOnly aria-label={t.close} onClick={onClose}>
             <X size={24} aria-hidden="true" />
           </Button>
         </Hint>
-      </header>
+      </div>
       <div className="dialog__body">{open && children}</div>
     </dialog>
   )

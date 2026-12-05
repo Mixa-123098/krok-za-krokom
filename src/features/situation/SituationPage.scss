@@ -31,7 +31,9 @@
     flex-direction: column;
     align-items: center;
     // --lehota-top meria SituationPage (odstup bloku od začiatku stránky); 190 px je záloha pred zmeraním.
-    min-height: calc(100dvh - var(--lehota-top, 190px) - var(--spacing-space-4));
+    // Blok siaha presne po spodok obrazovky: vidno „Ďalej“, ale nadpis ďalšej sekcie už nie.
+    min-height: calc(100dvh - var(--lehota-top, 190px));
+    padding-bottom: var(--spacing-space-4);
     padding-top: var(--spacing-space-12);
     text-align: center;
   }
@@ -118,6 +120,7 @@
       align-items: flex-start;
       min-height: 0;
       padding-top: 0;
+      padding-bottom: 0;
       text-align: left;
     }
 

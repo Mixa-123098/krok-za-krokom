@@ -48,6 +48,11 @@
       padding: 0;
     }
 
+    // „Úvod“ nie je téma, ale návrat na začiatok: farbou textu sa odlíši od modrých tém.
+    .idsk-website-nav__list-item:first-child .idsk-header-menu-item__label {
+      color: var(--text-primary);
+    }
+
     // Tablet: na menu v strede nie je miesto, ide do druhého riadka.
     @include tablet {
       position: static;

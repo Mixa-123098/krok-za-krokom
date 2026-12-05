@@ -67,9 +67,21 @@ const healthInsurer: Institution = {
 }
 
 /** Zdroje (overené v znení zákona č. 404/2011 Z. z. platnom od 1. 10. 2026). */
+/** Komerčné poistenie: väčšina zahraničných študentov nie je verejne poistená (§ 3 ods. 3 zákona č. 580/2004 Z. z.). */
+const commercialInsurer: Institution = {
+  name: 'Vaša poisťovňa (komerčné poistenie)',
+  details: [
+    { label: 'Asistenčná linka', value: ['Číslo nájdete na karte poistenca alebo v zmluve.', 'Zavolajte, ak neviete, ku ktorému lekárovi ísť.'] },
+    { label: 'Zmluvní lekári', value: ['Zoznam nájdete na webe poisťovne alebo vám ho povedia na asistenčnej linke.'] },
+  ],
+  note: 'Ak máte dočasné útočisko, Všeobecná zdravotná poisťovňa vám uhrádza neodkladnú starostlivosť, liečbu infekčných a chronických ochorení, očkovanie a starostlivosť v tehotenstve.',
+}
+
 const law404 = (paragraph: string): Source => ({ label: `${paragraph} zákona č. 404/2011 Z. z.`, url: links.residenceAct })
 const bookingSource: Source = { label: 'Objednávací systém na OCP (MV SR)', url: links.bookingSystem }
 const formsSource: Source = { label: 'Pobyt cudzinca – tlačivá (MV SR)', url: links.applicationForm }
+const law580 = (paragraph: string): Source => ({ label: `${paragraph} zákona č. 580/2004 Z. z.`, url: links.healthInsuranceAct })
+const micStudents: Source = { label: 'Informácie pre študentov (IOM MIC, 2025)', url: links.micStudents }
 const reportLoss = law404('§ 111 ods. 1 písm. i)')
 const purposeEnded = law404('§ 111 ods. 1 písm. n)')
 
@@ -134,23 +146,34 @@ export const situationDetails: SituationDetail[] = [
   },
   {
     slug: 'lekar-bez-poistenia',
-    title: 'Lekár bez poistenia',
+    title: 'Lekár bez verejného poistenia',
     theme: { name: 'Zdravie', slug: 'zdravie' },
     deadline: {
       urgency: 'high',
       title: 'Poistenie musíte mať do 3 pracovných dní',
-      text: 'od prevzatia dokladu o pobyte',
+      text: 'od prevzatia dokladu o pobyte. Bez poistenia platíte ošetrenie celé sami.',
     },
     steps: [
-      { title: 'Vezmite si kartu poistenca', text: 'Lekár podľa nej overí vaše poistenie.' },
-      { title: 'Povedzte, že ste verejne poistený', text: 'Pri registrácii uveďte poisťovňu.' },
-      { title: 'Zaplaťte len doplatky', text: 'Ošetrenie hradí poisťovňa, vy platíte len doplatky, napríklad za lieky.' },
-      { title: 'Uschovajte si doklady', text: 'Doklady o doplatkoch si ponechajte.' },
+      { title: 'Pri ohrození života volajte 155 alebo 112', text: 'Najprv pomoc, poistenie riešte až potom.' },
+      {
+        title: 'Zistite, či ste verejne poistený',
+        text: 'Verejne poistený ste, ak pracujete s príjmom aspoň vo výške minimálnej mzdy, ste štipendistom vládneho alebo európskeho programu alebo študujete na základe medzinárodnej zmluvy. Vtedy stačí ukázať lekárovi kartu poistenca. Ostatní študenti majú komerčné poistenie.',
+      },
+      { title: 'Nájdite zmluvného lekára', text: 'Zoznam nájdete na webe svojej poisťovne alebo zavolajte na asistenčnú linku.' },
+      {
+        title: 'Ukážte lekárovi kartu poistenca alebo zmluvu',
+        text: 'U zmluvného lekára zvyčajne neplatíte. U iného lekára ošetrenie zaplatíte a poisťovňa vám ho preplatí podľa zmluvy.',
+      },
+      { title: 'Uschovajte si faktúry a lekárske správy', text: 'Bez nich vám poisťovňa ošetrenie nepreplatí. Lehotu na ich poslanie nájdete v zmluve.' },
     ],
-    institution: healthInsurer,
-    documents: ['Platný cestovný pas', 'Zmluva o poistení', 'Doklad o zaplatení poistného'],
+    institution: commercialInsurer,
+    documents: ['Karta poistenca alebo poistná zmluva', 'Cestovný pas alebo doklad o pobyte', 'Peniaze alebo platobná karta, ak lekár nie je zmluvný'],
     appointment: false,
-    sources: { lehota: [law404('§ 111 ods. 1 písm. d)')] },
+    sources: {
+      lehota: [law404('§ 111 ods. 1 písm. d)'), micStudents],
+      postup: [law580('§ 3 ods. 3 písm. a), d) a l)'), micStudents],
+      institucia: [law580('§ 9h ods. 2 a 3 a § 9 ods. 8')],
+    },
   },
   {
     slug: 'prerusenie-studia',

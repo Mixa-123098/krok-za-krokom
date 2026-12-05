@@ -34,7 +34,7 @@ const initialContent: Content = {
   reviews: {
     'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok. Adresa v Bratislave: minv.sk uvádza Račianska 62, slovensko.sk Regrútska 4 – overiť telefonicky.' },
     'predlzenie-pobytu': { status: 'pending', date: '2026-12-05', note: 'Opravené: rozhodnutie do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14 a 16). Overiť zoznam dokladov.' },
-    'lekar-bez-poistenia': { status: 'outdated', date: '2026-12-05', note: 'Kroky sú napísané pre poisteného človeka, nie pre človeka bez poistenia. Lehota 3 pracovné dni súhlasí s § 111 ods. 1 písm. d).' },
+    'lekar-bez-poistenia': { status: 'pending', date: '2026-12-05', note: 'Prepísané pre študenta s komerčným poistením podľa § 3 ods. 3 a § 9h zákona č. 580/2004 a informácií IOM MIC (2025). Lehota súhlasí s § 111 ods. 1 písm. d). Overiť, či zmluvný lekár naozaj neúčtuje nič a ako sa preukazuje cudzinec s dočasným útočiskom.' },
     'prerusenie-studia': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa § 111 ods. 1 písm. n) a § 20 ods. 2. Overiť, či prerušenie štúdia znamená zánik účelu pobytu, či na oznámenie treba termín a kde sa podáva nová žiadosť (§ 31 ods. 7).' },
     'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-05', note: 'Lehoty súhlasia s § 111 ods. 1 písm. g) a i). Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
     'strata-karty-poistenca': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa stránky VšZP. Overiť postup v iných poisťovniach a pri komerčnom poistení.' },

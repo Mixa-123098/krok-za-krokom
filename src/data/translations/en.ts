@@ -45,6 +45,15 @@ const healthInsurer: Institution = {
   note: 'If you do not speak Slovak, bring someone who can help you.',
 }
 
+const commercialInsurer: Institution = {
+  name: 'Your insurance company (commercial insurance)',
+  details: [
+    { label: 'Assistance line', value: ['You will find the number on your insurance card or in your contract.', 'Call it if you do not know which doctor to go to.'] },
+    { label: 'Contracted doctors', value: ['You will find the list on your insurance company’s website, or the assistance line will tell you.'] },
+  ],
+  note: 'If you have temporary protection, the General Health Insurance Company (VšZP) pays for emergency care, treatment of infectious and chronic diseases, vaccination and care during pregnancy.',
+}
+
 const bookAppointment = {
   title: 'Book an appointment',
   text: 'Book an appointment at the Foreign Police department in the online booking system.',
@@ -107,18 +116,29 @@ export const en: ContentTranslation = {
       },
     },
     'lekar-bez-poistenia': {
-      title: 'Doctor without insurance',
-      description: 'You need a doctor but you have no insurance.',
+      title: 'Doctor without public insurance',
+      description: 'You need a doctor and have commercial insurance or none.',
       detail: {
-        deadline: { urgency: 'high', title: 'You must have insurance within 3 working days', text: 'of receiving your residence permit' },
+        deadline: {
+          urgency: 'high',
+          title: 'You must have insurance within 3 working days',
+          text: 'of receiving your residence permit. Without insurance you pay the full cost of treatment yourself.',
+        },
         steps: [
-          { title: 'Take your insurance card', text: 'The doctor will use it to check your insurance.' },
-          { title: 'Say that you have public insurance', text: 'Name your insurance company when you register.' },
-          { title: 'Pay only the co-payments', text: 'Treatment is paid by the insurance company; you only pay co-payments, for example for medicines.' },
-          { title: 'Keep the receipts', text: 'Keep the receipts for your co-payments.' },
+          { title: 'If a life is in danger, call 155 or 112', text: 'Get help first, sort out insurance later.' },
+          {
+            title: 'Find out whether you have public insurance',
+            text: 'You have public insurance if you work and earn at least the minimum wage, hold a scholarship from a Slovak government or EU programme, or study under an international agreement. Then just show the doctor your insurance card. Other students have commercial insurance.',
+          },
+          { title: 'Find a contracted doctor', text: 'You will find the list on your insurance company’s website, or call the assistance line.' },
+          {
+            title: 'Show the doctor your insurance card or contract',
+            text: 'A contracted doctor usually does not charge you. With another doctor you pay for the treatment and the insurance company refunds it under your contract.',
+          },
+          { title: 'Keep the invoices and medical reports', text: 'Without them the insurance company will not refund the treatment. The deadline for sending them is in your contract.' },
         ],
-        institution: healthInsurer,
-        documents: ['Valid passport', 'Insurance contract', 'Proof of payment of the insurance'],
+        institution: commercialInsurer,
+        documents: ['Insurance card or insurance contract', 'Passport or residence permit', 'Cash or a payment card, if the doctor is not contracted'],
         appointment: false,
       },
     },

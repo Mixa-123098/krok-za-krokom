@@ -13,7 +13,7 @@ export const chatTexts = defineTexts({
     questions: {
       document: 'Vyzerá váš stratený doklad takto?',
       stay: 'Chcete zostať na Slovensku aj po skončení platnosti dokladu?',
-      doctor: 'Ste bez zdravotného poistenia?',
+      doctor: 'Potrebujete lekára a nemáte verejné zdravotné poistenie?',
     },
     suggestions: ['Stratil som kartu s fotkou a adresou.', 'Končí sa mi pobyt', 'Potrebujem lekára'],
     suggestionsLabel: 'Navrhnuté správy',
@@ -53,7 +53,7 @@ export const chatTexts = defineTexts({
     questions: {
       document: 'Does your lost document look like this?',
       stay: 'Do you want to stay in Slovakia after your residence permit expires?',
-      doctor: 'Are you without health insurance?',
+      doctor: 'Do you need a doctor and have no public health insurance?',
     },
     suggestions: ['I lost my card with a photo and address.', 'My residence is expiring', 'I need a doctor'],
     suggestionsLabel: 'Suggested messages',
@@ -93,7 +93,7 @@ export const chatTexts = defineTexts({
     questions: {
       document: 'Ваш загублений документ виглядає так?',
       stay: 'Хочете залишитися в Словаччині після закінчення строку дії посвідки?',
-      doctor: 'У вас немає медичного страхування?',
+      doctor: 'Вам потрібен лікар, а державного медичного страхування немає?',
     },
     suggestions: ['Я загубив картку з фото й адресою.', 'Закінчується моє перебування', 'Мені потрібен лікар'],
     suggestionsLabel: 'Запропоновані повідомлення',

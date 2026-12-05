@@ -25,8 +25,8 @@ export const situations: Situation[] = [
     ready: true,
   },
   {
-    title: 'Lekár bez poistenia',
-    description: 'Potrebujete lekára, ale nemáte poistenie.',
+    title: 'Lekár bez verejného poistenia',
+    description: 'Potrebujete lekára a máte komerčné poistenie alebo žiadne.',
     slug: 'lekar-bez-poistenia',
     themes: ['zdravie'],
     ready: true,

@@ -55,6 +55,12 @@
     margin-top: auto;
   }
 
+  // S upozornením na neoverený postup začína blok lehoty hneď hore (zarovnaný s bočným menu),
+  // inak by odstup zhora a upozornenie posunuli lehotu pod prvú obrazovku.
+  &__lehota:has(&__review) {
+    padding-top: 0;
+  }
+
   // Upozornenie na neoverený postup: nad lehotou, zarovnané vľavo ako ostatné upozornenia.
   &__review {
     width: 100%;

@@ -155,6 +155,10 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
         </nav>
 
         <form className="situation-editor__form" onSubmit={submit} noValidate>
+          {/* Poznámka z kontroly „Treba aktualizovať“: autor vidí, čo má opraviť. */}
+          {!saved && review?.status === 'outdated' && review.note && (
+            <Notice title="Kontrolór žiada opraviť">{review.note}</Notice>
+          )}
           {saved && (
             <div ref={savedRef} tabIndex={-1} role="status" className="situation-editor__saved">
               <Notice tone="success" title="Zmeny sú uložené.">

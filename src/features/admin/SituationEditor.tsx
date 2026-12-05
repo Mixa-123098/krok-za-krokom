@@ -8,6 +8,7 @@ import type { SituationDetail, Urgency } from '@/data/situationDetail'
 import { ErrorSummary, type FieldError, Hint, Notice, Tag } from '@/shared/ui'
 import { reviewLabels } from './labels'
 import './SituationEditor.scss'
+import { withBase } from '@/shared/routing'
 
 /** Časti formulára v rovnakom poradí ako na stránke postupu. */
 const parts = [
@@ -113,8 +114,8 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
     <main id="obsah" tabIndex={-1} className="page situation-editor">
       <Breadcrumbs
         items={[
-          { label: 'Správa obsahu', href: '/admin' },
-          { label: 'Postupy', href: '/admin/postupy' },
+          { label: 'Správa obsahu', href: withBase('/admin') },
+          { label: 'Postupy', href: withBase('/admin/postupy') },
           { label: detail.title },
         ]}
       />
@@ -124,7 +125,7 @@ function EditorForm({ detail }: { detail: SituationDetail }) {
           <span className="situation-editor__name">{detail.title}</span>
           {review && <Tag tone={reviewLabels[review.status].tone}>{reviewLabels[review.status].label}</Tag>}
           <Hint text="Ako postup vidia študenti; otvorí sa v novom okne">
-            <a href={`/situacia/${detail.slug}`} target="_blank" rel="noreferrer" className="situation-editor__web">
+            <a href={withBase(`/situacia/${detail.slug}`)} target="_blank" rel="noreferrer" className="situation-editor__web">
               Zobraziť na webe
               <ExternalLink size={18} aria-hidden="true" />
               <span className="sr-only"> (otvorí sa v novom okne)</span>

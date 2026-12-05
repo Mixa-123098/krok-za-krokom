@@ -6,6 +6,7 @@ import { ResultsPage } from '@/features/search'
 import { PreparingPage, SituationPage } from '@/features/situation'
 import { ThemePage } from '@/features/themes'
 import { useLang } from '@/shared/i18n'
+import { stripBase } from '@/shared/routing'
 import { HintProvider } from '@/shared/ui'
 import { MobileTabBar } from './MobileTabBar'
 import { SiteFooter } from './SiteFooter'
@@ -26,7 +27,7 @@ function useInternalLinks() {
     if (url.origin !== window.location.origin) return
     if (url.pathname === window.location.pathname && url.hash) return
     event.preventDefault()
-    navigate(url.pathname + url.search + url.hash)
+    navigate(stripBase(url.pathname) + url.search + url.hash)
   }
 }
 
@@ -87,7 +88,7 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
       <AppLayout />
     </BrowserRouter>
   )

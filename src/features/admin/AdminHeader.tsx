@@ -5,6 +5,7 @@ import { canAccess, isPending, roleLabels, type Section, signOut, useAccounts, u
 import { useContent } from '@/data/contentStore'
 import { Hint, ThemeToggle } from '@/shared/ui'
 import './AdminHeader.scss'
+import { withBase } from '@/shared/routing'
 
 /**
  * Hlavička správy obsahu podľa zaužívaného rozloženia (ID-SK, Bernard 2001):
@@ -26,17 +27,17 @@ export function AdminHeader() {
     { id: 'ucty', label: requests ? `Účty (${requests})` : 'Účty' },
   ]
   const items = [
-    { id: 'prehlad', label: 'Prehľad', href: '/admin', active: pathname === '/admin' },
+    { id: 'prehlad', label: 'Prehľad', href: withBase('/admin'), active: pathname === '/admin' },
     ...sections
       .filter(({ id }) => canAccess(account, id))
-      .map(({ id, label }) => ({ id, label, href: `/admin/${id}`, active: pathname.startsWith(`/admin/${id}`) })),
+      .map(({ id, label }) => ({ id, label, href: withBase(`/admin/${id}`), active: pathname.startsWith(`/admin/${id}`) })),
   ]
 
   return (
     <Header hasNavigation={Boolean(account)} className="admin-header">
       <HeaderMainSection
         logo={<BookOpen size={32} aria-hidden="true" />}
-        logoHref="/admin"
+        logoHref={withBase('/admin')}
         logoAriaLabel="Správa obsahu – prejsť na prehľad"
         orgName="Krok za krokom"
         orgSubtitle="Správa obsahu"

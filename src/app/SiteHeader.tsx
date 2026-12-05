@@ -7,6 +7,7 @@ import { languages, type Lang, setLang, useLang, useTexts } from '@/shared/i18n'
 import { Hint, ThemeToggle } from '@/shared/ui'
 import { appTexts } from './texts'
 import './SiteHeader.scss'
+import { withBase } from '@/shared/routing'
 
 /** Téma, ku ktorej patrí aktuálna stránka (zvýrazní sa v hornom menu). */
 function currentTheme(pathname: string) {
@@ -31,11 +32,11 @@ export function SiteHeader() {
   const t = useTexts(appTexts)
 
   const items = [
-    { id: 'uvod', label: t.home, href: '/', active: onHome },
+    { id: 'uvod', label: t.home, href: withBase('/'), active: onHome },
     ...getThemes(lang).map((theme) => ({
       id: theme.slug,
       label: theme.name,
-      href: `/tema/${theme.slug}`,
+      href: withBase(`/tema/${theme.slug}`),
       active: theme.slug === activeTheme,
     })),
   ]
@@ -45,7 +46,7 @@ export function SiteHeader() {
       <HeaderMainSection
         className="site-header__main"
         logo={<BookOpen size={32} aria-hidden="true" />}
-        logoHref="/"
+        logoHref={withBase('/')}
         logoAriaLabel={t.logoLabel}
         orgName="Krok za krokom"
         showSearch={false}

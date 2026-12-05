@@ -22,6 +22,8 @@ function idskSlim(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages servíruje web v podpriečinku /nazov-repozitara/; lokálne a inde je to koreň.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [idskSlim(), react()],
   resolve: {
     alias: {

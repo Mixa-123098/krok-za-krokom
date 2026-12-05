@@ -8,6 +8,7 @@ import { Hint, Page, Tag } from '@/shared/ui'
 import { formatDate, reviewLabels } from './labels'
 import './AdminTable.scss'
 import './ReviewPage.scss'
+import { withBase } from '@/shared/routing'
 
 /** Najprv to, čo čaká na kontrolu, potom to, čo treba opraviť, nakoniec overené. */
 const groups: ReviewStatus[] = ['pending', 'outdated', 'approved']
@@ -84,7 +85,7 @@ export function ReviewPage() {
                     {review.note && <p className="review-page__note">{review.note}</p>}
                     <p className="review-page__links">
                       <Hint text="Ako postup vidia študenti; otvorí sa v novom okne">
-                        <a href={`/situacia/${situation.slug}`} target="_blank" rel="noreferrer" className="review-page__link">
+                        <a href={withBase(`/situacia/${situation.slug}`)} target="_blank" rel="noreferrer" className="review-page__link">
                           Zobraziť na webe
                           <ExternalLink size={18} aria-hidden="true" />
                           <span className="sr-only"> (otvorí sa v novom okne)</span>

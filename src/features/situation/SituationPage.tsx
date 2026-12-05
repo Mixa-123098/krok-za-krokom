@@ -17,6 +17,7 @@ import { SourceLine } from './SourceLine'
 import { situationTexts } from './texts'
 import { useActiveSection } from './useActiveSection'
 import './SituationPage.scss'
+import { withBase } from '@/shared/routing'
 
 function ExternalLinkText({ href, children }: { href: string; children: string }) {
   const t = useTexts(situationTexts)
@@ -84,8 +85,8 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
         className="situation-page__breadcrumbs"
         aria-label={t.breadcrumbs}
         items={[
-          { label: t.home, href: '/' },
-          { label: situation.theme.name, href: `/tema/${situation.theme.slug}` },
+          { label: t.home, href: withBase('/') },
+          { label: situation.theme.name, href: withBase(`/tema/${situation.theme.slug}`) },
           { label: situation.title },
         ]}
       />

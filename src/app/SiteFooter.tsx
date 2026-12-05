@@ -4,6 +4,7 @@ import { useTexts } from '@/shared/i18n'
 import { Hint } from '@/shared/ui'
 import { appTexts } from './texts'
 import './SiteFooter.scss'
+import { withBase } from '@/shared/routing'
 
 /**
  * Pätička podľa základného variantu ID-SK (Päta): jeden riadok odkazov a pod ním riadok o stránke.
@@ -50,7 +51,7 @@ export function SiteFooter() {
           <li>
             {/* Pre autorov, kontrolórov, podporu a administrátora; študenti ju nepotrebujú, preto je len v pätičke. */}
             <Hint text={t.adminHint} side="top">
-              <a href="/admin">{t.admin}</a>
+              <a href={withBase('/admin')}>{t.admin}</a>
             </Hint>
           </li>
         </ul>

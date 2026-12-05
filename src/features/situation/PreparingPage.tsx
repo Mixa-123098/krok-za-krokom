@@ -7,6 +7,7 @@ import { useLang, useTexts } from '@/shared/i18n'
 import { Notice, Page } from '@/shared/ui'
 import { situationTexts } from './texts'
 import './PreparingPage.scss'
+import { withBase } from '@/shared/routing'
 
 /** Stránka pre situáciu, ktorej postup ešte nie je hotový. */
 export function PreparingPage() {
@@ -23,8 +24,8 @@ export function PreparingPage() {
         collapseMobile
         aria-label={t.breadcrumbs}
         items={[
-          { label: t.home, href: '/' },
-          { label: theme.name, href: `/tema/${theme.slug}` },
+          { label: t.home, href: withBase('/') },
+          { label: theme.name, href: withBase(`/tema/${theme.slug}`) },
           { label: title },
         ]}
       />

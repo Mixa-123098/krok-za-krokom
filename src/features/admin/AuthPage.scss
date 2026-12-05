@@ -1,8 +1,8 @@
 @use '@/shared/styles/layout' as *;
 
-// Prihlásenie a registrácia: jeden úzky stĺpec vo vizuálnom strede.
+// Prihlásenie a registrácia: jeden úzky stĺpec, nadpis na rovnakej línii ako na webe.
 .auth-page {
-  @include visual-center;
+  @include heading-line;
   gap: var(--spacing-space-4);
   max-width: calc(560px + 2 * var(--page-padding-inline));
 

@@ -2,8 +2,8 @@
 @use '@/shared/styles/layout' as *;
 
 .theme-page {
-  // Ako úvod: nadpis a zoznam vo vizuálnom strede.
-  @include visual-center;
+  // Nadpis na rovnakej línii ako na ostatných vnútorných stránkach (pri prepínaní tém neskáče).
+  @include heading-line;
   justify-items: center;
   gap: var(--spacing-space-5);
 

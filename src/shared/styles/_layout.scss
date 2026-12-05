@@ -14,3 +14,15 @@
     padding-block: var(--spacing-space-6);
   }
 }
+
+// Vnútorné stránky (témy, výsledky, prihlásenie, registrácia): nadpis vždy na tej istej línii,
+// 12 % výšky okna pod hlavičkou (aspoň 60 px), nezávisle od dĺžky obsahu – pri prepínaní tém neskáče.
+@mixin heading-line {
+  display: grid;
+  align-content: start;
+  padding-top: max(var(--spacing-space-9), 12vh);
+
+  @include mobile {
+    padding-top: var(--spacing-space-6);
+  }
+}

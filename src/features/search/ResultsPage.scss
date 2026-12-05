@@ -1,7 +1,8 @@
-// Výsledky podľa SDS: vyhľadávanie a zoznam v jednom stĺpci v strede stránky.
+@use '@/shared/styles/layout' as *;
+
+// Výsledky podľa SDS: vyhľadávanie a zoznam v jednom stĺpci v strede stránky; pole na línii nadpisov.
 .results-page {
-  display: grid;
-  align-content: start;
+  @include heading-line;
   justify-items: center;
   gap: var(--spacing-space-5);
 

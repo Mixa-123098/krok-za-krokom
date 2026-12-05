@@ -1,6 +1,6 @@
 import { Breadcrumbs, Button, Checkbox, CheckboxGroup } from '@id-sk/react'
 import { ExternalLink } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
 import { useReview, useSituationDetail } from '@/data/contentStore'
@@ -59,6 +59,20 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
     if (sectionIds.includes(id)) document.getElementById(id)?.scrollIntoView({ block: 'start' })
   }, [sectionIds])
 
+  // Blok lehoty má siahať presne po spodok prvej obrazovky, aby „Ďalej“ bolo vidieť aj pri väčšom písme
+  // alebo priblížení: odstup zhora sa meria, nie odhaduje (pri zmene veľkosti okna aj priblíženia sa prepočíta).
+  const lehotaRef = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const element = lehotaRef.current
+    if (!element) return
+    const measure = () => {
+      element.style.setProperty('--lehota-top', `${element.getBoundingClientRect().top + window.scrollY}px`)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+
   const goToSection = (id: SectionId) => {
     setActive(id)
     document.getElementById(id)?.scrollIntoView({ block: 'start' })
@@ -100,7 +114,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
           <SectionMenu sections={sections} active={active} onSelect={goToSection} />
         </aside>
 
-        <section id="lehota" className="situation-page__lehota" aria-labelledby="lehota-nadpis">
+        <section id="lehota" ref={lehotaRef} className="situation-page__lehota" aria-labelledby="lehota-nadpis">
           <h2 id="lehota-nadpis" className="sr-only" tabIndex={-1}>{sections[0].label}</h2>
           {/* Neoverený alebo neaktuálny postup: upozornenie ešte pred lehotou, ktorá môže byť nesprávna. */}
           {review && review.status !== 'approved' && (

@@ -1,5 +1,5 @@
 import { Button, Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
-import { ArrowLeft, BookOpen } from 'lucide-react'
+import { ArrowLeft, BookOpen, House } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getThemes } from '@/data/localized'
 import { situations } from '@/data/situations'
@@ -87,7 +87,10 @@ export function SiteHeader() {
               </Link>
             </Hint>
             <Hint text={t.homeHint}>
-              <Link className="site-header__mobile-home" to="/">{t.home}</Link>
+              <Link className="site-header__mobile-home" to="/">
+                <House size={20} aria-hidden="true" />
+                {t.home}
+              </Link>
             </Hint>
           </div>
         </>

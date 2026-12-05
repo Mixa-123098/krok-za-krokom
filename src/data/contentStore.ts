@@ -32,13 +32,13 @@ const initialContent: Content = {
   edits: {},
   // Žiadny postup zatiaľ neoveril odborník s oficiálnym znením zákona; poznámky sú z porovnania so zdrojmi 5. 12. 2026.
   reviews: {
-    'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Overiť zoznam dokladov a poplatok. Adresa v Bratislave: minv.sk uvádza Račianska 62, slovensko.sk Regrútska 4 – overiť telefonicky.' },
-    'predlzenie-pobytu': { status: 'pending', date: '2026-12-05', note: 'Opravené: rozhodnutie do 90 dní (§ 33 ods. 8 písm. a), § 34 ods. 14 a 16). Overiť zoznam dokladov.' },
+    'strata-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota § 111 ods. 1 písm. i), vydanie do 30 dní § 73 ods. 1 písm. c), poplatok 29/54 € podľa položky 24 písm. g) zákona č. 145/1995 (znenie 12/2026). Overiť, či sa doklad doručuje na adresu alebo vyzdvihuje. Adresa v Bratislave: minv.sk uvádza Račianska 62, slovensko.sk Regrútska 4 – overiť telefonicky.' },
+    'predlzenie-pobytu': { status: 'pending', date: '2026-12-05', note: 'Doklady podľa § 34 ods. 3 (pri štúdiu sa nedokladá poistenie ani ubytovanie), poplatok 10/39 € podľa položky 24 písm. f), rozhodnutie do 90 dní (§ 33 ods. 8 písm. a)). Overiť polovičný poplatok pri elektronickom podaní (zdroj IOM MIC a EURAXESS, nie zákon).' },
     'lekar-bez-poistenia': { status: 'pending', date: '2026-12-05', note: 'Prepísané pre študenta s komerčným poistením podľa § 3 ods. 3 a § 9h zákona č. 580/2004 a informácií IOM MIC (2025). Lehota súhlasí s § 111 ods. 1 písm. d). Overiť, či zmluvný lekár naozaj neúčtuje nič a ako sa preukazuje cudzinec s dočasným útočiskom.' },
-    'prerusenie-studia': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa § 111 ods. 1 písm. n) a § 20 ods. 2. Overiť, či prerušenie štúdia znamená zánik účelu pobytu, či na oznámenie treba termín a kde sa podáva nová žiadosť (§ 31 ods. 7).' },
+    'prerusenie-studia': { status: 'pending', date: '2026-12-05', note: 'Opravené: po prerušení štúdia nemožno podať žiadosť o iný účel na polícii v SR (§ 31 ods. 7 písm. d)), pobyt sa zruší (§ 36 ods. 1 písm. a)). Overiť, či na oznámenie treba termín a aká lehota na vycestovanie platí po zrušení.' },
     'strata-cestovneho-pasu': { status: 'pending', date: '2026-12-05', note: 'Lehoty súhlasia s § 111 ods. 1 písm. g) a i). Overiť, či sa na ohlásenie straty pasu objednáva termín.' },
     'strata-karty-poistenca': { status: 'pending', date: '2026-12-05', note: 'Opravené podľa stránky VšZP. Overiť postup v iných poisťovniach a pri komerčnom poistení.' },
-    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota súhlasí s § 111 ods. 1 písm. i). Odstránená neoverená lehota vydania 30 dní. Overiť poplatok a fotografiu.' },
+    'poskodenie-dokladu-o-pobyte': { status: 'pending', date: '2026-12-05', note: 'Lehota § 111 ods. 1 písm. i), vydanie do 30 dní § 73 ods. 1 písm. c), poplatok 29/54 € (položka 24 písm. g)). Fotografia sa neprikladá, polícia sníma biometrické údaje (§ 125). Overiť doručenie dokladu.' },
   },
   messages: [
     {

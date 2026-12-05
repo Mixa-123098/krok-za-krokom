@@ -82,6 +82,11 @@ const bookingSource: Source = { label: 'Objednávací systém na OCP (MV SR)', u
 const formsSource: Source = { label: 'Pobyt cudzinca – tlačivá (MV SR)', url: links.applicationForm }
 const law580 = (paragraph: string): Source => ({ label: `${paragraph} zákona č. 580/2004 Z. z.`, url: links.healthInsuranceAct })
 const micStudents: Source = { label: 'Informácie pre študentov (IOM MIC, 2025)', url: links.micStudents }
+const fees145 = (item: string): Source => ({ label: `${item} zákona č. 145/1995 Z. z. o správnych poplatkoch`, url: links.feesAct })
+const micStudy: Source = { label: 'Prechodný pobyt – štúdium (IOM MIC, 2025)', url: links.micStudy }
+const renewalChecklist: Source = { label: 'Obnovenie pobytu na účel štúdia – zoznam dokladov (EURAXESS SAV, 2026)', url: links.renewalChecklist }
+const replacementFee = fees145('Položka 24 písm. g)')
+const newCard = law404('§ 73 ods. 1 písm. c)')
 const reportLoss = law404('§ 111 ods. 1 písm. i)')
 const purposeEnded = law404('§ 111 ods. 1 písm. n)')
 
@@ -115,14 +120,24 @@ export const situationDetails: SituationDetail[] = [
     steps: [
       bookAppointment,
       prepareDocuments,
-      { title: 'Ohláste stratu a podajte žiadosť', text: 'Na oddelení ohláste stratu dokladu a podajte žiadosť o nový doklad o pobyte.' },
-      { title: 'Vyzdvihnite si nový doklad', text: 'Keď bude nový doklad hotový, vyzdvihnete si ho na oddelení.' },
+      {
+        title: 'Ohláste stratu a podajte žiadosť',
+        text: 'Na oddelení ohláste stratu dokladu a podajte žiadosť o nový doklad. Fotografiu a odtlačky prstov vám nasnímajú priamo tam. Poplatok zaplatíte e-kolkom: kúpite ho v automate na oddelení alebo na pošte. Ak ste doklad stratili druhýkrát za dva roky, poplatok je 54 € (do 2 pracovných dní 79 €).',
+      },
+      {
+        title: 'Počkajte na nový doklad',
+        text: 'Polícia ho vydá do 30 dní od podania žiadosti, za vyšší poplatok do 2 pracovných dní. Pri podaní sa opýtajte, či vám ho doručia na adresu, alebo si ho vyzdvihnete.',
+      },
     ],
     institution: foreignPolice,
-    documents: ['Platný cestovný pas', 'Vyplnená žiadosť o vydanie dokladu o pobyte', 'Doklad o zaplatení správneho poplatku'],
+    documents: [
+      'Platný cestovný pas',
+      'Vyplnená žiadosť o vydanie dokladu o pobyte (v slovenčine)',
+      'E-kolok na správny poplatok 29 € (za vydanie do 2 pracovných dní 54 €)',
+    ],
     applicationForm: links.applicationForm,
     appointment: true,
-    sources: { lehota: [reportLoss], doklady: [formsSource], objednanie: [bookingSource] },
+    sources: { lehota: [reportLoss], postup: [newCard, replacementFee], doklady: [formsSource, replacementFee], objednanie: [bookingSource] },
   },
   {
     slug: 'predlzenie-pobytu',
@@ -136,13 +151,28 @@ export const situationDetails: SituationDetail[] = [
     steps: [
       bookAppointment,
       prepareDocuments,
-      { title: 'Podajte žiadosť o predĺženie pobytu', text: 'Na oddelení cudzineckej polície podajte žiadosť a zaplaťte správny poplatok.' },
+      {
+        title: 'Podajte žiadosť o predĺženie pobytu',
+        text: 'Žiadosť podáte na oddelení alebo elektronicky na portáli ministerstva vnútra. Za podanie sa neplatí, platíte len vydanie nového dokladu; pri elektronickom podaní polovicu. Ak vám niektorý doklad chýba, doložte ho do 30 dní.',
+      },
       waitForDecision,
     ],
     institution: foreignPolice,
-    documents: ['Platný cestovný pas', 'Potvrdenie školy o pokračovaní v štúdiu', 'Potvrdenie o verejnom zdravotnom poistení'],
+    documents: [
+      'Platný cestovný pas',
+      'Súčasný doklad o pobyte',
+      'Vyplnená žiadosť o obnovenie prechodného pobytu (v slovenčine)',
+      'Potvrdenie školy o pokračovaní v štúdiu, nie staršie ako 90 dní',
+      'E-kolok 10 € za vydanie dokladu (do 2 pracovných dní 39 €)',
+    ],
+    applicationForm: links.applicationForm,
     appointment: true,
-    sources: { lehota: [law404('§ 34 ods. 2')], postup: [law404('§ 34 ods. 14 a 16')], objednanie: [bookingSource] },
+    sources: {
+      lehota: [law404('§ 34 ods. 2')],
+      postup: [law404('§ 34 ods. 2, 4, 14 a 16'), micStudy],
+      doklady: [law404('§ 34 ods. 3'), fees145('Položka 24 písm. f)'), renewalChecklist],
+      objednanie: [bookingSource],
+    },
   },
   {
     slug: 'lekar-bez-poistenia',
@@ -164,7 +194,10 @@ export const situationDetails: SituationDetail[] = [
         title: 'Ukážte lekárovi kartu poistenca alebo zmluvu',
         text: 'U zmluvného lekára zvyčajne neplatíte. U iného lekára ošetrenie zaplatíte a poisťovňa vám ho preplatí podľa zmluvy.',
       },
-      { title: 'Uschovajte si faktúry a lekárske správy', text: 'Bez nich vám poisťovňa ošetrenie nepreplatí. Lehotu na ich poslanie nájdete v zmluve.' },
+      {
+        title: 'Uschovajte si faktúry a lekárske správy',
+        text: 'Bez nich vám poisťovňa ošetrenie nepreplatí. Lehotu na ich poslanie nájdete v zmluve.',
+      },
     ],
     institution: commercialInsurer,
     documents: ['Karta poistenca alebo poistná zmluva', 'Cestovný pas alebo doklad o pobyte', 'Peniaze alebo platobná karta, ak lekár nie je zmluvný'],
@@ -191,15 +224,26 @@ export const situationDetails: SituationDetail[] = [
         text: 'Na oddelení cudzineckej polície oznámte, že účel vášho pobytu (štúdium) zanikol.',
       },
       {
-        title: 'Ak chcete zostať, podajte novú žiadosť',
-        text: 'Pobyt platí len na jeden účel. Na iný účel, napríklad prácu, podajte novú žiadosť o prechodný pobyt. Termín si objednajte v objednávacom systéme.',
+        title: 'Počítajte so zrušením pobytu',
+        text: 'Keď pominie účel pobytu, polícia prechodný pobyt zruší. Na oddelení sa opýtajte, dokedy môžete na Slovensku zostať.',
       },
-      waitForDecision,
+      {
+        title: 'Pobyt na iný účel si vybavte zo zahraničia',
+        text: 'Kým ste štúdium neukončili, žiadosť o pobyt na iný účel, napríklad prácu, na polícii na Slovensku podať nemôžete. Podáva sa na zastupiteľskom úrade Slovenska v zahraničí. Ak ste štúdium riadne ukončili, môžete na polícii požiadať o pobyt na iný účel alebo o predĺženie pobytu na 9 mesiacov na hľadanie práce.',
+      },
     ],
     institution: foreignPolice,
-    documents: ['Platný cestovný pas', 'Potvrdenie školy o prerušení štúdia', 'Doklad o zaplatení správneho poplatku'],
+    documents: [
+      'Platný cestovný pas',
+      'Doklad o pobyte',
+      'Potvrdenie školy o prerušení štúdia',
+    ],
     appointment: true,
-    sources: { lehota: [purposeEnded], postup: [purposeEnded, law404('§ 20 ods. 2'), law404('§ 33 ods. 8 a 12')], objednanie: [bookingSource] },
+    sources: {
+      lehota: [purposeEnded],
+      postup: [purposeEnded, law404('§ 36 ods. 1 písm. a)'), law404('§ 31 ods. 7 písm. d)'), micStudy],
+      objednanie: [bookingSource],
+    },
   },
   {
     slug: 'strata-cestovneho-pasu',
@@ -214,7 +258,10 @@ export const situationDetails: SituationDetail[] = [
       bookAppointment,
       { title: 'Ohláste stratu pasu', text: 'Na oddelení cudzineckej polície ohláste stratu alebo krádež pasu.' },
       { title: 'Požiadajte o nový pas', text: 'Nový pas vydáva veľvyslanectvo alebo konzulát vašej krajiny.' },
-      { title: 'Nahláste nový pas', text: 'Do 5 pracovných dní od vydania nového pasu to nahláste na oddelení cudzineckej polície.' },
+      {
+        title: 'Nahláste nový pas',
+        text: 'Do 5 pracovných dní od vydania nového pasu to nahláste na oddelení cudzineckej polície.',
+      },
     ],
     institution: foreignPolice,
     documents: ['Doklad o pobyte', 'Nový cestovný pas, keď ho budete nahlasovať'],
@@ -235,7 +282,10 @@ export const situationDetails: SituationDetail[] = [
         title: 'Nahláste stratu poisťovni',
         text: 'Pri verejnom poistení cez elektronickú pobočku, aplikáciu alebo na pobočke. Pri komerčnom poistení tomu, kto vám poistenie predal.',
       },
-      { title: 'Požiadajte o novú kartu', text: 'Všeobecná zdravotná poisťovňa vydá nový preukaz najneskôr do 30 dní. Iné poisťovne majú vlastné lehoty.' },
+      {
+        title: 'Požiadajte o novú kartu',
+        text: 'Všeobecná zdravotná poisťovňa vydá nový preukaz najneskôr do 30 dní. Iné poisťovne majú vlastné lehoty.',
+      },
       {
         title: 'Kým karta nepríde, požiadajte o náhradný certifikát',
         text: 'Vo Všeobecnej zdravotnej poisťovni ho dostanete hneď na ktorejkoľvek pobočke. Platí 3 mesiace.',
@@ -260,21 +310,23 @@ export const situationDetails: SituationDetail[] = [
       prepareDocuments,
       {
         title: 'Ohláste poškodenie a podajte žiadosť',
-        text: 'Na oddelení ohláste poškodenie, odovzdajte poškodený doklad a podajte žiadosť o nový doklad o pobyte.',
+        text: 'Na oddelení ohláste poškodenie, odovzdajte poškodený doklad a podajte žiadosť o nový. Fotografiu a odtlačky prstov vám nasnímajú priamo tam. Poplatok zaplatíte e-kolkom: kúpite ho v automate na oddelení alebo na pošte.',
       },
-      { title: 'Vyzdvihnite si nový doklad', text: 'Keď bude nový doklad hotový, vyzdvihnete si ho na oddelení.' },
+      {
+        title: 'Počkajte na nový doklad',
+        text: 'Polícia ho vydá do 30 dní od podania žiadosti, za vyšší poplatok do 2 pracovných dní. Pri podaní sa opýtajte, či vám ho doručia na adresu, alebo si ho vyzdvihnete.',
+      },
     ],
     institution: foreignPolice,
     documents: [
       'Platný cestovný pas',
       'Poškodený doklad o pobyte',
-      'Vyplnená žiadosť o vydanie dokladu o pobyte',
-      'Jedna farebná fotografia 3 × 3,5 cm',
-      'Doklad o zaplatení správneho poplatku',
+      'Vyplnená žiadosť o vydanie dokladu o pobyte (v slovenčine)',
+      'E-kolok na správny poplatok 29 € (za vydanie do 2 pracovných dní 54 €)',
     ],
     applicationForm: links.applicationForm,
     appointment: true,
-    sources: { lehota: [reportLoss], doklady: [formsSource], objednanie: [bookingSource] },
+    sources: { lehota: [reportLoss], postup: [newCard, replacementFee], doklady: [formsSource, replacementFee], objednanie: [bookingSource] },
   },
 ]
 

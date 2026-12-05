@@ -18,6 +18,12 @@
     color: var(--text-success-strong);
   }
 
+  &--error {
+    border-left-color: var(--border-error);
+    background: var(--surface-error);
+    color: var(--text-error-strong);
+  }
+
   &__title {
     font-weight: var(--fontweight-bold);
   }

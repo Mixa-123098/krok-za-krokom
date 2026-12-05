@@ -5,7 +5,7 @@ import { demoAccounts, demoPassword, type Role, signIn } from '@/data/accountSto
 import { ErrorSummary, type FieldError, Hint, Notice, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
-const demoLabels: Record<Role, string> = { author: 'Autor', reviewer: 'Kontrolór', support: 'Podpora' }
+const demoLabels: Record<Role, string> = { admin: 'Administrátor', author: 'Autor', reviewer: 'Kontrolór', support: 'Podpora' }
 
 /** Prihlásenie do správy obsahu; po prihlásení presmeruje AdminApp na pôvodne otvorenú stránku. */
 export function SignInPage() {
@@ -24,10 +24,17 @@ export function SignInPage() {
     if (!password) found.push({ fieldId: 'prihlasenie-heslo', message: 'Zadajte heslo.' })
     if (!found.length) {
       setBusy(true)
-      const ok = await signIn(email, password)
+      const result = await signIn(email, password)
       setBusy(false)
-      if (ok) return
-      found.push({ fieldId: 'prihlasenie-heslo', message: 'E-mail alebo heslo nie je správne.' })
+      if (result === 'ok') return
+      found.push({
+        fieldId: result === 'wrong' ? 'prihlasenie-heslo' : 'prihlasenie-email',
+        message: {
+          pending: 'Váš účet ešte nepotvrdil administrátor. Skúste to znova neskôr.',
+          blocked: 'Váš účet je zablokovaný. Obráťte sa na administrátora.',
+          wrong: 'E-mail alebo heslo nie je správne.',
+        }[result],
+      })
     }
     setErrors(found)
     setAttempts((count) => count + 1)
@@ -36,9 +43,9 @@ export function SignInPage() {
   return (
     <Page title="Prihlásenie – Správa obsahu" className="auth-page">
       <h1>Prihlásenie</h1>
-      <p className="auth-page__lead">Správa obsahu je pre autorov, kontrolórov a podporu.</p>
+      <p className="auth-page__lead">Správa obsahu je pre administrátora, autorov, kontrolórov a podporu.</p>
       <Notice title="Ukážkové účty">
-        Každá úloha vidí len svoju časť správy obsahu.
+        Každá úloha vidí len svoju časť správy obsahu, administrátor vidí všetko.
         {demoAccounts.map((demo) => (
           <span key={demo.email} className="auth-page__demo">
             {demoLabels[demo.role]}: {demo.email}
@@ -74,8 +81,8 @@ export function SignInPage() {
       </form>
 
       <p>
-        Nemáte účet? <Hint text="Účet sa uloží len v tomto prehliadači">
-          <Link to="/admin/registracia" className="auth-page__link">Zaregistrujte sa</Link>
+        Nemáte účet? <Hint text="Účet potvrdí administrátor">
+          <Link to="/admin/registracia" className="auth-page__link">Požiadajte o účet</Link>
         </Hint>
       </p>
     </Page>

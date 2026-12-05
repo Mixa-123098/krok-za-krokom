@@ -30,15 +30,16 @@ Pôvodný stav obnovíte vymazaním údajov stránky v prehliadači.
 ### Správa obsahu
 
 Odkaz „Správa obsahu“ je v pätičke, adresa http://localhost:5173/admin.
-Každá úloha vidí len svoju časť. Ukážkové účty majú heslo `krokzakrokom`:
+Každá úloha vidí len svoju časť, administrátor vidí všetko. Ukážkové účty majú heslo `krokzakrokom`:
 
 | Účet | Úloha | Čo vidí |
 | --- | --- | --- |
+| admin@krokzakrokom.sk | Administrátor | Všetky časti a navyše Účty: potvrdenie žiadostí, úprava, zablokovanie a odstránenie účtov, nový účet |
 | autor@krokzakrokom.sk | Autor obsahu | Postupy: úprava lehoty, krokov, inštitúcie a dokladov |
 | kontrolor@krokzakrokom.sk | Kontrolór správnosti a aktuálnosti | Kontrola: overenie postupov alebo poznámka „Treba aktualizovať“ |
 | podpora@krokzakrokom.sk | Podpora | Správy, ktoré študenti poslali cez formulár podpory |
 
-Nový účet sa dá vytvoriť cez registráciu; heslo sa ukladá ako odtlačok SHA-256, nie ako text.
+O účet sa dá požiadať cez registráciu; prihlásiť sa dá až po potvrdení administrátorom. Heslo sa ukladá ako odtlačok SHA-256, nie ako text.
 
 ### Štruktúra kódu
 
@@ -152,6 +153,8 @@ Podľa [pravidiel predmetu](https://kurzy.kpi.fei.tuke.sk/ux/ai.html).
 | Úvod v hornom menu vyzeral ako jedna z tém; tmavá farba textu, ktorú som skúsil najprv, vybočovala z menu ID-SK | Úvod má rovnakú modrú ako témy, ikonu domčeka a za ním zvislý oddeľovač; na mobile domček pri odkaze Úvod | NN/g (odkaz Domov, ikony), WCAG 2.2 (1.4.1), ID-SK 3; výskum vo FigJame | Bez nálezov axe-core (svetlý aj tmavý režim, 1280, 900 a 393 px); v 2. testovaní sledovať návrat na úvod |
 | Nadpis stránky témy mal takmer rovnakú veľkosť ako názvy situácií; obsah bol nízko a nadpis pôsobil pritlačený k hlavičke s tieňom | Nadpis témy Headline L; úvod vo vizuálnom strede; na vnútorných stránkach (témy, výsledky, prihlásenie, registrácia) je nadpis vždy na tej istej línii, 7 % výšky okna pod hlavičkou (aspoň 60 px), takže pri prepínaní tém neskáče | Vizuálna hierarchia, rovnaké pravidlo ako na úvode | Overené v prehliadači (1920, 1280 a 393 px), preklopené do Figma Design |
 | Nápoveda pri „Uložiť poznámku“ sľubovala, že autor uvidí poznámku kontrolóra, ale editor postupu ju neukazoval | Nad formulárom postupu so stavom „Treba aktualizovať“ je poznámka „Kontrolór žiada opraviť“ | Prechod novým scenárom PP16 (autor opraví postup) | Overené automatickým prechodom scenárov PP12–PP19 v prehliadači |
+| Ktokoľvek si mohol vytvoriť účet, sám si vybrať úlohu a hneď meniť obsah webu | Úloha Administrátor s prístupom ku všetkému; žiadosť z registrácie čaká na potvrdenie a administrátor pred potvrdením môže zmeniť úlohu; každý účet môže upraviť (meno, e-mail, úloha, nové heslo), zablokovať alebo po potvrdení odstrániť a vie vytvoriť nový účet | Kontrola prototypu | Overené v prehliadači (1280 a 393 px), axe bez chýb |
+| V chate sa pri dlhšom rozhovore posúvalo preč aj pole na písanie | Posúvajú sa len správy, pole na písanie je vždy dole v okne | Kontrola prototypu | Overené v prehliadači (1280 a 393 px) |
 | Export z Figma Make nepoužíval dizajnový systém dôsledne | Komponenty ID-SK, vlastné komponenty len tam, kde ich ID-SK nemá, na tokenoch ID-SK | ID-SK 3 | Porovnané so snímkami (1280 a 393 px) |
 | Písmo Source Sans 3 sa v exporte nenačítalo | Písmo sa načítava v `index.html` | Implementácia | Overené v prehliadači |
 | Zostava mala 7 MB JS a 7 MB CSS (písma v base64 vložené dvakrát) | Plugin `idsk-slim` vo `vite.config.ts`, bez vlastného Tailwindu; JS rozdelený na časti: aplikácia 95 kB, React 258 kB, ID-SK 216 kB, správa obsahu 33 kB (načíta sa až pri otvorení), CSS spolu 248 kB | Implementácia | Overené zostavením bez upozornení |

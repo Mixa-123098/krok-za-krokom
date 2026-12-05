@@ -464,7 +464,7 @@ function ItemActions({ name, index, count, onMove, onRemove }: ItemActionsProps)
         </Button>
       </Hint>
       <Hint text="Odstrániť; zmena platí až po uložení">
-        <Button type="button" variant="tertiary" size="sm" onClick={onRemove}>
+        <Button type="button" variant="tertiary" size="sm" className="danger-action" onClick={onRemove}>
           <Trash2 size={18} aria-hidden="true" />
           Odstrániť<span className="sr-only">: {name}</span>
         </Button>

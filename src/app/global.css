@@ -43,6 +43,15 @@ h1, h2, h3 { color: var(--text-primary); }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Nebezpečné akcie (odstrániť, zamietnuť) červenou farbou chyby ID-SK, aby sa odlíšili od bežných.
+   Pridáva sa k tlačidlu ID-SK: secondary/tertiary → červený text a rámik, danger-action--filled → červená výplň. */
+.danger-action.danger-action:not(:disabled) { color: var(--text-error); border-color: var(--border-error); }
+.danger-action.danger-action:not(:disabled):hover { background: var(--surface-error); color: var(--text-error); }
+.danger-action--filled.danger-action--filled:not(:disabled) { background: var(--text-error); border-color: var(--text-error); color: var(--surface-default); }
+.danger-action--filled.danger-action--filled:not(:disabled):hover { background: color-mix(in srgb, var(--text-error) 80%, black); color: var(--surface-default); }
+/* Tmavý režim: červená je svetlá, preto tmavý text (kontrast aspoň 4,5 : 1). */
+[data-theme='dark'] .danger-action--filled.danger-action--filled:not(:disabled) { color: #1a1a1a; }
+[data-theme='dark'] .danger-action--filled.danger-action--filled:not(:disabled):hover { background: color-mix(in srgb, var(--text-error) 85%, white); color: #1a1a1a; }
 .app-shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface-canvas); }
 .app-shell > main { flex: 1; }
 .app-shell > main:focus { outline: none; }

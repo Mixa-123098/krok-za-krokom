@@ -1,8 +1,8 @@
 import { Button, Input, Radio, RadioGroup } from '@id-sk/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { accountExists, register, type Role, roleLabels } from '@/data/accountStore'
-import { ErrorSummary, type FieldError, Hint, Page, PasswordInput } from '@/shared/ui'
+import { accountExists, register, requestableRoles, type Role, roleLabels } from '@/data/accountStore'
+import { ErrorSummary, type FieldError, Hint, Notice, Page, PasswordInput } from '@/shared/ui'
 import './AuthPage.scss'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -10,6 +10,7 @@ const minPasswordLength = 8
 
 /** Čo ktorá úloha v správe obsahu robí (skupiny používateľov z 1. odovzdávky). */
 const roleHints: Record<Role, string> = {
+  admin: 'Spravujete účty a máte prístup ku všetkému.',
   author: 'Píšete a upravujete postupy.',
   reviewer: 'Overujete, či sú postupy správne a aktuálne.',
   support: 'Odpovedáte na správy študentov.',
@@ -32,12 +33,16 @@ function validate(form: Form): FieldError[] {
   return errors
 }
 
-/** Registrácia lokálneho účtu; po vytvorení je používateľ hneď prihlásený. */
+/**
+ * Žiadosť o účet: človek vyplní údaje a vyberie úlohu, účet potom potvrdí administrátor
+ * (inak by si ktokoľvek mohol vytvoriť účet a meniť obsah webu).
+ */
 export function RegisterPage() {
   const [form, setForm] = useState<Form>({ name: '', email: '', role: '', password: '', confirm: '' })
   const [errors, setErrors] = useState<FieldError[]>([])
   const [attempts, setAttempts] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
 
   const errorFor = (fieldId: string) => errors.find((error) => error.fieldId === fieldId)?.message
   const set = (patch: Partial<Form>) => setForm((current) => ({ ...current, ...patch }))
@@ -51,12 +56,27 @@ export function RegisterPage() {
     setBusy(true)
     await register(form.name, form.email, form.role, form.password)
     setBusy(false)
+    setSent(true)
+  }
+
+  if (sent) {
+    return (
+      <Page title="Žiadosť o účet odoslaná – Správa obsahu" className="auth-page">
+        <h1>Žiadosť o účet sme odoslali</h1>
+        <Notice title="Účet čaká na potvrdenie" tone="success">
+          Administrátor skontroluje vašu žiadosť a potvrdí účet. Potom sa prihlásite e-mailom {form.email.trim()} a svojím heslom.
+        </Notice>
+        <p>
+          <Link to="/admin/prihlasenie" className="auth-page__link">Prejsť na prihlásenie</Link>
+        </p>
+      </Page>
+    )
   }
 
   return (
     <Page title="Registrácia – Správa obsahu" className="auth-page">
       <h1>Registrácia</h1>
-      <p className="auth-page__lead">Vytvorte si účet do správy obsahu. Účet sa uloží len v tomto prehliadači.</p>
+      <p className="auth-page__lead">Požiadajte o účet do správy obsahu. Účet potvrdí administrátor. Údaje sa uložia len v tomto prehliadači.</p>
 
       <form className="auth-page__form" onSubmit={submit} noValidate>
         {errors.length > 0 && <ErrorSummary errors={errors} focusKey={attempts} />}
@@ -82,7 +102,7 @@ export function RegisterPage() {
           errorDescription={errorFor('reg-email')}
         />
         <RadioGroup legend="Vaša úloha" required errorMessage={errorFor('reg-uloha-author')}>
-          {(Object.keys(roleLabels) as Role[]).map((role) => (
+          {requestableRoles.map((role) => (
             <Radio
               key={role}
               id={`reg-uloha-${role}`}
@@ -115,8 +135,8 @@ export function RegisterPage() {
           variant={errorFor('reg-heslo-znova') ? 'error' : 'default'}
           errorDescription={errorFor('reg-heslo-znova')}
         />
-        <Hint text="Po vytvorení účtu vás rovno prihlásime">
-          <Button type="submit" disabled={busy}>Vytvoriť účet</Button>
+        <Hint text="Administrátor potom účet potvrdí">
+          <Button type="submit" disabled={busy}>Požiadať o účet</Button>
         </Hint>
       </form>
 

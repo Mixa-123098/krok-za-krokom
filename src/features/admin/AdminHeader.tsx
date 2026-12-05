@@ -1,7 +1,7 @@
 import { Button, Header, HeaderMainSection, WebsiteNavigation } from '@id-sk/react'
 import { BookOpen, CircleUser, Globe } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { canAccess, roleLabels, type Section, signOut, useCurrentAccount } from '@/data/accountStore'
+import { canAccess, isPending, roleLabels, type Section, signOut, useAccounts, useCurrentAccount } from '@/data/accountStore'
 import { useContent } from '@/data/contentStore'
 import { Hint, ThemeToggle } from '@/shared/ui'
 import './AdminHeader.scss'
@@ -17,11 +17,13 @@ export function AdminHeader() {
   const content = useContent()
   const pending = Object.values(content.reviews).filter((review) => review.status !== 'approved').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
+  const requests = useAccounts().filter(isPending).length
 
   const sections: { id: Section; label: string }[] = [
     { id: 'postupy', label: 'Postupy' },
     { id: 'kontrola', label: pending ? `Kontrola (${pending})` : 'Kontrola' },
     { id: 'spravy', label: newMessages ? `Správy (${newMessages})` : 'Správy' },
+    { id: 'ucty', label: requests ? `Účty (${requests})` : 'Účty' },
   ]
   const items = [
     { id: 'prehlad', label: 'Prehľad', href: '/admin', active: pathname === '/admin' },

@@ -1,7 +1,7 @@
-import { ClipboardCheck, FileText, Mail } from 'lucide-react'
+import { ClipboardCheck, FileText, Mail, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { canAccess, roleLabels, type Section, useCurrentAccount } from '@/data/accountStore'
+import { canAccess, isPending, roleLabels, type Section, useAccounts, useCurrentAccount } from '@/data/accountStore'
 import { getSituations, useContent } from '@/data/contentStore'
 import { Hint, Page, Tag } from '@/shared/ui'
 import { plural } from './labels'
@@ -20,6 +20,7 @@ export function AdminOverview() {
   const pending = reviews.filter((review) => review.status === 'pending').length
   const outdated = reviews.filter((review) => review.status === 'outdated').length
   const newMessages = content.messages.filter((message) => message.status === 'new').length
+  const requests = useAccounts().filter(isPending).length
 
   const cards: { section: Section; icon: typeof FileText; title: string; href: string; status: ReactNode; hint: string; text: string }[] = [
     {
@@ -58,6 +59,19 @@ export function AdminOverview() {
       ),
       hint: 'Správy od študentov z formulára podpory',
       text: 'Správy, ktoré študenti poslali cez formulár podpory. Odpovedzte e-mailom do 2 pracovných dní.',
+    },
+    {
+      section: 'ucty',
+      icon: Users,
+      title: 'Účty',
+      href: '/admin/ucty',
+      status: requests ? (
+        <Tag tone="warning">{plural(requests, 'žiadosť čaká', 'žiadosti čakajú', 'žiadostí čaká')}</Tag>
+      ) : (
+        <Tag tone="neutral">Žiadne nové žiadosti</Tag>
+      ),
+      hint: 'Žiadosti o účet, úlohy a nové účty',
+      text: 'Potvrďte žiadosti o účet z registrácie, zmeňte úlohu alebo vytvorte účet pre nového kolegu.',
     },
   ]
 

@@ -1,0 +1,66 @@
+.accounts-page {
+  &__section {
+    display: grid;
+    gap: var(--spacing-space-2);
+    margin-top: var(--spacing-space-5);
+    max-width: 960px;
+
+    h2 {
+      font-size: var(--headline-s-font-size);
+      line-height: 28px;
+    }
+  }
+
+  &__role {
+    min-width: 220px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-2);
+  }
+
+  &__empty {
+    color: var(--text-secondary);
+  }
+
+  &__form {
+    display: grid;
+    gap: var(--spacing-space-4);
+    max-width: 560px;
+
+    > button {
+      justify-self: start;
+    }
+  }
+}
+
+// Meno a e-mail pod sebou.
+.accounts-page .admin-table td > strong,
+.accounts-page .admin-table__secondary {
+  display: block;
+}
+
+// Okno úpravy účtu.
+.account-editor {
+  display: grid;
+  gap: var(--spacing-space-4);
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-space-2);
+  }
+
+  &__danger {
+    display: grid;
+    gap: var(--spacing-space-3);
+    padding-top: var(--spacing-space-4);
+    border-top: 1px solid var(--border-divider);
+
+    > :not(.notice, .account-editor__actions) {
+      justify-self: start;
+    }
+  }
+}

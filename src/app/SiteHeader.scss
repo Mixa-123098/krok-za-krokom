@@ -98,6 +98,11 @@
       gap: var(--spacing-space-2);
     }
 
+    // Nižšia hlavička: menšie odsadenie hore a dole, tlačidlo režimu ostáva 48 px (pohodlné na prst).
+    &__main {
+      padding-block: var(--spacing-space-2);
+    }
+
     // Mobil: hore logo, jazyk a tmavý režim na každej stránke (ako na úvode); Späť, Úvod a Chatbot
     // sú v spodnej lište v dosahu palca. Menu tém sa nezobrazuje.
     &__nav {

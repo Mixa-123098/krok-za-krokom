@@ -1,4 +1,5 @@
 @use '@/shared/styles/breakpoints' as *;
+@use '@/shared/styles/a11y' as *;
 
 // Rozloženie podľa SDS: vľavo pevné bočné menu (lehota + sekcie), vpravo sekcie v strede stĺpca.
 .situation-page {
@@ -13,6 +14,15 @@
 
   &__breadcrumbs {
     margin-bottom: var(--spacing-space-7);
+  }
+
+  // Desktop a tablet: kde ste, ukazujú omrvinky; nadpis len pre čítačky obrazovky.
+  &__back {
+    display: none;
+  }
+
+  &__title {
+    @include visually-hidden;
   }
 
   &__columns {
@@ -144,9 +154,37 @@
     }
   }
 
+  // Mobil: odkaz na tému, nadpis situácie, potom lehota oddelená väčším odstupom zhora aj zdola (40 px), aby ju nikto neprehliadol.
   @include mobile {
     &__breadcrumbs {
       display: none;
+    }
+
+    &__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-space-1);
+      min-height: 44px;
+      margin-left: calc(-1 * var(--spacing-space-1));
+      color: var(--text-link-default);
+      font-size: var(--body-font-size);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+
+    &__title {
+      @include visually-shown;
+      margin-bottom: var(--spacing-space-7);
+      font-size: 28px;
+      line-height: 36px;
+    }
+
+    &__columns {
+      row-gap: var(--spacing-space-7);
     }
 
     &__deadline {

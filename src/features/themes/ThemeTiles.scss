@@ -1,15 +1,10 @@
 @use '@/shared/styles/breakpoints' as *;
+@use '@/shared/styles/a11y' as *;
 
 .theme-tiles {
-  // Desktop: nadpis len pre čítačky obrazovky (rovnako ako .sr-only).
+  // Desktop: nadpis len pre čítačky obrazovky.
   &__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    @include visually-hidden;
   }
 
   ul {
@@ -47,13 +42,8 @@
     width: 100%;
 
     &__title {
-      position: static;
-      width: auto;
-      height: auto;
-      margin: 0 0 var(--spacing-space-2);
-      overflow: visible;
-      clip: auto;
-      white-space: normal;
+      @include visually-shown;
+      margin-bottom: var(--spacing-space-2);
     }
 
     // Svetlý režim: zoznam ako karta s jemným tieňom namiesto rámčeka.

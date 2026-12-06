@@ -1,7 +1,7 @@
 import { Breadcrumbs, Button, Checkbox, CheckboxGroup } from '@id-sk/react'
-import { ExternalLink } from 'lucide-react'
+import { ChevronLeft, ExternalLink } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { links } from '@/data/links'
 import { useReview, useSituationDetail } from '@/data/contentStore'
 import { cities, foreignPoliceSource, setCity, useCity } from '@/data/foreignPolice'
@@ -111,7 +111,12 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
           { label: situation.title },
         ]}
       />
-      <h1 className="sr-only">{situation.title}</h1>
+      {/* Mobil: namiesto omrviniek odkaz o úroveň vyššie (na tému) a viditeľný nadpis situácie. */}
+      <Link className="situation-page__back" to={`/tema/${situation.theme.slug}`}>
+        <ChevronLeft size={20} aria-hidden="true" />
+        <span>{situation.theme.name}</span>
+      </Link>
+      <h1 className="situation-page__title">{situation.title}</h1>
 
       <div className="situation-page__columns">
         <aside className="situation-page__sidebar">

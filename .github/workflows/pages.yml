@@ -25,11 +25,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Absolútna adresa webu pre náhľady odkazov (og:url, og:image); doména GitHub Pages je malými písmenami.
+      - run: echo "SITE_URL=https://${OWNER,,}.github.io/${REPO}/" >> "$GITHUB_ENV"
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+      # Zostavenie vytvorí aj index.html pre každú stránku (kód 200 pri priamom odkaze) a 404.html (vite.config.ts).
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Priamy odkaz (napr. /situacia/...) GitHub Pages nepozná: 404.html je kópia aplikácie a cestu vyrieši router.
-      - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

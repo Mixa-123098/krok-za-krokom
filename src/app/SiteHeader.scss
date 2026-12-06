@@ -87,10 +87,6 @@
     }
   }
 
-  &__mobile-bar {
-    display: none;
-  }
-
   @include mobile {
     // ID-SK pod 520 px nahrádza ovládanie tlačidlom Menu; SDS ho nemá (na úvode jazyk a tmavý režim).
     .idsk-header-main__menu-btn {
@@ -102,30 +98,10 @@
       gap: var(--spacing-space-2);
     }
 
-    // Mobil: hore len logo; Späť, Úvod a Chatbot sú v spodnej lište v dosahu palca. Menu tém sa nezobrazuje.
-    &:not(&--home) &__main,
+    // Mobil: hore logo, jazyk a tmavý režim na každej stránke (ako na úvode); Späť, Úvod a Chatbot
+    // sú v spodnej lište v dosahu palca. Menu tém sa nezobrazuje.
     &__nav {
       display: none;
-    }
-
-    &__mobile-bar {
-      display: flex;
-      justify-content: center;
-      padding: var(--spacing-space-3) var(--page-padding-inline);
-    }
-
-    &__mobile-logo {
-      display: inline-flex;
-      justify-self: center;
-      align-items: center;
-      gap: var(--spacing-space-1);
-      color: var(--text-link-default);
-      font-weight: var(--fontweight-bold);
-      text-decoration: none;
-
-      &:hover span {
-        text-decoration: underline;
-      }
     }
   }
 }

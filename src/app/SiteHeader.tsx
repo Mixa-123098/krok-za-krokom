@@ -1,10 +1,10 @@
 import { Header, HeaderMainSection, LanguagePicker, WebsiteNavigation } from '@id-sk/react'
 import { BookOpen } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { getThemes } from '@/data/localized'
 import { situations } from '@/data/situations'
 import { languages, type Lang, setLang, useLang, useTexts } from '@/shared/i18n'
-import { Hint, ThemeToggle } from '@/shared/ui'
+import { ThemeToggle } from '@/shared/ui'
 import { appTexts } from './texts'
 import './SiteHeader.scss'
 import { withBase } from '@/shared/routing'
@@ -63,19 +63,9 @@ export function SiteHeader() {
         }
       />
       {!onHome && (
-        <>
-          <div className="site-header__nav">
-            <WebsiteNavigation items={items} ariaLabel={t.themesNav} />
-          </div>
-          <div className="site-header__mobile-bar">
-            <Hint text={t.homeHint}>
-              <Link className="site-header__mobile-logo" to="/" aria-label={t.logoLabel}>
-                <BookOpen size={24} aria-hidden="true" />
-                <span>Krok za krokom</span>
-              </Link>
-            </Hint>
-          </div>
-        </>
+        <div className="site-header__nav">
+          <WebsiteNavigation items={items} ariaLabel={t.themesNav} />
+        </div>
       )}
     </Header>
   )

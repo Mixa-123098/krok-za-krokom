@@ -16,6 +16,9 @@
   --body-line-height: 28px;
   --body-small-font-size: var(--fontsize-16);
   --body-small-line-height: 24px;
+  /* Mobil: jemný tieň na okraji pásu (pod hlavičkou, na spodku sivého bloku na úvode); ID-SK má len silný --idsk-shadow-middle. */
+  --shadow-edge: 0 8px 16px -8px rgb(26 26 26 / 10%);
+  --shadow-edge-inset: inset 0 -8px 16px -8px rgb(26 26 26 / 10%);
 }
 
 :root {

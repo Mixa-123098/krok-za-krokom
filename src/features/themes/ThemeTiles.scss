@@ -1,6 +1,17 @@
 @use '@/shared/styles/breakpoints' as *;
 
 .theme-tiles {
+  // Desktop: nadpis len pre čítačky obrazovky (rovnako ako .sr-only).
+  &__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -35,11 +46,29 @@
   @include mobile {
     width: 100%;
 
+    &__title {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0 0 var(--spacing-space-2);
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+
+    // Svetlý režim: zoznam ako karta s jemným tieňom namiesto rámčeka.
     ul {
       display: block;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid transparent;
       border-radius: var(--corner-radius-rounding-m);
+      box-shadow: 0 2px 10px rgb(26 26 26 / 7%);
       overflow: hidden;
+    }
+
+    // Tmavý režim: tieň na tmavom pozadí nie je vidieť, preto zostáva rámček.
+    :root[data-theme='dark'] & ul {
+      border-color: var(--border-subtle);
+      box-shadow: none;
     }
 
     li + li {

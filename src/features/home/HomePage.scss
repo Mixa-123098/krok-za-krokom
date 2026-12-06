@@ -11,30 +11,52 @@
     gap: var(--spacing-space-5);
   }
 
+  &__hero {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-space-5);
+    width: 100%;
+  }
+
   h1 {
     font-size: var(--headline-xl-font-size);
     line-height: var(--headline-xl-line-height);
     text-align: center;
   }
 
+  // Mobil: nadpis a vyhľadávanie v sivom páse hneď pod hlavičkou, akoby v priehlbine
+  // (tieň hore od hlavičky, rovnaký tieň dnu na spodku pásu); pod pásom zoznam tém.
   @include mobile {
-    // Aj na mobile vo vizuálnom strede (medzi hlavičkou a spodnou lištou), spodný odstup väčší o 10 % výšky.
     // &.page: prebije spoločné odsadenie .page z global.css.
     &.page {
-      align-content: center;
-      padding-top: var(--spacing-space-6);
-      padding-bottom: calc(var(--spacing-space-6) + 10dvh);
+      align-content: start;
+      padding-top: 0;
     }
 
     &__center {
       justify-items: stretch;
-      gap: var(--spacing-space-4);
+      gap: var(--spacing-space-6);
     }
 
-    // Nadpis Headline XL pre mobil (36 px) v strede.
+    &__hero {
+      justify-items: stretch;
+      gap: var(--spacing-space-3);
+      width: auto;
+      margin-inline: calc(-1 * var(--page-padding-inline));
+      padding: var(--spacing-space-8) var(--page-padding-inline);
+      background: var(--surface-subtle);
+      box-shadow: var(--shadow-edge-inset);
+
+      input {
+        box-shadow: 0 4px 12px rgb(26 26 26 / 10%);
+      }
+    }
+
+    // 28 px: medzi mobilným Headline L (24) a XL (36), aby sa otázka zmestila do jedného riadku.
     h1 {
-      font-size: var(--headline-xl-font-size);
-      line-height: var(--headline-xl-line-height);
+      font-size: 28px;
+      line-height: 36px;
+      text-align: left;
     }
   }
 }

@@ -28,15 +28,17 @@ export function HomePage() {
   return (
     <Page title={t.title} className="home-page">
       <div className="home-page__center">
-        <h1>{t.heading}</h1>
-        <SearchBox
-          value={query}
-          onChange={setQuery}
-          onSubmit={() => showResults(query)}
-          suggestions={suggestions}
-          frequent={frequentSlugs.flatMap((slug) => situations.filter((situation) => situation.slug === slug))}
-          onSuggestionSelect={(situation) => showResults(situation.title)}
-        />
+        <div className="home-page__hero">
+          <h1>{t.heading}</h1>
+          <SearchBox
+            value={query}
+            onChange={setQuery}
+            onSubmit={() => showResults(query)}
+            suggestions={suggestions}
+            frequent={frequentSlugs.flatMap((slug) => situations.filter((situation) => situation.slug === slug))}
+            onSuggestionSelect={(situation) => showResults(situation.title)}
+          />
+        </div>
         <ThemeTiles />
       </div>
       <ChatLauncher />

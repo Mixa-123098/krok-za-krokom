@@ -1,4 +1,5 @@
 import { Book, ChevronRight, FileText, Heart, House } from 'lucide-react'
+import { useId } from 'react'
 import { Link } from 'react-router-dom'
 import { getThemes } from '@/data/localized'
 import { defineTexts, useLang, useTexts } from '@/shared/i18n'
@@ -16,8 +17,13 @@ const texts = defineTexts({ sk: { label: 'Témy' }, en: { label: 'Topics' }, uk:
 export function ThemeTiles() {
   const lang = useLang()
   const t = useTexts(texts)
+  const titleId = useId()
   return (
-    <nav className="theme-tiles" aria-label={t.label}>
+    <nav className="theme-tiles" aria-labelledby={titleId}>
+      {/* Na mobile viditeľný nadpis nad zoznamom, na desktope len pre čítačky obrazovky. */}
+      <h2 id={titleId} className="theme-tiles__title">
+        {t.label}
+      </h2>
       <ul>
         {getThemes(lang).map((theme) => {
           const Icon = icons[theme.icon]

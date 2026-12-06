@@ -4,6 +4,13 @@
   position: relative;
   z-index: 20;
 
+  // Mobil: tieň rovnako jemný ako na spodku sivého bloku na úvode (desktop si nechá tieň ID-SK).
+  @include mobile {
+    &.idsk-header {
+      box-shadow: var(--shadow-edge);
+    }
+  }
+
   .idsk-header-main__logo-link {
     color: var(--text-link-default);
   }

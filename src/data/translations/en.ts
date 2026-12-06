@@ -14,6 +14,7 @@ const policeNote = 'If you do not speak Slovak, bring someone who can help you.'
 const foreignPolice: Record<City, Institution> = {
   kosice: {
     name: 'Foreign Police Department, Košice',
+    shortName: 'Foreign Police Košice',
     details: [
       { label: 'Address', value: ['Trieda SNP 35, 040 01 Košice'] },
       { label: 'Office hours', value: policeHours },
@@ -24,6 +25,7 @@ const foreignPolice: Record<City, Institution> = {
   },
   bratislava: {
     name: 'Foreign Police Department, Bratislava',
+    shortName: 'Foreign Police Bratislava',
     details: [
       { label: 'Address', value: ['Račianska 62, 812 72 Bratislava'] },
       { label: 'Office hours', value: policeHours },

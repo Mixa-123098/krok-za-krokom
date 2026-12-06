@@ -21,6 +21,7 @@ const note = 'Ak nehovoríte po slovensky, vezmite si so sebou niekoho, kto vám
 export const foreignPoliceOffices: Record<City, Institution> = {
   kosice: {
     name: 'Oddelenie cudzineckej polície PZ Košice',
+    shortName: 'Cudzinecká polícia Košice',
     details: [
       { label: 'Adresa', value: ['Trieda SNP 35, 040 01 Košice'] },
       { label: 'Úradné hodiny', value: officeHours },
@@ -31,6 +32,7 @@ export const foreignPoliceOffices: Record<City, Institution> = {
   },
   bratislava: {
     name: 'Oddelenie cudzineckej polície PZ Bratislava',
+    shortName: 'Cudzinecká polícia Bratislava',
     details: [
       { label: 'Adresa', value: ['Račianska 62, 812 72 Bratislava'] },
       { label: 'Úradné hodiny', value: officeHours },

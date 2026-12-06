@@ -17,6 +17,8 @@ export type Urgency = 'high' | 'medium' | 'low'
 
 export type Institution = {
   name: string
+  /** Krátky názov pre kontakt na začiatku stránky (inak sa použije name). */
+  shortName?: string
   details: { label: string; value: string[] }[]
   note: string
   mapUrl?: string

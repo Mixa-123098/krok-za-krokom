@@ -39,6 +39,12 @@
     grid-area: sidebar;
     position: sticky;
     top: var(--spacing-space-5);
+    // Ak je menu s kontaktom vyššie ako okno (nízky notebook, dlhšie texty v angličtine), posúva sa samo, inak by spodok nebolo vidno.
+    max-height: calc(100dvh - 2 * var(--spacing-space-5));
+    overflow-y: auto;
+    // Miesto pre rámček zamerania (focus), aby ho posúvanie neorezalo.
+    margin: calc(-1 * var(--spacing-space-1));
+    padding: var(--spacing-space-1);
     display: grid;
     gap: var(--spacing-space-5);
   }
@@ -71,6 +77,18 @@
   // Na desktope je text lehoty v karte v bočnom menu (SDS), na mobile pod nadpisom.
   &__deadline-text {
     display: none;
+  }
+
+  // Karta lehoty a kontakt v bloku lehoty sú len na mobile.
+  &__mobile-deadline,
+  &__mobile-contact {
+    display: none;
+  }
+
+  // Inštitúcia bez telefónu kontakt nemá: prázdny obal nezaberie miesto.
+  &__sidebar-contact:empty,
+  &__mobile-contact:empty {
+    display: none !important;
   }
 
   &__next {
@@ -128,6 +146,8 @@
     &__sidebar {
       position: static;
       max-width: 480px;
+      max-height: none;
+      overflow: visible;
     }
 
     &__sidebar-deadline,
@@ -185,6 +205,29 @@
 
     &__columns {
       row-gap: var(--spacing-space-7);
+    }
+
+    // Lehota ako karta namiesto veľkého nadpisu; text v karte v bežnej veľkosti (16 px), aby sa dal ľahko prečítať.
+    &__deadline,
+    &__deadline-text,
+    &__sidebar-contact {
+      display: none;
+    }
+
+    &__mobile-deadline {
+      display: block;
+      width: 100%;
+
+      .body-small {
+        font-size: var(--body-font-size);
+        line-height: var(--body-line-height);
+      }
+    }
+
+    &__mobile-contact {
+      display: block;
+      width: 100%;
+      margin-top: var(--spacing-space-7);
     }
 
     &__deadline {

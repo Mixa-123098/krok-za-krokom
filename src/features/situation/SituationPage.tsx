@@ -12,6 +12,7 @@ import { Hint, Notice, Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
 import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
+import { InstitutionContact } from './InstitutionContact'
 import { ProcedureSteps } from './ProcedureSteps'
 import { SectionMenu } from './SectionMenu'
 import { SourceLine } from './SourceLine'
@@ -124,6 +125,10 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
             <DeadlineCard {...situation.deadline} />
           </div>
           <SectionMenu sections={sections} active={active} onSelect={goToSection} />
+          {/* Desktop a tablet: kontakt pod menu sekcií, pri posúvaní zostáva na očiach. */}
+          <div className="situation-page__sidebar-contact">
+            <InstitutionContact institution={institution} />
+          </div>
         </aside>
 
         <section id="lehota" ref={lehotaRef} className="situation-page__lehota" aria-labelledby="lehota-nadpis">
@@ -142,7 +147,14 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
             {situation.deadline.title}
           </p>
           <p className="situation-page__deadline-text">{situation.deadline.text}</p>
+          {/* Mobil: lehota ako karta (rovnaká ako v bočnom menu na desktope) a pod ňou kontakt. */}
+          <div className="situation-page__mobile-deadline">
+            <DeadlineCard {...situation.deadline} />
+          </div>
           <SourceLine sources={sources.lehota} />
+          <div className="situation-page__mobile-contact">
+            <InstitutionContact institution={institution} />
+          </div>
           <Hint text={t.nextHint}>
             <Button variant="tertiary" size="sm" className="situation-page__next" onClick={() => goToSection(nextSection.id)}>
               {t.next}: {nextSection.label}

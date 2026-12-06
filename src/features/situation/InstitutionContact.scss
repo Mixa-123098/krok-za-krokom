@@ -1,0 +1,47 @@
+// Kontakt v rámčeku: vľavo názov a adresa, vpravo okrúhle tlačidlá (telefón, mapa) na svetlomodrom pozadí.
+.institution-contact {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-2);
+  padding: var(--spacing-space-2) var(--spacing-space-2) var(--spacing-space-2) var(--spacing-space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--corner-radius-rounding-m);
+  text-align: left;
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: var(--fontsize-16);
+    line-height: 22px;
+    font-weight: var(--fontweight-bold);
+  }
+
+  &__address {
+    margin-top: 2px;
+    font-size: var(--fontsize-14);
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--spacing-space-2);
+  }
+
+  &__action {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface-info);
+    color: var(--text-link-default);
+
+    &:hover {
+      background: var(--surface-info-soft);
+    }
+  }
+}

@@ -19,11 +19,10 @@
 
 // Miesto pre tlačidlo, aby neprekrylo posledný riadok obsahu ani odkazy v pätičke.
 .app-shell:has(.chat-launcher) {
-  .page {
-    padding-bottom: 120px;
-
-    @include mobile {
-      padding-bottom: var(--spacing-space-6);
+  // Na mobile je tlačidlo skryté (chat je v spodnej lište), preto len na širších obrazovkách.
+  @media (min-width: #{$mobile-max + 1px}) {
+    .page {
+      padding-bottom: 120px;
     }
   }
 

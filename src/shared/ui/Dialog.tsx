@@ -39,6 +39,25 @@ export function Dialog({ title, open, onClose, placement = 'modal', contentKey, 
     }
   }, [open, placement])
 
+  // Mobil: okno na celú obrazovku sa prispôsobí viditeľnej časti (nad klávesnicou). Inak prehliadač pri písaní
+  // posunie celé okno nahor a hlavička s tlačidlom Zavrieť zmizne za okrajom obrazovky.
+  useEffect(() => {
+    const dialog = ref.current
+    const viewport = window.visualViewport
+    if (!open || !dialog || !viewport) return
+    const fit = () => {
+      dialog.style.setProperty('--viewport-height', `${viewport.height}px`)
+      dialog.style.setProperty('--viewport-top', `${viewport.offsetTop}px`)
+    }
+    fit()
+    viewport.addEventListener('resize', fit)
+    viewport.addEventListener('scroll', fit)
+    return () => {
+      viewport.removeEventListener('resize', fit)
+      viewport.removeEventListener('scroll', fit)
+    }
+  }, [open, placement])
+
   // Fokus na prvok, ktorým sa v okne začína (pole správy, e-mail); inak ostane na prvom tlačidle.
   useEffect(() => {
     if (open) ref.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus()

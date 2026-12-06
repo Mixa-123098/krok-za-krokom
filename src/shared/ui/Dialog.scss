@@ -54,10 +54,11 @@
   }
 
   @include mobile {
-    inset: 0;
+    // Výška a poloha podľa viditeľnej časti obrazovky (Dialog.tsx), aby klávesnica okno nevytlačila nahor.
+    inset: var(--viewport-top, 0) 0 auto;
     width: 100%;
     max-width: none;
-    height: 100dvh;
+    height: var(--viewport-height, 100dvh);
     max-height: none;
     border-radius: 0;
   }

@@ -1,5 +1,5 @@
 import { useTexts } from '@/shared/i18n'
-import sample from './doklad-o-pobyte-vzor.png'
+import sample from '@/shared/images/doklad-o-pobyte-vzor.png'
 import { chatTexts } from './texts'
 import './DocumentPhoto.scss'
 

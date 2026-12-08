@@ -1,0 +1,57 @@
+@use '@/shared/styles/breakpoints' as *;
+@use '@/shared/styles/layout' as *;
+
+// Podľa SDS: úzky stĺpec v strede – návrat, otázka, výber a potvrdenie.
+.situation-question {
+  @include heading-line;
+  justify-items: center;
+  gap: var(--spacing-space-6);
+
+  > :not(dialog) {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-space-2);
+  }
+
+  &__title {
+    width: 100%;
+    margin-bottom: var(--spacing-space-3);
+    font-size: var(--headline-m-font-size);
+    line-height: var(--headline-m-line-height);
+    text-align: center;
+
+    @include mobile {
+      text-align: left;
+    }
+  }
+
+  .idsk-select-container {
+    width: 100%;
+  }
+
+  &__confirm {
+    align-self: center;
+    margin-top: var(--spacing-space-3);
+  }
+}
+
+// Tlačidlo, ktoré vyzerá ako odkaz v texte (otvorí okno na tej istej stránke).
+.question-link {
+  min-height: 44px;
+  color: var(--text-link-default);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}

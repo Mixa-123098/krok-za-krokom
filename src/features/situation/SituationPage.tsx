@@ -1,45 +1,69 @@
 import { Breadcrumbs, Button, Checkbox, CheckboxGroup } from '@id-sk/react'
-import { ChevronLeft, ExternalLink } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { links } from '@/data/links'
 import { useReview, useSituationDetail } from '@/data/contentStore'
-import { cities, foreignPoliceSource, setCity, useCity } from '@/data/foreignPolice'
+import { foreignPoliceSource, useCity } from '@/data/foreignPolice'
 import { bookingStepsFor, foreignPoliceFor, sectionsOf } from '@/data/localized'
 import type { SectionId, SituationDetail } from '@/data/situationDetail'
+import { applyAnswers, isOtherResidence, questionFor, readAnswers } from '@/data/situationQuestions'
 import { useLang, useTexts } from '@/shared/i18n'
 import { Hint, Notice, Page } from '@/shared/ui'
 import { DeadlineCard } from './DeadlineCard'
-import { DetailList } from './DetailList'
 import { DocumentStatus } from './DocumentStatus'
+import { ExternalLinkText } from './ExternalLinkText'
 import { InstitutionContact } from './InstitutionContact'
+import { InstitutionDetails } from './InstitutionDetails'
+import { OtherResidencePage } from './OtherResidencePage'
 import { ProcedureSteps } from './ProcedureSteps'
 import { SectionMenu } from './SectionMenu'
+import { SituationQuestion } from './SituationQuestion'
 import { SourceLine } from './SourceLine'
 import { situationTexts } from './texts'
 import { useActiveSection } from './useActiveSection'
 import './SituationPage.scss'
 import { withBase } from '@/shared/routing'
 
-function ExternalLinkText({ href, children }: { href: string; children: string }) {
-  const t = useTexts(situationTexts)
-  return (
-    <Hint text={t.newWindowHint}>
-      <a href={href} target="_blank" rel="noreferrer" className="situation-section__external">
-        {children}
-        <ExternalLink size={18} aria-hidden="true" />
-        <span className="sr-only">{t.newWindow}</span>
-      </a>
-    </Hint>
-  )
-}
-
+/**
+ * Pri niektorých situáciách sa najprv opýta na typ pobytu alebo poistenia. Odpoveď je v adrese,
+ * takže funguje krok späť, obnovenie stránky aj zmena jazyka.
+ */
 export function SituationPage() {
   const { slug } = useParams()
+  const lang = useLang()
   const situation = useSituationDetail(slug)
+  const [params, setParams] = useSearchParams()
+
+  // Otázka a postup majú rovnakú cestu, preto presun hore a fokus na obsah nespraví App.
+  const search = params.toString()
+  const lastSearch = useRef(search)
+  useEffect(() => {
+    if (lastSearch.current === search) return
+    lastSearch.current = search
+    window.scrollTo(0, 0)
+    document.getElementById('obsah')?.focus({ preventScroll: true })
+  }, [search])
+
   if (!situation) return <Navigate to="/" replace />
-  // key: pri prechode na inú situáciu sa stav (označené doklady, aktívna sekcia) začne odznova.
-  return <SituationContent key={situation.slug} situation={situation} />
+
+  const question = questionFor(situation.slug)
+  const answers = readAnswers(params)
+  if (question && !answers[question]) {
+    return (
+      <SituationQuestion
+        key={situation.slug}
+        situation={situation}
+        question={question}
+        onAnswer={(value) => setParams({ ...Object.fromEntries(params), [question]: value })}
+      />
+    )
+  }
+  if (isOtherResidence(situation.slug, answers)) return <OtherResidencePage situation={situation} />
+
+  // key: pri prechode na inú situáciu alebo odpoveď sa stav (označené doklady, aktívna sekcia) začne odznova.
+  const key = question ? `${situation.slug}-${answers[question]}` : situation.slug
+  return <SituationContent key={key} situation={applyAnswers(situation, answers, lang)} />
 }
 
 /**
@@ -171,33 +195,7 @@ function SituationContent({ situation }: { situation: SituationDetail }) {
 
           <section id="institucia" className="situation-section" aria-labelledby="institucia-nadpis">
             <h2 id="institucia-nadpis" tabIndex={-1}>{sections[2].label}</h2>
-            {situation.appointment && (
-              <fieldset className="city-switch">
-                <legend className="city-switch__legend">{t.cityLegend}</legend>
-                <div className="city-switch__options">
-                  {cities.map((value) => (
-                    <label key={value} className="city-switch__option">
-                      <input
-                        type="radio"
-                        name="mesto"
-                        className="city-switch__input"
-                        checked={city === value}
-                        onChange={() => setCity(value)}
-                      />
-                      <span className="city-switch__label">{t.cityNames[value]}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            )}
-            <p className="situation-section__lead" aria-live="polite">{institution.name}</p>
-            <DetailList
-              items={institution.details}
-              links={institution.mapUrl ? { [t.address]: <ExternalLinkText href={institution.mapUrl}>{t.showOnMap}</ExternalLinkText> } : undefined}
-            />
-            <p className="body-small">{institution.note}</p>
-            {situation.appointment && <ExternalLinkText href={foreignPoliceSource.url}>{t.otherCity}</ExternalLinkText>}
-            <SourceLine sources={institutionSources} />
+            <InstitutionDetails institution={institution} police={situation.appointment} sources={institutionSources} />
           </section>
 
           <section id="doklady" className="situation-section" aria-labelledby="doklady-nadpis">

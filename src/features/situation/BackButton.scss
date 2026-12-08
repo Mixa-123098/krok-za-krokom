@@ -1,0 +1,28 @@
+@use '@/shared/styles/breakpoints' as *;
+
+// Na mobile je Späť v spodnej lište.
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-2);
+  min-height: 44px;
+  color: var(--text-link-default);
+  cursor: pointer;
+
+  span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:hover {
+    color: var(--text-link-hover);
+
+    span {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}

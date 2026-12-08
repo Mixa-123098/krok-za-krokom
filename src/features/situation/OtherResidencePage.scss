@@ -1,0 +1,12 @@
+@use '@/shared/styles/layout' as *;
+
+.other-residence {
+  @include heading-line;
+  justify-items: center;
+  gap: var(--spacing-space-6);
+
+  > * {
+    width: 100%;
+    max-width: 640px;
+  }
+}
